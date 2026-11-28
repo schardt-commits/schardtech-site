@@ -1,59 +1,59 @@
 {
-  "data_coleta": "27/11",
-  "hora_coleta": "21:30",
-  "data_ontem": "26/11",
-  "data_hoje": "27/11",
-  "total_quedas": 37,
+  "data_coleta": "28/11",
+  "hora_coleta": "15:20",
+  "data_ontem": "27/11",
+  "data_hoje": "28/11",
+  "total_quedas": 12,
   "quedas": [
     {
-      "marca": "Thundeal",
-      "modelo": "TD98 MINI",
-      "slug": "thundeal-td98-mini",
-      "preco_atual": 805.54,
-      "preco_ontem": 941.46,
-      "delta": -135.92,
-      "delta_pct": -14.44,
-      "data_checagem": "2026-11-27 21:25"
+      "marca": "FlixTone",
+      "modelo": "D9W Mini",
+      "slug": "flixtone-d9w-mini",
+      "preco_atual": 877.95,
+      "preco_ontem": 962.71,
+      "delta": -84.76,
+      "delta_pct": -8.8,
+      "data_checagem": "2026-11-28 15:11"
     },
     {
       "marca": "Byintek",
       "modelo": "U14 PRO",
       "slug": "byintek-u14-pro",
-      "preco_atual": 1203.59,
-      "preco_ontem": 1368.18,
-      "delta": -164.59,
-      "delta_pct": -12.03,
-      "data_checagem": "2026-11-27 21:30"
+      "preco_atual": 1118.59,
+      "preco_ontem": 1203.59,
+      "delta": -85.0,
+      "delta_pct": -7.06,
+      "data_checagem": "2026-11-28 15:20"
     },
     {
-      "marca": "XGODY",
-      "modelo": "Gimbal 7",
-      "slug": "xgody-gimbal-7",
-      "preco_atual": 524.04,
-      "preco_ontem": 593.82,
-      "delta": -69.78,
-      "delta_pct": -11.75,
-      "data_checagem": "2026-11-27 21:30"
+      "marca": "Touyinger",
+      "modelo": "Q13W",
+      "slug": "touyinger-q13w",
+      "preco_atual": 1641.15,
+      "preco_ontem": 1764.29,
+      "delta": -123.14,
+      "delta_pct": -6.98,
+      "data_checagem": "2026-11-28 15:14"
     },
     {
-      "marca": "Thundeal",
-      "modelo": "TD92 Pro",
-      "slug": "thundeal-td92-pro",
-      "preco_atual": 575.62,
-      "preco_ontem": 645.53,
-      "delta": -69.91,
-      "delta_pct": -10.83,
-      "data_checagem": "2026-11-27 21:22"
+      "marca": "Voxflix",
+      "modelo": "VF71",
+      "slug": "voxflix-vf71",
+      "preco_atual": 1016.97,
+      "preco_ontem": 1091.7,
+      "delta": -74.73,
+      "delta_pct": -6.85,
+      "data_checagem": "2026-11-28 15:14"
     },
     {
-      "marca": "Everycom",
-      "modelo": "R16",
-      "slug": "everycom-r16",
-      "preco_atual": 496.05,
-      "preco_ontem": 547.99,
-      "delta": -51.94,
-      "delta_pct": -9.48,
-      "data_checagem": "2026-11-27 21:21"
+      "marca": "Vevshao",
+      "modelo": "A24 MAX",
+      "slug": "vevshao-a24-max",
+      "preco_atual": 1225.44,
+      "preco_ontem": 1310.44,
+      "delta": -85.0,
+      "delta_pct": -6.49,
+      "data_checagem": "2026-11-28 15:20"
     }
   ]
 }
