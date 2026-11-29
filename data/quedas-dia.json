@@ -1,10 +1,20 @@
 {
   "data_coleta": "28/11",
-  "hora_coleta": "15:20",
+  "hora_coleta": "21:30",
   "data_ontem": "27/11",
   "data_hoje": "28/11",
-  "total_quedas": 12,
+  "total_quedas": 13,
   "quedas": [
+    {
+      "marca": "Bettdow",
+      "modelo": "AC1085",
+      "slug": "bettdow-ac1085",
+      "preco_atual": 444.6,
+      "preco_ontem": 504.16,
+      "delta": -59.56,
+      "delta_pct": -11.81,
+      "data_checagem": "2026-11-28 21:30"
+    },
     {
       "marca": "FlixTone",
       "modelo": "D9W Mini",
@@ -13,7 +23,7 @@
       "preco_ontem": 962.71,
       "delta": -84.76,
       "delta_pct": -8.8,
-      "data_checagem": "2026-11-28 15:11"
+      "data_checagem": "2026-11-28 21:21"
     },
     {
       "marca": "Byintek",
@@ -23,7 +33,7 @@
       "preco_ontem": 1203.59,
       "delta": -85.0,
       "delta_pct": -7.06,
-      "data_checagem": "2026-11-28 15:20"
+      "data_checagem": "2026-11-28 21:30"
     },
     {
       "marca": "Touyinger",
@@ -33,7 +43,7 @@
       "preco_ontem": 1764.29,
       "delta": -123.14,
       "delta_pct": -6.98,
-      "data_checagem": "2026-11-28 15:14"
+      "data_checagem": "2026-11-28 21:24"
     },
     {
       "marca": "Voxflix",
@@ -43,17 +53,7 @@
       "preco_ontem": 1091.7,
       "delta": -74.73,
       "delta_pct": -6.85,
-      "data_checagem": "2026-11-28 15:14"
-    },
-    {
-      "marca": "Vevshao",
-      "modelo": "A24 MAX",
-      "slug": "vevshao-a24-max",
-      "preco_atual": 1225.44,
-      "preco_ontem": 1310.44,
-      "delta": -85.0,
-      "delta_pct": -6.49,
-      "data_checagem": "2026-11-28 15:20"
+      "data_checagem": "2026-11-28 21:24"
     }
   ]
 }
