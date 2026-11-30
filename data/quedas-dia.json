@@ -1,59 +1,19 @@
 {
-  "data_coleta": "28/11",
-  "hora_coleta": "21:30",
-  "data_ontem": "27/11",
-  "data_hoje": "28/11",
-  "total_quedas": 13,
+  "data_coleta": "30/11",
+  "hora_coleta": "01:51",
+  "data_ontem": "29/11",
+  "data_hoje": "30/11",
+  "total_quedas": 1,
   "quedas": [
     {
-      "marca": "Bettdow",
-      "modelo": "AC1085",
-      "slug": "bettdow-ac1085",
-      "preco_atual": 444.6,
-      "preco_ontem": 504.16,
-      "delta": -59.56,
-      "delta_pct": -11.81,
-      "data_checagem": "2026-11-28 21:30"
-    },
-    {
-      "marca": "FlixTone",
-      "modelo": "D9W Mini",
-      "slug": "flixtone-d9w-mini",
-      "preco_atual": 877.95,
-      "preco_ontem": 962.71,
-      "delta": -84.76,
-      "delta_pct": -8.8,
-      "data_checagem": "2026-11-28 21:21"
-    },
-    {
       "marca": "Byintek",
-      "modelo": "U14 PRO",
-      "slug": "byintek-u14-pro",
-      "preco_atual": 1118.59,
-      "preco_ontem": 1203.59,
-      "delta": -85.0,
-      "delta_pct": -7.06,
-      "data_checagem": "2026-11-28 21:30"
-    },
-    {
-      "marca": "Touyinger",
-      "modelo": "Q13W",
-      "slug": "touyinger-q13w",
-      "preco_atual": 1641.15,
-      "preco_ontem": 1764.29,
-      "delta": -123.14,
-      "delta_pct": -6.98,
-      "data_checagem": "2026-11-28 21:24"
-    },
-    {
-      "marca": "Voxflix",
-      "modelo": "VF71",
-      "slug": "voxflix-vf71",
-      "preco_atual": 1016.97,
-      "preco_ontem": 1091.7,
-      "delta": -74.73,
-      "delta_pct": -6.85,
-      "data_checagem": "2026-11-28 21:24"
+      "modelo": "Plato T5 MAX",
+      "slug": "byintek-plato-t5-max",
+      "preco_atual": 1493.99,
+      "preco_ontem": 1494.35,
+      "delta": -0.36,
+      "delta_pct": -0.02,
+      "data_checagem": "2026-11-30 01:51"
     }
   ]
 }
