@@ -1,29 +1,49 @@
 {
   "data_coleta": "01/12",
-  "hora_coleta": "09:30",
+  "hora_coleta": "15:20",
   "data_ontem": "30/11",
   "data_hoje": "01/12",
-  "total_quedas": 5,
+  "total_quedas": 9,
   "quedas": [
     {
       "marca": "Byintek",
       "modelo": "U14 PRO",
       "slug": "byintek-u14-pro",
-      "preco_atual": 1348.53,
+      "preco_atual": 1350.62,
       "preco_ontem": 1600.39,
-      "delta": -251.86,
-      "delta_pct": -15.74,
-      "data_checagem": "2026-12-01 09:30"
+      "delta": -249.77,
+      "delta_pct": -15.61,
+      "data_checagem": "2026-12-01 15:20"
     },
     {
       "marca": "Bettdow",
       "modelo": "AC1066",
       "slug": "bettdow-ac1066",
-      "preco_atual": 521.02,
+      "preco_atual": 532.01,
       "preco_ontem": 560.28,
-      "delta": -39.26,
-      "delta_pct": -7.01,
-      "data_checagem": "2026-12-01 09:30"
+      "delta": -28.27,
+      "delta_pct": -5.05,
+      "data_checagem": "2026-12-01 15:20"
+    },
+    {
+      "marca": "Byintek",
+      "modelo": "Love U12",
+      "slug": "byintek-u12",
+      "preco_atual": 982.56,
+      "preco_ontem": 1019.36,
+      "delta": -36.8,
+      "delta_pct": -3.61,
+      "data_checagem": "2026-12-01 15:20"
+    },
+    {
+      "marca": "Magcubic",
+      "modelo": "HY450GT",
+      "slug": "magcubic-hy450gt",
+      "preco_atual": 1104.0,
+      "preco_ontem": 1130.68,
+      "delta": -26.68,
+      "delta_pct": -2.36,
+      "data_checagem": "2026-12-01 15:20"
     },
     {
       "marca": "Magcubic",
@@ -33,27 +53,7 @@
       "preco_ontem": 411.35,
       "delta": -9.5,
       "delta_pct": -2.31,
-      "data_checagem": "2026-12-01 09:30"
-    },
-    {
-      "marca": "Wanbo",
-      "modelo": "T2 Ultra",
-      "slug": "wanbo-t2-ultra",
-      "preco_atual": 1347.72,
-      "preco_ontem": 1356.08,
-      "delta": -8.36,
-      "delta_pct": -0.62,
-      "data_checagem": "2026-12-01 09:30"
-    },
-    {
-      "marca": "Magcubic",
-      "modelo": "L018",
-      "slug": "magcubic-l018",
-      "preco_atual": 607.2,
-      "preco_ontem": 610.88,
-      "delta": -3.68,
-      "delta_pct": -0.6,
-      "data_checagem": "2026-12-01 09:30"
+      "data_checagem": "2026-12-01 15:20"
     }
   ]
 }
