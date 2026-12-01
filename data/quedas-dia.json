@@ -1,20 +1,10 @@
 {
   "data_coleta": "30/11",
-  "hora_coleta": "15:21",
+  "hora_coleta": "21:31",
   "data_ontem": "29/11",
   "data_hoje": "30/11",
-  "total_quedas": 3,
+  "total_quedas": 2,
   "quedas": [
-    {
-      "marca": "Bettdow",
-      "modelo": "AC1093 PRO",
-      "slug": "bettdow-ac1093-pro",
-      "preco_atual": 402.9,
-      "preco_ontem": 474.0,
-      "delta": -71.1,
-      "delta_pct": -15.0,
-      "data_checagem": "2026-11-30 15:21"
-    },
     {
       "marca": "Horlat",
       "modelo": "T9N",
@@ -23,17 +13,17 @@
       "preco_ontem": 733.43,
       "delta": -53.56,
       "delta_pct": -7.3,
-      "data_checagem": "2026-11-30 15:12"
+      "data_checagem": "2026-11-30 21:22"
     },
     {
-      "marca": "Byintek",
-      "modelo": "Magic 1",
-      "slug": "byintek-magic-1",
-      "preco_atual": 1243.59,
-      "preco_ontem": 1268.28,
-      "delta": -24.69,
-      "delta_pct": -1.95,
-      "data_checagem": "2026-11-30 15:16"
+      "marca": "XGODY",
+      "modelo": "Gimbal 7",
+      "slug": "xgody-gimbal-7",
+      "preco_atual": 531.17,
+      "preco_ontem": 534.04,
+      "delta": -2.87,
+      "delta_pct": -0.54,
+      "data_checagem": "2026-11-30 21:31"
     }
   ]
 }
