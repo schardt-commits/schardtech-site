@@ -1,59 +1,19 @@
 {
-  "data_coleta": "01/12",
-  "hora_coleta": "21:31",
-  "data_ontem": "30/11",
-  "data_hoje": "01/12",
-  "total_quedas": 15,
+  "data_coleta": "02/12",
+  "hora_coleta": "00:31",
+  "data_ontem": "01/12",
+  "data_hoje": "02/12",
+  "total_quedas": 1,
   "quedas": [
     {
-      "marca": "Byintek",
-      "modelo": "U14 PRO",
-      "slug": "byintek-u14-pro",
-      "preco_atual": 1222.7,
-      "preco_ontem": 1600.39,
-      "delta": -377.69,
-      "delta_pct": -23.6,
-      "data_checagem": "2026-12-01 21:31"
-    },
-    {
-      "marca": "Byintek",
-      "modelo": "U6",
-      "slug": "byintek-u6",
-      "preco_atual": 611.36,
-      "preco_ontem": 659.27,
-      "delta": -47.91,
-      "delta_pct": -7.27,
-      "data_checagem": "2026-12-01 21:31"
-    },
-    {
-      "marca": "Bettdow",
-      "modelo": "AC1066",
-      "slug": "bettdow-ac1066",
-      "preco_atual": 532.01,
-      "preco_ontem": 560.28,
-      "delta": -28.27,
-      "delta_pct": -5.05,
-      "data_checagem": "2026-12-01 21:31"
-    },
-    {
-      "marca": "FlixTone",
-      "modelo": "D10S",
-      "slug": "flixtone-d10s",
-      "preco_atual": 1616.88,
-      "preco_ontem": 1688.68,
-      "delta": -71.8,
-      "delta_pct": -4.25,
-      "data_checagem": "2026-12-01 21:26"
-    },
-    {
-      "marca": "Byintek",
-      "modelo": "Love U12",
-      "slug": "byintek-u12",
-      "preco_atual": 982.56,
-      "preco_ontem": 1019.36,
-      "delta": -36.8,
-      "delta_pct": -3.61,
-      "data_checagem": "2026-12-01 21:31"
+      "marca": "Magcubic",
+      "modelo": "L018",
+      "slug": "magcubic-l018",
+      "preco_atual": 598.0,
+      "preco_ontem": 607.2,
+      "delta": -9.2,
+      "delta_pct": -1.52,
+      "data_checagem": "2026-12-02 00:31"
     }
   ]
 }
