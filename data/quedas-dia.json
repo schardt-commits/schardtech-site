@@ -1,19 +1,59 @@
 {
   "data_coleta": "02/12",
-  "hora_coleta": "00:31",
+  "hora_coleta": "09:30",
   "data_ontem": "01/12",
   "data_hoje": "02/12",
-  "total_quedas": 1,
+  "total_quedas": 24,
   "quedas": [
     {
-      "marca": "Magcubic",
-      "modelo": "L018",
-      "slug": "magcubic-l018",
-      "preco_atual": 598.0,
-      "preco_ontem": 607.2,
-      "delta": -9.2,
-      "delta_pct": -1.52,
-      "data_checagem": "2026-12-02 00:31"
+      "marca": "XGODY",
+      "modelo": "Gimbal 7",
+      "slug": "xgody-gimbal-7",
+      "preco_atual": 544.05,
+      "preco_ontem": 589.02,
+      "delta": -44.97,
+      "delta_pct": -7.63,
+      "data_checagem": "2026-12-02 09:30"
+    },
+    {
+      "marca": "Byintek",
+      "modelo": "U14 PRO",
+      "slug": "byintek-u14-pro",
+      "preco_atual": 1140.32,
+      "preco_ontem": 1222.7,
+      "delta": -82.38,
+      "delta_pct": -6.74,
+      "data_checagem": "2026-12-02 09:30"
+    },
+    {
+      "marca": "Thundeal",
+      "modelo": "TD99W",
+      "slug": "thundeal-td99w",
+      "preco_atual": 1679.43,
+      "preco_ontem": 1794.7,
+      "delta": -115.27,
+      "delta_pct": -6.42,
+      "data_checagem": "2026-12-02 09:26"
+    },
+    {
+      "marca": "Thundeal",
+      "modelo": "TD98 MINI",
+      "slug": "thundeal-td98-mini",
+      "preco_atual": 873.41,
+      "preco_ontem": 927.27,
+      "delta": -53.86,
+      "delta_pct": -5.81,
+      "data_checagem": "2026-12-02 09:25"
+    },
+    {
+      "marca": "Byintek",
+      "modelo": "Magic 1",
+      "slug": "byintek-magic-1",
+      "preco_atual": 1335.65,
+      "preco_ontem": 1375.71,
+      "delta": -40.06,
+      "delta_pct": -2.91,
+      "data_checagem": "2026-12-02 09:26"
     }
   ]
 }
