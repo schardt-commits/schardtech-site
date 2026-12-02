@@ -1,59 +1,59 @@
 {
   "data_coleta": "02/12",
-  "hora_coleta": "09:30",
+  "hora_coleta": "15:20",
   "data_ontem": "01/12",
   "data_hoje": "02/12",
-  "total_quedas": 24,
+  "total_quedas": 23,
   "quedas": [
-    {
-      "marca": "XGODY",
-      "modelo": "Gimbal 7",
-      "slug": "xgody-gimbal-7",
-      "preco_atual": 544.05,
-      "preco_ontem": 589.02,
-      "delta": -44.97,
-      "delta_pct": -7.63,
-      "data_checagem": "2026-12-02 09:30"
-    },
-    {
-      "marca": "Byintek",
-      "modelo": "U14 PRO",
-      "slug": "byintek-u14-pro",
-      "preco_atual": 1140.32,
-      "preco_ontem": 1222.7,
-      "delta": -82.38,
-      "delta_pct": -6.74,
-      "data_checagem": "2026-12-02 09:30"
-    },
-    {
-      "marca": "Thundeal",
-      "modelo": "TD99W",
-      "slug": "thundeal-td99w",
-      "preco_atual": 1679.43,
-      "preco_ontem": 1794.7,
-      "delta": -115.27,
-      "delta_pct": -6.42,
-      "data_checagem": "2026-12-02 09:26"
-    },
-    {
-      "marca": "Thundeal",
-      "modelo": "TD98 MINI",
-      "slug": "thundeal-td98-mini",
-      "preco_atual": 873.41,
-      "preco_ontem": 927.27,
-      "delta": -53.86,
-      "delta_pct": -5.81,
-      "data_checagem": "2026-12-02 09:25"
-    },
     {
       "marca": "Byintek",
       "modelo": "Magic 1",
       "slug": "byintek-magic-1",
-      "preco_atual": 1335.65,
+      "preco_atual": 1010.93,
       "preco_ontem": 1375.71,
-      "delta": -40.06,
-      "delta_pct": -2.91,
-      "data_checagem": "2026-12-02 09:26"
+      "delta": -364.78,
+      "delta_pct": -26.52,
+      "data_checagem": "2026-12-02 15:16"
+    },
+    {
+      "marca": "FlixTone",
+      "modelo": "D9W Mini",
+      "slug": "flixtone-d9w-mini",
+      "preco_atual": 895.49,
+      "preco_ontem": 1098.17,
+      "delta": -202.68,
+      "delta_pct": -18.46,
+      "data_checagem": "2026-12-02 15:12"
+    },
+    {
+      "marca": "Byintek",
+      "modelo": "Plato T5 MAX",
+      "slug": "byintek-plato-t5-max",
+      "preco_atual": 1471.41,
+      "preco_ontem": 1763.4,
+      "delta": -291.99,
+      "delta_pct": -16.56,
+      "data_checagem": "2026-12-02 15:10"
+    },
+    {
+      "marca": "Thundeal",
+      "modelo": "TD80PRO",
+      "slug": "thundeal-td80pro",
+      "preco_atual": 428.34,
+      "preco_ontem": 478.08,
+      "delta": -49.74,
+      "delta_pct": -10.4,
+      "data_checagem": "2026-12-02 15:13"
+    },
+    {
+      "marca": "Byintek",
+      "modelo": "Love U4",
+      "slug": "byintek-love-u4",
+      "preco_atual": 432.07,
+      "preco_ontem": 469.52,
+      "delta": -37.45,
+      "delta_pct": -7.98,
+      "data_checagem": "2026-12-02 15:20"
     }
   ]
 }
