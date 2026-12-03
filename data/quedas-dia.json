@@ -1,59 +1,39 @@
 {
-  "data_coleta": "02/12",
-  "hora_coleta": "21:30",
-  "data_ontem": "01/12",
-  "data_hoje": "02/12",
-  "total_quedas": 23,
+  "data_coleta": "03/12",
+  "hora_coleta": "00:30",
+  "data_ontem": "02/12",
+  "data_hoje": "03/12",
+  "total_quedas": 3,
   "quedas": [
     {
       "marca": "Byintek",
-      "modelo": "Magic 1",
-      "slug": "byintek-magic-1",
-      "preco_atual": 1010.93,
-      "preco_ontem": 1375.71,
-      "delta": -364.78,
-      "delta_pct": -26.52,
-      "data_checagem": "2026-12-02 21:26"
+      "modelo": "U80 MAX",
+      "slug": "byintek-u80-max",
+      "preco_atual": 1589.8,
+      "preco_ontem": 1631.05,
+      "delta": -41.25,
+      "delta_pct": -2.53,
+      "data_checagem": "2026-12-03 00:30"
     },
     {
-      "marca": "FlixTone",
-      "modelo": "D9W Mini",
-      "slug": "flixtone-d9w-mini",
-      "preco_atual": 895.49,
-      "preco_ontem": 1098.17,
-      "delta": -202.68,
-      "delta_pct": -18.46,
-      "data_checagem": "2026-12-02 21:22"
-    },
-    {
-      "marca": "Byintek",
-      "modelo": "Plato T5 MAX",
-      "slug": "byintek-plato-t5-max",
-      "preco_atual": 1471.41,
-      "preco_ontem": 1763.4,
-      "delta": -291.99,
-      "delta_pct": -16.56,
-      "data_checagem": "2026-12-02 21:20"
-    },
-    {
-      "marca": "Thundeal",
-      "modelo": "TD80PRO",
-      "slug": "thundeal-td80pro",
-      "preco_atual": 429.91,
-      "preco_ontem": 478.08,
-      "delta": -48.17,
-      "delta_pct": -10.08,
-      "data_checagem": "2026-12-02 21:23"
+      "marca": "Magcubic",
+      "modelo": "HY350 MAX",
+      "slug": "magcubic-hy350-max",
+      "preco_atual": 672.75,
+      "preco_ontem": 683.1,
+      "delta": -10.35,
+      "delta_pct": -1.52,
+      "data_checagem": "2026-12-03 00:20"
     },
     {
       "marca": "Byintek",
-      "modelo": "Love U4",
-      "slug": "byintek-love-u4",
-      "preco_atual": 432.07,
-      "preco_ontem": 469.52,
-      "delta": -37.45,
-      "delta_pct": -7.98,
-      "data_checagem": "2026-12-02 21:30"
+      "modelo": "Love U12",
+      "slug": "byintek-u12",
+      "preco_atual": 1012.87,
+      "preco_ontem": 1020.83,
+      "delta": -7.96,
+      "delta_pct": -0.78,
+      "data_checagem": "2026-12-03 00:30"
     }
   ]
 }
