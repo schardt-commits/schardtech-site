@@ -1,20 +1,10 @@
 {
   "data_coleta": "03/12",
-  "hora_coleta": "09:30",
+  "hora_coleta": "15:20",
   "data_ontem": "02/12",
   "data_hoje": "03/12",
-  "total_quedas": 2,
+  "total_quedas": 1,
   "quedas": [
-    {
-      "marca": "Magcubic",
-      "modelo": "HY350 MAX",
-      "slug": "magcubic-hy350-max",
-      "preco_atual": 672.75,
-      "preco_ontem": 683.1,
-      "delta": -10.35,
-      "delta_pct": -1.52,
-      "data_checagem": "2026-12-03 09:20"
-    },
     {
       "marca": "Byintek",
       "modelo": "Love U12",
@@ -23,7 +13,7 @@
       "preco_ontem": 1020.83,
       "delta": -7.96,
       "delta_pct": -0.78,
-      "data_checagem": "2026-12-03 09:30"
+      "data_checagem": "2026-12-03 15:20"
     }
   ]
 }
