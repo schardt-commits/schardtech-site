@@ -1,59 +1,29 @@
 {
-  "data_coleta": "03/12",
-  "hora_coleta": "21:30",
-  "data_ontem": "02/12",
-  "data_hoje": "03/12",
-  "total_quedas": 14,
+  "data_coleta": "04/12",
+  "hora_coleta": "09:30",
+  "data_ontem": "03/12",
+  "data_hoje": "04/12",
+  "total_quedas": 2,
   "quedas": [
     {
-      "marca": "Magcubic",
-      "modelo": "HY450C",
-      "slug": "magcubic-hy450c",
-      "preco_atual": 723.12,
-      "preco_ontem": 815.12,
-      "delta": -92.0,
-      "delta_pct": -11.29,
-      "data_checagem": "2026-12-03 21:30"
-    },
-    {
-      "marca": "Magcubic",
-      "modelo": "HY450",
-      "slug": "magcubic-hy450",
-      "preco_atual": 735.08,
-      "preco_ontem": 827.08,
-      "delta": -92.0,
-      "delta_pct": -11.12,
-      "data_checagem": "2026-12-03 21:30"
-    },
-    {
-      "marca": "Magcubic",
-      "modelo": "X7",
-      "slug": "magcubic-x7",
-      "preco_atual": 846.4,
-      "preco_ontem": 891.48,
-      "delta": -45.08,
-      "delta_pct": -5.06,
-      "data_checagem": "2026-12-03 21:30"
-    },
-    {
-      "marca": "Byintek",
-      "modelo": "Love U12",
-      "slug": "byintek-u12",
-      "preco_atual": 974.18,
-      "preco_ontem": 1020.83,
-      "delta": -46.65,
-      "delta_pct": -4.57,
-      "data_checagem": "2026-12-03 21:30"
-    },
-    {
       "marca": "Bettdow",
-      "modelo": "AC1082",
-      "slug": "bettdow-ac1082",
-      "preco_atual": 1011.08,
-      "preco_ontem": 1047.93,
-      "delta": -36.85,
-      "delta_pct": -3.52,
-      "data_checagem": "2026-12-03 21:30"
+      "modelo": "AC1066",
+      "slug": "bettdow-ac1066",
+      "preco_atual": 521.02,
+      "preco_ontem": 632.5,
+      "delta": -111.48,
+      "delta_pct": -17.63,
+      "data_checagem": "2026-12-04 09:30"
+    },
+    {
+      "marca": "Magcubic",
+      "modelo": "L018",
+      "slug": "magcubic-l018",
+      "preco_atual": 598.0,
+      "preco_ontem": 607.2,
+      "delta": -9.2,
+      "delta_pct": -1.52,
+      "data_checagem": "2026-12-04 09:30"
     }
   ]
 }
