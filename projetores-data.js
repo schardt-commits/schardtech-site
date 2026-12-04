@@ -2155,7 +2155,7 @@ window.PROJETORES_DATA = [
     "uso_continuo": "4h",
     "preco_min": 380,
     "preco_max": 450,
-    "ali_url": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=1903814&campaign=&clickref=thundeal-td80w&clickref2=site&clickref3=teste-out26&clickref4=&clickref5=&clickref6=&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007705729998.html&platform=pl",
+    "ali_url": "https://s.click.aliexpress.com/e/_c400lFHx",
     "ali_cupom_loja": "",
     "ali_cupom_promo": "",
     "ml_url": "",
