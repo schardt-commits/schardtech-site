@@ -1,29 +1,59 @@
 {
-  "data_coleta": "04/12",
+  "data_coleta": "05/12",
   "hora_coleta": "09:30",
-  "data_ontem": "03/12",
-  "data_hoje": "04/12",
-  "total_quedas": 2,
+  "data_ontem": "04/12",
+  "data_hoje": "05/12",
+  "total_quedas": 11,
   "quedas": [
+    {
+      "marca": "Horlat",
+      "modelo": "T9N",
+      "slug": "horlat-t9n",
+      "preco_atual": 813.76,
+      "preco_ontem": 856.59,
+      "delta": -42.83,
+      "delta_pct": -5.0,
+      "data_checagem": "2026-12-05 09:22"
+    },
+    {
+      "marca": "Magcubic",
+      "modelo": "HY310X",
+      "slug": "magcubic-hy310x",
+      "preco_atual": 382.85,
+      "preco_ontem": 401.85,
+      "delta": -19.0,
+      "delta_pct": -4.73,
+      "data_checagem": "2026-12-05 09:30"
+    },
+    {
+      "marca": "Bettdow",
+      "modelo": "AC1093 PRO",
+      "slug": "bettdow-ac1093-pro",
+      "preco_atual": 476.56,
+      "preco_ontem": 494.96,
+      "delta": -18.4,
+      "delta_pct": -3.72,
+      "data_checagem": "2026-12-05 09:30"
+    },
     {
       "marca": "Bettdow",
       "modelo": "AC1066",
       "slug": "bettdow-ac1066",
-      "preco_atual": 521.02,
-      "preco_ontem": 632.5,
-      "delta": -111.48,
-      "delta_pct": -17.63,
-      "data_checagem": "2026-12-04 09:30"
+      "preco_atual": 502.62,
+      "preco_ontem": 521.02,
+      "delta": -18.4,
+      "delta_pct": -3.53,
+      "data_checagem": "2026-12-05 09:30"
     },
     {
-      "marca": "Magcubic",
-      "modelo": "L018",
-      "slug": "magcubic-l018",
-      "preco_atual": 598.0,
-      "preco_ontem": 607.2,
-      "delta": -9.2,
-      "delta_pct": -1.52,
-      "data_checagem": "2026-12-04 09:30"
+      "marca": "Bettdow",
+      "modelo": "AC1085",
+      "slug": "bettdow-ac1085",
+      "preco_atual": 504.16,
+      "preco_ontem": 522.56,
+      "delta": -18.4,
+      "delta_pct": -3.52,
+      "data_checagem": "2026-12-05 09:30"
     }
   ]
 }
