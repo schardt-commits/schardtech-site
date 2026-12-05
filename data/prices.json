@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "atualizado_em": "2026-12-05 09:30:32",
+    "atualizado_em": "2026-12-05 15:21:04",
     "total_produtos": 54,
     "fonte": "revisar.xlsx + precos.db (historico)",
     "obs": "Gerado por exportador.py a partir de revisar.xlsx + precos.db",
@@ -159,6 +159,11 @@
         "marca": "Magcubic",
         "modelo": "HY350GT",
         "motivo": "coletando"
+      },
+      {
+        "marca": "JMGO",
+        "modelo": "O1 Pro",
+        "motivo": "sem_estoque_br"
       }
     ],
     "sem_estoque_auto": [
@@ -175,19 +180,19 @@
       "preco_max_historico": 1697.08,
       "historico_desde": "2026-05-09",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 1527.76,
           "link": "https://s.shopee.com.br/9AMkZ2GbLo",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Bettdow",
@@ -197,19 +202,19 @@
       "preco_max_historico": 632.5,
       "historico_desde": "2026-05-09",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 502.62,
           "link": "https://s.shopee.com.br/9Kf3uVaaVU",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Bettdow",
@@ -219,19 +224,19 @@
       "preco_max_historico": 1552.96,
       "historico_desde": "2026-05-09",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 1449.1,
           "link": "https://s.shopee.com.br/6VKsXIooNP",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Bettdow",
@@ -241,19 +246,19 @@
       "preco_max_historico": 1268.68,
       "historico_desde": "2026-05-09",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 1186.9,
           "link": "https://s.shopee.com.br/9ALdiCj3lc",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Bettdow",
@@ -263,19 +268,19 @@
       "preco_max_historico": 1047.93,
       "historico_desde": "2026-05-09",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 1047.93,
           "link": "https://s.shopee.com.br/2BFW987pB1",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Byintek",
@@ -285,7 +290,7 @@
       "preco_max_historico": 1606.71,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "aliexpress": {
           "preco": 759.95,
@@ -295,7 +300,7 @@
           "cupom_validade": "2026-12-30",
           "link": "https://s.click.aliexpress.com/e/_c4F4HKKB",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:20",
+          "data_checagem": "2026-12-05 15:10",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -304,13 +309,13 @@
           "preco": 517.04,
           "link": "https://s.shopee.com.br/5fllXmMmWJ",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Byintek",
@@ -320,19 +325,19 @@
       "preco_max_historico": 1387.0,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 1020.83,
           "link": "https://s.shopee.com.br/8KmWigIGcQ",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "sim",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Byintek",
@@ -342,7 +347,7 @@
       "preco_max_historico": 3561.13,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "aliexpress": {
           "preco": 2887.97,
@@ -352,7 +357,7 @@
           "cupom_validade": "2026-12-30",
           "link": "https://s.click.aliexpress.com/e/_c38yYWQ3",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:20",
+          "data_checagem": "2026-12-05 15:10",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -361,13 +366,13 @@
           "preco": 1903.48,
           "link": "https://s.shopee.com.br/7KtzWqYei5",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Byintek",
@@ -377,7 +382,7 @@
       "preco_max_historico": 2920.08,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:20",
+      "data_verificacao": "2026-12-05 15:10",
       "marketplaces": {
         "aliexpress": {
           "preco": 2723.53,
@@ -387,7 +392,7 @@
           "cupom_validade": "2026-12-05",
           "link": "https://s.click.aliexpress.com/e/_c3zoa5Wx",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:20",
+          "data_checagem": "2026-12-05 15:10",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -396,33 +401,33 @@
           "preco": 2740.68,
           "link": "https://s.shopee.com.br/6VKsXJfbmK",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Everycom",
       "modelo": "R16",
-      "preco_atual": 1047.37,
+      "preco_atual": 1047.81,
       "preco_min_historico": 408.02,
-      "preco_max_historico": 1047.37,
+      "preco_max_historico": 1047.81,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:20",
+      "data_verificacao": "2026-12-05 15:11",
       "marketplaces": {
         "aliexpress": {
-          "preco": 1047.37,
+          "preco": 1047.81,
           "cupom": null,
           "valor_cupom": null,
           "cupom_minimo": null,
           "cupom_validade": null,
           "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=1903814&campaign=&clickref=everycom-r16&clickref2=site&clickref3=&clickref4=&clickref5=&clickref6=&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005009202429819.html&platform=pl",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:20",
+          "data_checagem": "2026-12-05 15:11",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -431,27 +436,27 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "FlixTone",
       "modelo": "D9W Mini",
-      "preco_atual": 1336.81,
+      "preco_atual": 1337.4,
       "preco_min_historico": 778.92,
       "preco_max_historico": 1881.54,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:21",
+      "data_verificacao": "2026-12-05 15:12",
       "marketplaces": {
         "aliexpress": {
-          "preco": 1336.81,
+          "preco": 1337.4,
           "cupom": "XC3RFQN8SV0X",
-          "valor_cupom": 203.13,
+          "valor_cupom": 203.21,
           "cupom_minimo": null,
           "cupom_validade": "2026-12-30",
           "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=1903814&campaign=&clickref=flixtone-d9w-mini&clickref2=site&clickref3=&clickref4=&clickref5=&clickref6=&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005009453007798.html&platform=pl",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:21",
+          "data_checagem": "2026-12-05 15:12",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -460,27 +465,27 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Formovie",
       "modelo": "Cinema Edge",
-      "preco_atual": 13241.77,
+      "preco_atual": 13247.51,
       "preco_min_historico": 8739.94,
       "preco_max_historico": 17179.7,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:21",
+      "data_verificacao": "2026-12-05 15:12",
       "marketplaces": {
         "aliexpress": {
-          "preco": 13241.77,
+          "preco": 13247.51,
           "cupom": null,
           "valor_cupom": null,
           "cupom_minimo": null,
           "cupom_validade": null,
           "link": "https://s.click.aliexpress.com/e/_c4LGbkyj",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:21",
+          "data_checagem": "2026-12-05 15:12",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -489,27 +494,27 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Formovie",
       "modelo": "Xming Episode One",
-      "preco_atual": 1711.8,
+      "preco_atual": 1712.54,
       "preco_min_historico": 1002.36,
-      "preco_max_historico": 1711.8,
+      "preco_max_historico": 1712.54,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:22",
+      "data_verificacao": "2026-12-05 15:12",
       "marketplaces": {
         "aliexpress": {
-          "preco": 1711.8,
+          "preco": 1712.54,
           "cupom": null,
           "valor_cupom": null,
           "cupom_minimo": null,
           "cupom_validade": null,
           "link": "https://s.click.aliexpress.com/e/_c3Wumt4X",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:22",
+          "data_checagem": "2026-12-05 15:12",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -518,27 +523,27 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Horlat",
       "modelo": "T9N",
-      "preco_atual": 813.76,
+      "preco_atual": 814.11,
       "preco_min_historico": 519.96,
       "preco_max_historico": 1103.64,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:22",
+      "data_verificacao": "2026-12-05 15:12",
       "marketplaces": {
         "aliexpress": {
-          "preco": 813.76,
+          "preco": 814.11,
           "cupom": null,
           "valor_cupom": null,
           "cupom_minimo": null,
           "cupom_validade": null,
           "link": "https://s.click.aliexpress.com/e/_c2QNf1JF",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:22",
+          "data_checagem": "2026-12-05 15:12",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -547,27 +552,27 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Jenovox",
       "modelo": "M5000 Mini",
-      "preco_atual": 2364.56,
+      "preco_atual": 2365.59,
       "preco_min_historico": 1567.63,
       "preco_max_historico": 3010.57,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:22",
+      "data_verificacao": "2026-12-05 15:12",
       "marketplaces": {
         "aliexpress": {
-          "preco": 2364.56,
+          "preco": 2365.59,
           "cupom": null,
           "valor_cupom": null,
           "cupom_minimo": null,
           "cupom_validade": null,
           "link": "https://s.click.aliexpress.com/e/_c4bZutuV",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:22",
+          "data_checagem": "2026-12-05 15:12",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -576,7 +581,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Magcubic",
@@ -586,19 +591,19 @@
       "preco_max_historico": 469.0,
       "historico_desde": "2026-06-19",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 382.85,
           "link": "https://s.shopee.com.br/50Z9sCWcul",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Magcubic",
@@ -608,18 +613,18 @@
       "preco_max_historico": 787.5,
       "historico_desde": "2026-07-03",
       "marketplace_vencedor": "mercado_livre",
-      "data_verificacao": "2026-12-05 09:20",
+      "data_verificacao": "2026-12-05 15:10",
       "marketplaces": {
         "mercado_livre": {
           "preco": 687.7,
           "link": "https://meli.la/25hfTc9",
-          "data_checagem": "2026-12-05 09:20"
+          "data_checagem": "2026-12-05 15:10"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Magcubic",
@@ -629,19 +634,19 @@
       "preco_max_historico": 1094.7,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 808.68,
           "link": "https://s.shopee.com.br/7pqG7mE84z",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Magcubic",
@@ -651,19 +656,19 @@
       "preco_max_historico": 1094.7,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 796.72,
           "link": "https://s.shopee.com.br/60Pin4A5Rb",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Magcubic",
@@ -673,19 +678,19 @@
       "preco_max_historico": 1199.0,
       "historico_desde": "2026-08-05",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 1056.66,
           "link": "https://s.shopee.com.br/60QmFfx84m",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Magcubic",
@@ -695,19 +700,19 @@
       "preco_max_historico": 677.37,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 579.6,
           "link": "https://s.shopee.com.br/7ptLFVjkLN",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Progaga",
@@ -717,7 +722,7 @@
       "preco_max_historico": 1231.08,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:22",
+      "data_verificacao": "2026-12-05 15:13",
       "marketplaces": {
         "aliexpress": {
           "preco": 1182.4,
@@ -727,7 +732,7 @@
           "cupom_validade": "2026-12-05",
           "link": "https://s.click.aliexpress.com/e/_c4CLvQtV",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:22",
+          "data_checagem": "2026-12-05 15:13",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -736,7 +741,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Thundeal",
@@ -746,7 +751,7 @@
       "preco_max_historico": 834.55,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:23",
+      "data_verificacao": "2026-12-05 15:13",
       "marketplaces": {
         "aliexpress": {
           "preco": 787.09,
@@ -756,7 +761,7 @@
           "cupom_validade": "2026-12-28",
           "link": "https://s.click.aliexpress.com/e/_c41eBaIn",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:23",
+          "data_checagem": "2026-12-05 15:13",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -765,7 +770,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Thundeal",
@@ -775,7 +780,7 @@
       "preco_max_historico": 709.46,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:23",
+      "data_verificacao": "2026-12-05 15:13",
       "marketplaces": {
         "aliexpress": {
           "preco": 611.7,
@@ -785,7 +790,7 @@
           "cupom_validade": null,
           "link": "https://s.click.aliexpress.com/e/_c400lFHx",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:23",
+          "data_checagem": "2026-12-05 15:13",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -794,7 +799,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Thundeal",
@@ -804,7 +809,7 @@
       "preco_max_historico": 1049.41,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:23",
+      "data_verificacao": "2026-12-05 15:13",
       "marketplaces": {
         "aliexpress": {
           "preco": 1018.63,
@@ -814,7 +819,7 @@
           "cupom_validade": "2026-12-31",
           "link": "https://s.click.aliexpress.com/e/_c3Y7pIsT",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:23",
+          "data_checagem": "2026-12-05 15:13",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -823,7 +828,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Thundeal",
@@ -833,7 +838,7 @@
       "preco_max_historico": 1009.79,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:23",
+      "data_verificacao": "2026-12-05 15:13",
       "marketplaces": {
         "aliexpress": {
           "preco": 973.27,
@@ -843,7 +848,7 @@
           "cupom_validade": "2026-12-30",
           "link": "https://s.click.aliexpress.com/e/_c3EWgcwh",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:23",
+          "data_checagem": "2026-12-05 15:13",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -852,7 +857,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Thundeal",
@@ -862,7 +867,7 @@
       "preco_max_historico": 1975.08,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:23",
+      "data_verificacao": "2026-12-05 15:14",
       "marketplaces": {
         "aliexpress": {
           "preco": 1937.91,
@@ -872,7 +877,7 @@
           "cupom_validade": "2026-12-31",
           "link": "https://s.click.aliexpress.com/e/_c3lHx9Sx",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:23",
+          "data_checagem": "2026-12-05 15:14",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -881,27 +886,27 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Touyinger",
       "modelo": "ET32",
-      "preco_atual": 925.34,
+      "preco_atual": 925.74,
       "preco_min_historico": 571.23,
       "preco_max_historico": 953.48,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:23",
+      "data_verificacao": "2026-12-05 15:14",
       "marketplaces": {
         "aliexpress": {
-          "preco": 925.34,
+          "preco": 925.74,
           "cupom": null,
           "valor_cupom": null,
           "cupom_minimo": null,
           "cupom_validade": null,
           "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=1903814&campaign=&clickref=touyinger-et32&clickref2=site&clickref3=&clickref4=&clickref5=&clickref6=&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005009242156305.html&platform=pl",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:23",
+          "data_checagem": "2026-12-05 15:14",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -910,27 +915,27 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Touyinger",
       "modelo": "L9W Ultra",
-      "preco_atual": 642.48,
+      "preco_atual": 642.76,
       "preco_min_historico": 433.77,
       "preco_max_historico": 2132.94,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:24",
+      "data_verificacao": "2026-12-05 15:14",
       "marketplaces": {
         "aliexpress": {
-          "preco": 642.48,
+          "preco": 642.76,
           "cupom": null,
           "valor_cupom": null,
           "cupom_minimo": null,
           "cupom_validade": null,
           "link": "https://s.click.aliexpress.com/e/_c3gZsecB",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:24",
+          "data_checagem": "2026-12-05 15:14",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -939,27 +944,27 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Touyinger",
       "modelo": "Q13W",
-      "preco_atual": 3365.6,
+      "preco_atual": 3367.06,
       "preco_min_historico": 1334.1,
-      "preco_max_historico": 3365.6,
+      "preco_max_historico": 3367.06,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:24",
+      "data_verificacao": "2026-12-05 15:14",
       "marketplaces": {
         "aliexpress": {
-          "preco": 3365.6,
+          "preco": 3367.06,
           "cupom": null,
           "valor_cupom": null,
           "cupom_minimo": null,
           "cupom_validade": null,
           "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=1903814&campaign=&clickref=touyinger-q13w&clickref2=site&clickref3=teste-out26&clickref4=&clickref5=&clickref6=&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005004068868098.html&platform=pl",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:24",
+          "data_checagem": "2026-12-05 15:14",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -968,7 +973,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Vevshao",
@@ -978,7 +983,7 @@
       "preco_max_historico": 1880.89,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "aliexpress": {
           "preco": 1197.38,
@@ -988,7 +993,7 @@
           "cupom_validade": null,
           "link": "https://s.click.aliexpress.com/e/_c364MAFh",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:24",
+          "data_checagem": "2026-12-05 15:14",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -997,13 +1002,13 @@
           "preco": 1116.97,
           "link": "https://s.shopee.com.br/60ObwPYJAB",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Vevshao",
@@ -1013,7 +1018,7 @@
       "preco_max_historico": 4224.03,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:24",
+      "data_verificacao": "2026-12-05 15:14",
       "marketplaces": {
         "aliexpress": {
           "preco": 2810.34,
@@ -1023,7 +1028,7 @@
           "cupom_validade": "2026-12-30",
           "link": "https://s.click.aliexpress.com/e/_c3QvX9OT",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:24",
+          "data_checagem": "2026-12-05 15:14",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -1032,27 +1037,27 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Voxflix",
       "modelo": "VF71",
-      "preco_atual": 1432.59,
+      "preco_atual": 1433.21,
       "preco_min_historico": 598.99,
-      "preco_max_historico": 1432.59,
+      "preco_max_historico": 1433.21,
       "historico_desde": "2026-05-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:24",
+      "data_verificacao": "2026-12-05 15:15",
       "marketplaces": {
         "aliexpress": {
-          "preco": 1432.59,
+          "preco": 1433.21,
           "cupom": null,
           "valor_cupom": null,
           "cupom_minimo": null,
           "cupom_validade": null,
           "link": "https://s.click.aliexpress.com/e/_c4CekUNN",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:24",
+          "data_checagem": "2026-12-05 15:15",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -1061,7 +1066,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Wanbo",
@@ -1071,19 +1076,19 @@
       "preco_max_historico": 1565.0,
       "historico_desde": "2026-05-09",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 1375.68,
           "link": "https://s.shopee.com.br/5ApUwslF4z",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Wanbo",
@@ -1104,7 +1109,7 @@
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Wanbo",
@@ -1114,24 +1119,24 @@
       "preco_max_historico": 2699.0,
       "historico_desde": "2026-05-09",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 2309.22,
           "link": "https://s.shopee.com.br/W3fOJGTwH",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         },
         "mercado_livre": {
           "preco": 2463.0,
           "link": "https://meli.la/1ywAF3b",
-          "data_checagem": "2026-12-05 09:20"
+          "data_checagem": "2026-12-05 15:10"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Everycom",
@@ -1141,19 +1146,19 @@
       "preco_max_historico": 1518.0,
       "historico_desde": "2026-05-17",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 1442.1,
           "link": "https://s.shopee.com.br/7fWpvTsyov",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Vevshao",
@@ -1163,7 +1168,7 @@
       "preco_max_historico": 6748.5,
       "historico_desde": "2026-05-20",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "aliexpress": {
           "preco": 1634.31,
@@ -1173,7 +1178,7 @@
           "cupom_validade": "2026-12-29",
           "link": "https://s.click.aliexpress.com/e/_c4qK4bMz",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:24",
+          "data_checagem": "2026-12-05 15:15",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -1182,13 +1187,13 @@
           "preco": 1543.48,
           "link": "https://s.shopee.com.br/2VojlzGQjE",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Bettdow",
@@ -1198,19 +1203,19 @@
       "preco_max_historico": 2795.88,
       "historico_desde": "2026-05-27",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 2573.7,
           "link": "https://s.shopee.com.br/6AmEs3UHLF",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Byintek",
@@ -1220,7 +1225,7 @@
       "preco_max_historico": 3720.83,
       "historico_desde": "2026-06-01",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "aliexpress": {
           "preco": 1561.05,
@@ -1230,7 +1235,7 @@
           "cupom_validade": "2026-12-30",
           "link": "https://s.click.aliexpress.com/e/_c4MHD3SN",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:25",
+          "data_checagem": "2026-12-05 15:15",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -1239,13 +1244,13 @@
           "preco": 1532.12,
           "link": "https://s.shopee.com.br/9KgAlC9dM4",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Progaga",
@@ -1255,7 +1260,7 @@
       "preco_max_historico": 2072.94,
       "historico_desde": "2026-06-04",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:25",
+      "data_verificacao": "2026-12-05 15:15",
       "marketplaces": {
         "aliexpress": {
           "preco": 1335.63,
@@ -1265,7 +1270,7 @@
           "cupom_validade": "2026-12-05",
           "link": "https://s.click.aliexpress.com/e/_c4EbwYeJ",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:25",
+          "data_checagem": "2026-12-05 15:15",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -1274,27 +1279,27 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "FlixTone",
       "modelo": "D10S",
-      "preco_atual": 2675.82,
+      "preco_atual": 2676.98,
       "preco_min_historico": 1419.17,
-      "preco_max_historico": 2675.82,
+      "preco_max_historico": 2676.98,
       "historico_desde": "2026-06-07",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:25",
+      "data_verificacao": "2026-12-05 15:15",
       "marketplaces": {
         "aliexpress": {
-          "preco": 2675.82,
+          "preco": 2676.98,
           "cupom": null,
           "valor_cupom": null,
           "cupom_minimo": null,
           "cupom_validade": null,
           "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=1903814&campaign=&clickref=flixtone-d10s&clickref2=site&clickref3=&clickref4=&clickref5=&clickref6=&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005006952317727.html&platform=pl",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:25",
+          "data_checagem": "2026-12-05 15:15",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -1303,7 +1308,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Thundeal",
@@ -1313,7 +1318,7 @@
       "preco_max_historico": 1461.24,
       "historico_desde": "2026-07-02",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:25",
+      "data_verificacao": "2026-12-05 15:15",
       "marketplaces": {
         "aliexpress": {
           "preco": 1146.31,
@@ -1323,7 +1328,7 @@
           "cupom_validade": "2026-12-05",
           "link": "https://s.click.aliexpress.com/e/_c3YHjo1f",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:25",
+          "data_checagem": "2026-12-05 15:15",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -1332,7 +1337,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Magcubic",
@@ -1342,19 +1347,19 @@
       "preco_max_historico": 1393.5,
       "historico_desde": "2026-07-13",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 891.48,
           "link": "https://s.shopee.com.br/2LYFHxkWNM",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Bettdow",
@@ -1364,24 +1369,24 @@
       "preco_max_historico": 998.75,
       "historico_desde": "2026-07-19",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 476.56,
           "link": "https://s.shopee.com.br/4LHt8Vcwuf",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         },
         "mercado_livre": {
           "preco": 499.0,
           "link": "https://meli.la/31PQs6x",
-          "data_checagem": "2026-12-05 09:20"
+          "data_checagem": "2026-12-05 15:10"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Bettdow",
@@ -1391,19 +1396,19 @@
       "preco_max_historico": 1699.0,
       "historico_desde": "2026-07-24",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 504.16,
           "link": "https://s.shopee.com.br/8fSSvtTgcO",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Magcubic",
@@ -1413,24 +1418,24 @@
       "preco_max_historico": 2347.0,
       "historico_desde": "2026-07-24",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 1136.2,
           "link": "https://s.shopee.com.br/6AlVH8ggp8",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         },
         "mercado_livre": {
           "preco": 1305.0,
           "link": "https://meli.la/1GnKusK",
-          "data_checagem": "2026-12-05 09:20"
+          "data_checagem": "2026-12-05 15:10"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Progaga",
@@ -1440,7 +1445,7 @@
       "preco_max_historico": 747.68,
       "historico_desde": "2026-07-24",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:25",
+      "data_verificacao": "2026-12-05 15:16",
       "marketplaces": {
         "aliexpress": {
           "preco": 747.68,
@@ -1450,7 +1455,7 @@
           "cupom_validade": "2026-12-05",
           "link": "https://s.click.aliexpress.com/e/_c35BxmN1",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:25",
+          "data_checagem": "2026-12-05 15:16",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -1459,7 +1464,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "XGODY",
@@ -1469,7 +1474,7 @@
       "preco_max_historico": 894.08,
       "historico_desde": "2026-07-26",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "aliexpress": {
           "preco": 877.99,
@@ -1479,7 +1484,7 @@
           "cupom_validade": null,
           "link": "https://s.click.aliexpress.com/e/_c4etjWwz",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:25",
+          "data_checagem": "2026-12-05 15:16",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -1488,13 +1493,13 @@
           "preco": 772.8,
           "link": "https://s.shopee.com.br/5Ari1Ea9er",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Byintek",
@@ -1504,7 +1509,7 @@
       "preco_max_historico": 2617.02,
       "historico_desde": "2026-09-18",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:26",
+      "data_verificacao": "2026-12-05 15:16",
       "marketplaces": {
         "aliexpress": {
           "preco": 2383.89,
@@ -1514,7 +1519,7 @@
           "cupom_validade": "2026-12-29",
           "link": "https://s.click.aliexpress.com/e/_c36r502h",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:26",
+          "data_checagem": "2026-12-05 15:16",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -1523,7 +1528,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Byintek",
@@ -1533,7 +1538,7 @@
       "preco_max_historico": 1225.12,
       "historico_desde": "2026-10-03",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "aliexpress": {
           "preco": 1225.12,
@@ -1543,7 +1548,7 @@
           "cupom_validade": "2026-12-31",
           "link": "https://s.click.aliexpress.com/e/_c3VgIloJ",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:26",
+          "data_checagem": "2026-12-05 15:16",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -1552,13 +1557,13 @@
           "preco": 882.18,
           "link": "https://s.shopee.com.br/8pmxsF1mck",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         }
       },
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Thundeal",
@@ -1568,7 +1573,7 @@
       "preco_max_historico": 2457.67,
       "historico_desde": "2026-10-09",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:26",
+      "data_verificacao": "2026-12-05 15:16",
       "marketplaces": {
         "aliexpress": {
           "preco": 2335.08,
@@ -1578,7 +1583,7 @@
           "cupom_validade": "2026-12-30",
           "link": "https://s.click.aliexpress.com/e/_mOLHocJ",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:26",
+          "data_checagem": "2026-12-05 15:16",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -1587,27 +1592,27 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Everycom",
       "modelo": "HQ11W",
-      "preco_atual": 2405.59,
+      "preco_atual": 2406.63,
       "preco_min_historico": 1306.49,
-      "preco_max_historico": 2405.59,
+      "preco_max_historico": 2406.63,
       "historico_desde": "2026-11-06",
       "marketplace_vencedor": "aliexpress",
-      "data_verificacao": "2026-12-05 09:26",
+      "data_verificacao": "2026-12-05 15:16",
       "marketplaces": {
         "aliexpress": {
-          "preco": 2405.59,
+          "preco": 2406.63,
           "cupom": null,
           "valor_cupom": null,
           "cupom_minimo": null,
           "cupom_validade": null,
           "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=1903814&campaign=&clickref=everycom-hq11w&clickref2=site&clickref3=&clickref4=&clickref5=&clickref6=&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005010712366951.html&platform=pl",
           "alerta": null,
-          "data_checagem": "2026-12-05 09:26",
+          "data_checagem": "2026-12-05 15:16",
           "cupom_plataforma": null,
           "cupom_plataforma_minimo": null,
           "cupom_plataforma_validade": null
@@ -1616,34 +1621,34 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     },
     {
       "marca": "Bettdow",
       "modelo": "AC1099",
       "preco_atual": 1528.63,
       "preco_min_historico": 1441.23,
-      "preco_max_historico": 1663.0,
+      "preco_max_historico": 2599.0,
       "historico_desde": "2026-11-08",
       "marketplace_vencedor": "shopee",
-      "data_verificacao": "2026-12-05 09:30",
+      "data_verificacao": "2026-12-05 15:20",
       "marketplaces": {
         "shopee": {
           "preco": 1528.63,
           "link": "https://s.shopee.com.br/1BNlAfn4Xl",
           "obs": null,
-          "data_checagem": "2026-12-05 09:30"
+          "data_checagem": "2026-12-05 15:20"
         },
         "mercado_livre": {
-          "preco": 1646.0,
+          "preco": 2599.0,
           "link": "https://meli.la/2kMdZFf",
-          "data_checagem": "2026-12-05 09:20"
+          "data_checagem": "2026-12-05 15:10"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2026-12-05 09:30"
+      "ultima_atualizacao": "2026-12-05 15:21"
     }
   ]
 }
