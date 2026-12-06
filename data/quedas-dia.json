@@ -1,39 +1,59 @@
 {
   "data_coleta": "06/12",
-  "hora_coleta": "09:26",
+  "hora_coleta": "15:20",
   "data_ontem": "05/12",
   "data_hoje": "06/12",
-  "total_quedas": 3,
+  "total_quedas": 25,
   "quedas": [
     {
-      "marca": "Thundeal",
-      "modelo": "TD99W",
-      "slug": "thundeal-td99w",
-      "preco_atual": 2335.08,
-      "preco_ontem": 2483.88,
-      "delta": -148.8,
-      "delta_pct": -5.99,
-      "data_checagem": "2026-12-06 09:26"
+      "marca": "XGODY",
+      "modelo": "Gimbal 7",
+      "slug": "xgody-gimbal-7",
+      "preco_atual": 699.2,
+      "preco_ontem": 772.8,
+      "delta": -73.6,
+      "delta_pct": -9.52,
+      "data_checagem": "2026-12-06 15:20"
+    },
+    {
+      "marca": "Magcubic",
+      "modelo": "HY450C",
+      "slug": "magcubic-hy450c",
+      "preco_atual": 723.12,
+      "preco_ontem": 796.72,
+      "delta": -73.6,
+      "delta_pct": -9.24,
+      "data_checagem": "2026-12-06 15:20"
+    },
+    {
+      "marca": "Magcubic",
+      "modelo": "HY450",
+      "slug": "magcubic-hy450",
+      "preco_atual": 735.08,
+      "preco_ontem": 808.68,
+      "delta": -73.6,
+      "delta_pct": -9.1,
+      "data_checagem": "2026-12-06 15:20"
+    },
+    {
+      "marca": "Everycom",
+      "modelo": "R16",
+      "slug": "everycom-r16",
+      "preco_atual": 955.44,
+      "preco_ontem": 1047.81,
+      "delta": -92.37,
+      "delta_pct": -8.82,
+      "data_checagem": "2026-12-06 15:11"
     },
     {
       "marca": "Byintek",
-      "modelo": "Magic 1",
-      "slug": "byintek-magic-1",
-      "preco_atual": 2383.89,
-      "preco_ontem": 2527.21,
-      "delta": -143.32,
-      "delta_pct": -5.67,
-      "data_checagem": "2026-12-06 09:26"
-    },
-    {
-      "marca": "Thundeal",
-      "modelo": "TD98 MINI",
-      "slug": "thundeal-td98-mini",
-      "preco_atual": 1206.05,
-      "preco_ontem": 1213.52,
-      "delta": -7.47,
-      "delta_pct": -0.62,
-      "data_checagem": "2026-12-06 09:25"
+      "modelo": "U6",
+      "slug": "byintek-u6",
+      "preco_atual": 808.58,
+      "preco_ontem": 882.18,
+      "delta": -73.6,
+      "delta_pct": -8.34,
+      "data_checagem": "2026-12-06 15:20"
     }
   ]
 }
