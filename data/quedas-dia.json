@@ -1,10 +1,20 @@
 {
   "data_coleta": "06/12",
-  "hora_coleta": "15:20",
+  "hora_coleta": "21:30",
   "data_ontem": "05/12",
   "data_hoje": "06/12",
-  "total_quedas": 25,
+  "total_quedas": 33,
   "quedas": [
+    {
+      "marca": "Everycom",
+      "modelo": "HQ11W",
+      "slug": "everycom-hq11w",
+      "preco_atual": 2162.76,
+      "preco_ontem": 2391.58,
+      "delta": -228.82,
+      "delta_pct": -9.57,
+      "data_checagem": "2026-12-06 21:26"
+    },
     {
       "marca": "XGODY",
       "modelo": "Gimbal 7",
@@ -13,7 +23,7 @@
       "preco_ontem": 772.8,
       "delta": -73.6,
       "delta_pct": -9.52,
-      "data_checagem": "2026-12-06 15:20"
+      "data_checagem": "2026-12-06 21:30"
     },
     {
       "marca": "Magcubic",
@@ -23,7 +33,7 @@
       "preco_ontem": 796.72,
       "delta": -73.6,
       "delta_pct": -9.24,
-      "data_checagem": "2026-12-06 15:20"
+      "data_checagem": "2026-12-06 21:30"
     },
     {
       "marca": "Magcubic",
@@ -33,7 +43,7 @@
       "preco_ontem": 808.68,
       "delta": -73.6,
       "delta_pct": -9.1,
-      "data_checagem": "2026-12-06 15:20"
+      "data_checagem": "2026-12-06 21:30"
     },
     {
       "marca": "Everycom",
@@ -43,17 +53,7 @@
       "preco_ontem": 1047.81,
       "delta": -92.37,
       "delta_pct": -8.82,
-      "data_checagem": "2026-12-06 15:11"
-    },
-    {
-      "marca": "Byintek",
-      "modelo": "U6",
-      "slug": "byintek-u6",
-      "preco_atual": 808.58,
-      "preco_ontem": 882.18,
-      "delta": -73.6,
-      "delta_pct": -8.34,
-      "data_checagem": "2026-12-06 15:20"
+      "data_checagem": "2026-12-06 21:21"
     }
   ]
 }
