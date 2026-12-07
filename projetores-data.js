@@ -1389,7 +1389,7 @@ window.PROJETORES_DATA = [
     "tecnologias": "HDR10, MEMC, 3D, Dolby Audio, DTS, Alexa",
     "bateria": false,
     "cap_bateria": "",
-    "video_url": "",
+    "video_url": "https://youtu.be/wrxDqdmc3MQ",
     "suporte_giratorio": false,
     "audio_qualidade": "",
     "uso_continuo": "12h",
