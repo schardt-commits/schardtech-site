@@ -1,9 +1,9 @@
 {
   "data_coleta": "09/12",
-  "hora_coleta": "09:31",
+  "hora_coleta": "15:20",
   "data_ontem": "08/12",
   "data_hoje": "09/12",
-  "total_quedas": 9,
+  "total_quedas": 30,
   "quedas": [
     {
       "marca": "Magcubic",
@@ -13,47 +13,47 @@
       "preco_ontem": 643.08,
       "delta": -112.24,
       "delta_pct": -17.45,
-      "data_checagem": "2026-12-09 09:31"
+      "data_checagem": "2026-12-09 15:20"
     },
     {
       "marca": "Byintek",
       "modelo": "Magic 1",
       "slug": "byintek-magic-1",
-      "preco_atual": 1073.59,
+      "preco_atual": 1060.22,
       "preco_ontem": 1157.6,
-      "delta": -84.01,
-      "delta_pct": -7.26,
-      "data_checagem": "2026-12-09 09:26"
+      "delta": -97.38,
+      "delta_pct": -8.41,
+      "data_checagem": "2026-12-09 15:16"
     },
     {
       "marca": "Thundeal",
       "modelo": "TD99W",
       "slug": "thundeal-td99w",
-      "preco_atual": 1745.64,
+      "preco_atual": 1724.23,
       "preco_ontem": 1877.45,
-      "delta": -131.81,
-      "delta_pct": -7.02,
-      "data_checagem": "2026-12-09 09:26"
+      "delta": -153.22,
+      "delta_pct": -8.16,
+      "data_checagem": "2026-12-09 15:16"
     },
     {
       "marca": "Byintek",
       "modelo": "U14 PRO",
       "slug": "byintek-u14-pro",
-      "preco_atual": 1400.29,
+      "preco_atual": 1383.44,
       "preco_ontem": 1494.96,
-      "delta": -94.67,
-      "delta_pct": -6.33,
-      "data_checagem": "2026-12-09 09:31"
+      "delta": -111.52,
+      "delta_pct": -7.46,
+      "data_checagem": "2026-12-09 15:20"
     },
     {
-      "marca": "Wanbo",
-      "modelo": "X5 Pro",
-      "slug": "wanbo-x5-pro",
-      "preco_atual": 2309.22,
-      "preco_ontem": 2463.0,
-      "delta": -153.78,
-      "delta_pct": -6.24,
-      "data_checagem": "2026-12-09 09:31"
+      "marca": "Thundeal",
+      "modelo": "TD98PRO",
+      "slug": "thundeal-td98pro",
+      "preco_atual": 1335.86,
+      "preco_ontem": 1430.98,
+      "delta": -95.12,
+      "delta_pct": -6.65,
+      "data_checagem": "2026-12-09 15:13"
     }
   ]
 }
