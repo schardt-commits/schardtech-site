@@ -1,39 +1,59 @@
 {
-  "data_coleta": "08/12",
-  "hora_coleta": "21:31",
-  "data_ontem": "07/12",
-  "data_hoje": "08/12",
-  "total_quedas": 3,
+  "data_coleta": "09/12",
+  "hora_coleta": "00:34",
+  "data_ontem": "08/12",
+  "data_hoje": "09/12",
+  "total_quedas": 8,
   "quedas": [
     {
-      "marca": "Bettdow",
-      "modelo": "AC1085",
-      "slug": "bettdow-ac1085",
-      "preco_atual": 444.6,
-      "preco_ontem": 522.56,
-      "delta": -77.96,
-      "delta_pct": -14.92,
-      "data_checagem": "2026-12-08 21:31"
-    },
-    {
       "marca": "Magcubic",
-      "modelo": "HY350 MAX",
-      "slug": "magcubic-hy350-max",
-      "preco_atual": 702.65,
-      "preco_ontem": 747.5,
-      "delta": -44.85,
-      "delta_pct": -6.0,
-      "data_checagem": "2026-12-08 21:20"
+      "modelo": "L018",
+      "slug": "magcubic-l018",
+      "preco_atual": 530.84,
+      "preco_ontem": 643.08,
+      "delta": -112.24,
+      "delta_pct": -17.45,
+      "data_checagem": "2026-12-09 00:34"
     },
     {
-      "marca": "Bettdow",
-      "modelo": "AC1093 PRO",
-      "slug": "bettdow-ac1093-pro",
-      "preco_atual": 484.03,
-      "preco_ontem": 494.96,
-      "delta": -10.93,
-      "delta_pct": -2.21,
-      "data_checagem": "2026-12-08 21:31"
+      "marca": "Byintek",
+      "modelo": "Magic 1",
+      "slug": "byintek-magic-1",
+      "preco_atual": 1073.59,
+      "preco_ontem": 1157.6,
+      "delta": -84.01,
+      "delta_pct": -7.26,
+      "data_checagem": "2026-12-09 00:30"
+    },
+    {
+      "marca": "Thundeal",
+      "modelo": "TD99W",
+      "slug": "thundeal-td99w",
+      "preco_atual": 1745.64,
+      "preco_ontem": 1877.45,
+      "delta": -131.81,
+      "delta_pct": -7.02,
+      "data_checagem": "2026-12-09 00:30"
+    },
+    {
+      "marca": "Byintek",
+      "modelo": "U14 PRO",
+      "slug": "byintek-u14-pro",
+      "preco_atual": 1400.29,
+      "preco_ontem": 1494.96,
+      "delta": -94.67,
+      "delta_pct": -6.33,
+      "data_checagem": "2026-12-09 00:34"
+    },
+    {
+      "marca": "Wanbo",
+      "modelo": "X5 Pro",
+      "slug": "wanbo-x5-pro",
+      "preco_atual": 2309.22,
+      "preco_ontem": 2463.0,
+      "delta": -153.78,
+      "delta_pct": -6.24,
+      "data_checagem": "2026-12-09 00:34"
     }
   ]
 }
