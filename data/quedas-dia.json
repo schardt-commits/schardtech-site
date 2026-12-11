@@ -1,29 +1,39 @@
 {
-  "data_coleta": "10/12",
-  "hora_coleta": "21:22",
-  "data_ontem": "09/12",
-  "data_hoje": "10/12",
-  "total_quedas": 2,
+  "data_coleta": "11/12",
+  "hora_coleta": "00:26",
+  "data_ontem": "10/12",
+  "data_hoje": "11/12",
+  "total_quedas": 3,
   "quedas": [
     {
-      "marca": "Thundeal",
-      "modelo": "TD80PRO",
-      "slug": "thundeal-td80pro",
-      "preco_atual": 478.89,
-      "preco_ontem": 504.18,
-      "delta": -25.29,
-      "delta_pct": -5.02,
-      "data_checagem": "2026-12-10 21:22"
+      "marca": "Everycom",
+      "modelo": "HQ11W",
+      "slug": "everycom-hq11w",
+      "preco_atual": 1724.16,
+      "preco_ontem": 1884.74,
+      "delta": -160.58,
+      "delta_pct": -8.52,
+      "data_checagem": "2026-12-11 00:26"
     },
     {
-      "marca": "Jenovox",
-      "modelo": "M5000 Mini",
-      "slug": "jenovox-m5000-mini",
-      "preco_atual": 2021.23,
-      "preco_ontem": 2033.19,
-      "delta": -11.96,
-      "delta_pct": -0.59,
-      "data_checagem": "2026-12-10 21:22"
+      "marca": "Progaga",
+      "modelo": "PG370 MAX",
+      "slug": "progaga-pg370-max",
+      "preco_atual": 489.65,
+      "preco_ontem": 502.09,
+      "delta": -12.44,
+      "delta_pct": -2.48,
+      "data_checagem": "2026-12-11 00:26"
+    },
+    {
+      "marca": "Progaga",
+      "modelo": "PG610W",
+      "slug": "progaga-pg610w",
+      "preco_atual": 948.04,
+      "preco_ontem": 968.94,
+      "delta": -20.9,
+      "delta_pct": -2.16,
+      "data_checagem": "2026-12-11 00:22"
     }
   ]
 }
