@@ -1,39 +1,59 @@
 {
-  "data_coleta": "11/12",
-  "hora_coleta": "21:26",
-  "data_ontem": "10/12",
-  "data_hoje": "11/12",
-  "total_quedas": 3,
+  "data_coleta": "12/12",
+  "hora_coleta": "00:31",
+  "data_ontem": "11/12",
+  "data_hoje": "12/12",
+  "total_quedas": 7,
   "quedas": [
     {
-      "marca": "Everycom",
-      "modelo": "HQ11W",
-      "slug": "everycom-hq11w",
-      "preco_atual": 1724.77,
-      "preco_ontem": 1884.74,
-      "delta": -159.97,
-      "delta_pct": -8.49,
-      "data_checagem": "2026-12-11 21:26"
+      "marca": "Magcubic",
+      "modelo": "L018",
+      "slug": "magcubic-l018",
+      "preco_atual": 520.73,
+      "preco_ontem": 643.08,
+      "delta": -122.35,
+      "delta_pct": -19.03,
+      "data_checagem": "2026-12-12 00:31"
     },
     {
-      "marca": "Progaga",
-      "modelo": "PG370 MAX",
-      "slug": "progaga-pg370-max",
-      "preco_atual": 490.75,
-      "preco_ontem": 502.09,
-      "delta": -11.34,
-      "delta_pct": -2.26,
-      "data_checagem": "2026-12-11 21:26"
+      "marca": "Byintek",
+      "modelo": "U6",
+      "slug": "byintek-u6",
+      "preco_atual": 716.36,
+      "preco_ontem": 771.56,
+      "delta": -55.2,
+      "delta_pct": -7.15,
+      "data_checagem": "2026-12-12 00:31"
     },
     {
-      "marca": "Progaga",
-      "modelo": "PG610W",
-      "slug": "progaga-pg610w",
-      "preco_atual": 950.18,
-      "preco_ontem": 968.94,
-      "delta": -18.76,
-      "delta_pct": -1.94,
-      "data_checagem": "2026-12-11 21:22"
+      "marca": "XGODY",
+      "modelo": "Gimbal 7",
+      "slug": "xgody-gimbal-7",
+      "preco_atual": 722.2,
+      "preco_ontem": 771.88,
+      "delta": -49.68,
+      "delta_pct": -6.44,
+      "data_checagem": "2026-12-12 00:31"
+    },
+    {
+      "marca": "Bettdow",
+      "modelo": "AC1066",
+      "slug": "bettdow-ac1066",
+      "preco_atual": 515.2,
+      "preco_ontem": 532.01,
+      "delta": -16.81,
+      "delta_pct": -3.16,
+      "data_checagem": "2026-12-12 00:31"
+    },
+    {
+      "marca": "Bettdow",
+      "modelo": "AC1073",
+      "slug": "bettdow-ac1073",
+      "preco_atual": 1149.08,
+      "preco_ontem": 1166.56,
+      "delta": -17.48,
+      "delta_pct": -1.5,
+      "data_checagem": "2026-12-12 00:31"
     }
   ]
 }
