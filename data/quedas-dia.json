@@ -1,20 +1,10 @@
 {
   "data_coleta": "12/12",
-  "hora_coleta": "00:31",
+  "hora_coleta": "09:31",
   "data_ontem": "11/12",
   "data_hoje": "12/12",
-  "total_quedas": 7,
+  "total_quedas": 6,
   "quedas": [
-    {
-      "marca": "Magcubic",
-      "modelo": "L018",
-      "slug": "magcubic-l018",
-      "preco_atual": 520.73,
-      "preco_ontem": 643.08,
-      "delta": -122.35,
-      "delta_pct": -19.03,
-      "data_checagem": "2026-12-12 00:31"
-    },
     {
       "marca": "Byintek",
       "modelo": "U6",
@@ -23,7 +13,7 @@
       "preco_ontem": 771.56,
       "delta": -55.2,
       "delta_pct": -7.15,
-      "data_checagem": "2026-12-12 00:31"
+      "data_checagem": "2026-12-12 09:31"
     },
     {
       "marca": "XGODY",
@@ -33,7 +23,7 @@
       "preco_ontem": 771.88,
       "delta": -49.68,
       "delta_pct": -6.44,
-      "data_checagem": "2026-12-12 00:31"
+      "data_checagem": "2026-12-12 09:31"
     },
     {
       "marca": "Bettdow",
@@ -43,7 +33,7 @@
       "preco_ontem": 532.01,
       "delta": -16.81,
       "delta_pct": -3.16,
-      "data_checagem": "2026-12-12 00:31"
+      "data_checagem": "2026-12-12 09:31"
     },
     {
       "marca": "Bettdow",
@@ -53,7 +43,17 @@
       "preco_ontem": 1166.56,
       "delta": -17.48,
       "delta_pct": -1.5,
-      "data_checagem": "2026-12-12 00:31"
+      "data_checagem": "2026-12-12 09:31"
+    },
+    {
+      "marca": "Byintek",
+      "modelo": "Love U4",
+      "slug": "byintek-love-u4",
+      "preco_atual": 519.8,
+      "preco_ontem": 525.27,
+      "delta": -5.47,
+      "delta_pct": -1.04,
+      "data_checagem": "2026-12-12 09:31"
     }
   ]
 }
