@@ -1,23 +1,13 @@
 {
   "metadata": {
-    "gerado_em": "2026-12-13 21:31:27",
+    "gerado_em": "2026-12-14 18:16:05",
     "total_modelos": 69,
-    "total_pontos": 8161,
+    "total_pontos": 8158,
     "fonte": "precos.db (tabela precos, preco_final)"
   },
   "modelos": {
     "Bettdow|AC1041": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:25",
-          "loja": "ml",
-          "preco": 859.0
-        },
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 894.98
-        },
         {
           "data": "2026-08-16 21:25",
           "loja": "ml",
@@ -739,7 +729,7 @@
           "preco": 1163.0
         }
       ],
-      "n": 146,
+      "n": 144,
       "min": 726.0,
       "max": 1599.0,
       "atual": 1163.0,
@@ -748,11 +738,6 @@
     },
     "Bettdow|AC1053": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 1099.5
-        },
         {
           "data": "2026-08-16 21:33",
           "loja": "shopee",
@@ -799,20 +784,15 @@
           "preco": 948.99
         }
       ],
-      "n": 10,
+      "n": 9,
       "min": 948.99,
       "max": 1099.5,
       "atual": 948.99,
       "data_min": "2026-10-14",
-      "data_max": "2026-08-15"
+      "data_max": "2026-08-16"
     },
     "Bettdow|AC1061": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 1623.63
-        },
         {
           "data": "2026-08-16 21:33",
           "loja": "shopee",
@@ -1407,6 +1387,11 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 1516.16
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 1516.16
         }
       ],
       "n": 120,
@@ -1418,11 +1403,6 @@
     },
     "Bettdow|AC1066": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 523.21
-        },
         {
           "data": "2026-08-16 21:33",
           "loja": "shopee",
@@ -2022,6 +2002,11 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 532.01
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 532.01
         }
       ],
       "n": 121,
@@ -2033,11 +2018,6 @@
     },
     "Bettdow|AC1071": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 1475.32
-        },
         {
           "data": "2026-08-16 21:33",
           "loja": "shopee",
@@ -2617,6 +2597,11 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 1433.36
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 1433.36
         }
       ],
       "n": 117,
@@ -2628,11 +2613,6 @@
     },
     "Bettdow|AC1073": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 1200.88
-        },
         {
           "data": "2026-08-16 21:33",
           "loja": "shopee",
@@ -3232,6 +3212,11 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 1166.56
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 1166.56
         }
       ],
       "n": 121,
@@ -3243,11 +3228,6 @@
     },
     "Bettdow|AC1082": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 817.88
-        },
         {
           "data": "2026-08-16 21:33",
           "loja": "shopee",
@@ -3757,6 +3737,11 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 1011.08
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 1011.08
         }
       ],
       "n": 103,
@@ -3768,16 +3753,6 @@
     },
     "Bettdow|AC1085": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:25",
-          "loja": "ml",
-          "preco": 816.0
-        },
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 671.6
-        },
         {
           "data": "2026-08-16 21:25",
           "loja": "ml",
@@ -4447,9 +4422,14 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 522.56
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 522.56
         }
       ],
-      "n": 136,
+      "n": 135,
       "min": 422.37,
       "max": 1699.0,
       "atual": 522.56,
@@ -4458,16 +4438,6 @@
     },
     "Bettdow|AC1093 PRO": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:25",
-          "loja": "ml",
-          "preco": 674.8
-        },
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 619.16
-        },
         {
           "data": "2026-08-16 21:25",
           "loja": "ml",
@@ -5647,9 +5617,14 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 494.96
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 494.96
         }
       ],
-      "n": 238,
+      "n": 237,
       "min": 399.0,
       "max": 998.75,
       "atual": 494.96,
@@ -5658,11 +5633,6 @@
     },
     "Bettdow|AC1095": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 2574.16
-        },
         {
           "data": "2026-08-16 21:33",
           "loja": "shopee",
@@ -6257,6 +6227,11 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 2573.7
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 2573.7
         }
       ],
       "n": 120,
@@ -6627,9 +6602,19 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 1517.08
+        },
+        {
+          "data": "2026-12-14 15:10",
+          "loja": "ml",
+          "preco": 1759.0
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 1517.08
         }
       ],
-      "n": 72,
+      "n": 74,
       "min": 1441.23,
       "max": 1999.0,
       "atual": 1517.08,
@@ -6653,16 +6638,6 @@
     },
     "Byintek|Love U12": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:13",
-          "loja": "aliexpress",
-          "preco": 1172.59
-        },
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 1310.13
-        },
         {
           "data": "2026-08-16 21:13",
           "loja": "aliexpress",
@@ -7797,9 +7772,14 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 982.46
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 982.46
         }
       ],
-      "n": 229,
+      "n": 228,
       "min": 719.33,
       "max": 1387.0,
       "atual": 982.46,
@@ -7908,16 +7888,6 @@
     },
     "Byintek|Love U4": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:13",
-          "loja": "aliexpress",
-          "preco": 719.91
-        },
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 684.48
-        },
         {
           "data": "2026-08-16 21:13",
           "loja": "aliexpress",
@@ -9097,14 +9067,24 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 554.76
+        },
+        {
+          "data": "2026-12-14 15:10",
+          "loja": "aliexpress",
+          "preco": 770.6
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 554.76
         }
       ],
       "n": 238,
       "min": 394.94,
-      "max": 759.95,
+      "max": 770.6,
       "atual": 554.76,
       "data_min": "2026-11-27",
-      "data_max": "2026-12-04"
+      "data_max": "2026-12-14"
     },
     "Byintek|Magic 1": {
       "pontos": [
@@ -9547,9 +9527,19 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 1546.1
+        },
+        {
+          "data": "2026-12-14 15:15",
+          "loja": "aliexpress",
+          "preco": 2562.63
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 1546.1
         }
       ],
-      "n": 88,
+      "n": 90,
       "min": 908.6,
       "max": 2617.02,
       "atual": 1546.1,
@@ -10032,27 +10022,22 @@
           "data": "2026-12-13 21:21",
           "loja": "aliexpress",
           "preco": 2038.17
+        },
+        {
+          "data": "2026-12-14 15:10",
+          "loja": "aliexpress",
+          "preco": 2434.58
         }
       ],
-      "n": 95,
+      "n": 96,
       "min": 1170.55,
       "max": 2584.94,
-      "atual": 2038.17,
+      "atual": 2434.58,
       "data_min": "2026-08-25",
       "data_max": "2026-10-31"
     },
     "Byintek|U14 PRO": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:22",
-          "loja": "aliexpress",
-          "preco": 1786.8
-        },
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 1904.39
-        },
         {
           "data": "2026-08-16 21:23",
           "loja": "aliexpress",
@@ -11227,14 +11212,24 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 1520.76
+        },
+        {
+          "data": "2026-12-14 15:14",
+          "loja": "aliexpress",
+          "preco": 1646.54
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 1673.48
         }
       ],
       "n": 237,
       "min": 1048.77,
       "max": 1904.39,
-      "atual": 1520.76,
+      "atual": 1673.48,
       "data_min": "2026-10-01",
-      "data_max": "2026-08-15"
+      "data_max": "2026-08-16"
     },
     "Byintek|U6": {
       "pontos": [
@@ -11812,9 +11807,19 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 771.56
+        },
+        {
+          "data": "2026-12-14 15:15",
+          "loja": "aliexpress",
+          "preco": 980.29
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 771.56
         }
       ],
-      "n": 115,
+      "n": 117,
       "min": 575.4,
       "max": 1225.12,
       "atual": 771.56,
@@ -11823,16 +11828,6 @@
     },
     "Byintek|U80 MAX": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:13",
-          "loja": "aliexpress",
-          "preco": 2338.89
-        },
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 2115.08
-        },
         {
           "data": "2026-08-16 21:13",
           "loja": "aliexpress",
@@ -13017,6 +13012,16 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 1635.76
+        },
+        {
+          "data": "2026-12-14 15:11",
+          "loja": "aliexpress",
+          "preco": 2745.8
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 1635.76
         }
       ],
       "n": 239,
@@ -13028,16 +13033,6 @@
     },
     "Byintek|U90 MAX": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:14",
-          "loja": "aliexpress",
-          "preco": 2175.41
-        },
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 2851.08
-        },
         {
           "data": "2026-08-16 21:14",
           "loja": "aliexpress",
@@ -13857,6 +13852,16 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 2731.18
+        },
+        {
+          "data": "2026-12-14 15:11",
+          "loja": "aliexpress",
+          "preco": 2702.1
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 2731.18
         }
       ],
       "n": 166,
@@ -13864,7 +13869,7 @@
       "max": 2851.08,
       "atual": 2731.18,
       "data_min": "2026-11-11",
-      "data_max": "2026-08-15"
+      "data_max": "2026-08-16"
     },
     "Dangbei|Mars Pro 2": {
       "pontos": [
@@ -14292,22 +14297,22 @@
           "data": "2026-12-13 21:21",
           "loja": "aliexpress",
           "preco": 8609.54
+        },
+        {
+          "data": "2026-12-14 15:11",
+          "loja": "aliexpress",
+          "preco": 9137.99
         }
       ],
-      "n": 85,
+      "n": 86,
       "min": 7239.38,
       "max": 10277.94,
-      "atual": 8609.54,
+      "atual": 9137.99,
       "data_min": "2026-10-05",
       "data_max": "2026-10-30"
     },
     "Everycom|Cubelite MAX": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 2047.0
-        },
         {
           "data": "2026-08-16 21:33",
           "loja": "shopee",
@@ -14344,12 +14349,12 @@
           "preco": 2047.0
         }
       ],
-      "n": 8,
+      "n": 7,
       "min": 2047.0,
       "max": 2047.0,
       "atual": 2047.0,
-      "data_min": "2026-08-15",
-      "data_max": "2026-08-15"
+      "data_min": "2026-08-16",
+      "data_max": "2026-08-16"
     },
     "Everycom|HQ11W": {
       "pontos": [
@@ -14542,12 +14547,17 @@
           "data": "2026-12-13 21:26",
           "loja": "aliexpress",
           "preco": 1724.98
+        },
+        {
+          "data": "2026-12-14 15:16",
+          "loja": "aliexpress",
+          "preco": 2204.18
         }
       ],
-      "n": 38,
+      "n": 39,
       "min": 1306.49,
       "max": 2391.58,
-      "atual": 1724.98,
+      "atual": 2204.18,
       "data_min": "2026-11-28",
       "data_max": "2026-12-05"
     },
@@ -15057,9 +15067,14 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 1442.1
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 1442.1
         }
       ],
-      "n": 101,
+      "n": 102,
       "min": 1426.0,
       "max": 1518.0,
       "atual": 1442.1,
@@ -15068,11 +15083,6 @@
     },
     "Everycom|R16": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:14",
-          "loja": "aliexpress",
-          "preco": 724.66
-        },
         {
           "data": "2026-08-16 21:14",
           "loja": "aliexpress",
@@ -15667,22 +15677,22 @@
           "data": "2026-12-13 21:21",
           "loja": "aliexpress",
           "preco": 675.03
+        },
+        {
+          "data": "2026-12-14 15:11",
+          "loja": "aliexpress",
+          "preco": 941.23
         }
       ],
       "n": 120,
       "min": 408.02,
       "max": 1047.81,
-      "atual": 675.03,
+      "atual": 941.23,
       "data_min": "2026-08-24",
       "data_max": "2026-12-05"
     },
     "FlixTone|D10S": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:23",
-          "loja": "aliexpress",
-          "preco": 2592.8
-        },
         {
           "data": "2026-08-16 21:23",
           "loja": "aliexpress",
@@ -16217,22 +16227,22 @@
           "data": "2026-12-13 21:25",
           "loja": "aliexpress",
           "preco": 2135.42
+        },
+        {
+          "data": "2026-12-14 15:15",
+          "loja": "aliexpress",
+          "preco": 2657.44
         }
       ],
       "n": 108,
       "min": 1580.57,
-      "max": 2592.8,
-      "atual": 2135.42,
+      "max": 2657.44,
+      "atual": 2657.44,
       "data_min": "2026-11-11",
-      "data_max": "2026-08-15"
+      "data_max": "2026-12-14"
     },
     "FlixTone|D9W Mini": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:14",
-          "loja": "aliexpress",
-          "preco": 1500.66
-        },
         {
           "data": "2026-08-16 21:14",
           "loja": "aliexpress",
@@ -16827,22 +16837,22 @@
           "data": "2026-12-13 21:21",
           "loja": "aliexpress",
           "preco": 1059.51
+        },
+        {
+          "data": "2026-12-14 15:11",
+          "loja": "aliexpress",
+          "preco": 1312.19
         }
       ],
       "n": 120,
       "min": 877.95,
       "max": 1602.9,
-      "atual": 1059.51,
+      "atual": 1312.19,
       "data_min": "2026-11-28",
       "data_max": "2026-10-16"
     },
     "FlixTone|D9W Ultra": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:15",
-          "loja": "aliexpress",
-          "preco": 2208.99
-        },
         {
           "data": "2026-08-16 21:15",
           "loja": "aliexpress",
@@ -17094,7 +17104,7 @@
           "preco": 2531.99
         }
       ],
-      "n": 51,
+      "n": 50,
       "min": 1690.95,
       "max": 2557.41,
       "atual": 2531.99,
@@ -17632,22 +17642,22 @@
           "data": "2026-12-13 21:21",
           "loja": "aliexpress",
           "preco": 10913.0
+        },
+        {
+          "data": "2026-12-14 15:11",
+          "loja": "aliexpress",
+          "preco": 13373.72
         }
       ],
-      "n": 106,
+      "n": 107,
       "min": 8972.45,
-      "max": 13247.51,
-      "atual": 10913.0,
+      "max": 13373.72,
+      "atual": 13373.72,
       "data_min": "2026-08-24",
-      "data_max": "2026-12-05"
+      "data_max": "2026-12-14"
     },
     "Formovie|Xming Episode One": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:15",
-          "loja": "aliexpress",
-          "preco": 1519.49
-        },
         {
           "data": "2026-08-16 21:15",
           "loja": "aliexpress",
@@ -18242,22 +18252,22 @@
           "data": "2026-12-13 21:22",
           "loja": "aliexpress",
           "preco": 1537.73
+        },
+        {
+          "data": "2026-12-14 15:11",
+          "loja": "aliexpress",
+          "preco": 1728.86
         }
       ],
       "n": 120,
       "min": 1318.76,
-      "max": 1712.54,
-      "atual": 1537.73,
+      "max": 1728.86,
+      "atual": 1728.86,
       "data_min": "2026-10-06",
-      "data_max": "2026-12-05"
+      "data_max": "2026-12-14"
     },
     "Horlat|T9N": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:16",
-          "loja": "aliexpress",
-          "preco": 1043.48
-        },
         {
           "data": "2026-08-16 21:16",
           "loja": "aliexpress",
@@ -18842,22 +18852,22 @@
           "data": "2026-12-13 21:22",
           "loja": "aliexpress",
           "preco": 941.71
+        },
+        {
+          "data": "2026-12-14 15:12",
+          "loja": "aliexpress",
+          "preco": 849.43
         }
       ],
       "n": 118,
       "min": 519.96,
       "max": 1095.2,
-      "atual": 941.71,
+      "atual": 849.43,
       "data_min": "2026-11-11",
       "data_max": "2026-08-16"
     },
     "Jenovox|M5000 Mini": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:16",
-          "loja": "aliexpress",
-          "preco": 2597.09
-        },
         {
           "data": "2026-08-16 21:16",
           "loja": "aliexpress",
@@ -19452,22 +19462,22 @@
           "data": "2026-12-13 21:22",
           "loja": "aliexpress",
           "preco": 2022.22
+        },
+        {
+          "data": "2026-12-14 15:12",
+          "loja": "aliexpress",
+          "preco": 2296.99
         }
       ],
       "n": 120,
       "min": 1657.93,
       "max": 2742.25,
-      "atual": 2022.22,
+      "atual": 2296.99,
       "data_min": "2026-11-01",
       "data_max": "2026-09-10"
     },
     "Magcubic|HY300": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 251.8
-        },
         {
           "data": "2026-08-16 21:33",
           "loja": "shopee",
@@ -19579,7 +19589,7 @@
           "preco": 224.73
         }
       ],
-      "n": 23,
+      "n": 22,
       "min": 195.8,
       "max": 260.3,
       "atual": 224.73,
@@ -20487,9 +20497,14 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 445.55
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 445.55
         }
       ],
-      "n": 111,
+      "n": 112,
       "min": 382.85,
       "max": 469.0,
       "atual": 445.55,
@@ -20688,11 +20703,6 @@
     },
     "Magcubic|HY350 MAX": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 689.08
-        },
         {
           "data": "2026-08-16 21:33",
           "loja": "shopee",
@@ -21337,22 +21347,22 @@
           "data": "2026-12-13 21:21",
           "loja": "ml",
           "preco": 710.12
+        },
+        {
+          "data": "2026-12-14 15:10",
+          "loja": "ml",
+          "preco": 747.5
         }
       ],
       "n": 130,
       "min": 621.0,
       "max": 787.5,
-      "atual": 710.12,
+      "atual": 747.5,
       "data_min": "2026-11-16",
       "data_max": "2026-10-16"
     },
     "Magcubic|HY450": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 690.98
-        },
         {
           "data": "2026-08-16 21:33",
           "loja": "shopee",
@@ -21757,22 +21767,22 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 827.08
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 701.27
         }
       ],
       "n": 82,
       "min": 652.28,
       "max": 827.08,
-      "atual": 827.08,
+      "atual": 701.27,
       "data_min": "2026-10-09",
       "data_max": "2026-09-23"
     },
     "Magcubic|HY450 MAX": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 1021.79
-        },
         {
           "data": "2026-08-16 21:33",
           "loja": "shopee",
@@ -22334,7 +22344,7 @@
           "preco": 1135.33
         }
       ],
-      "n": 113,
+      "n": 112,
       "min": 983.58,
       "max": 1199.0,
       "atual": 1135.33,
@@ -22907,27 +22917,22 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 919.08
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 737.11
         }
       ],
-      "n": 113,
+      "n": 114,
       "min": 713.92,
       "max": 919.08,
-      "atual": 919.08,
+      "atual": 737.11,
       "data_min": "2026-11-27",
       "data_max": "2026-09-17"
     },
     "Magcubic|HY450GT": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:25",
-          "loja": "ml",
-          "preco": 1336.0
-        },
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 1222.73
-        },
         {
           "data": "2026-08-16 21:25",
           "loja": "ml",
@@ -24077,12 +24082,22 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 1222.73
+        },
+        {
+          "data": "2026-12-14 15:10",
+          "loja": "ml",
+          "preco": 1305.0
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 1103.47
         }
       ],
       "n": 232,
       "min": 1008.42,
       "max": 2347.0,
-      "atual": 1222.73,
+      "atual": 1103.47,
       "data_min": "2026-08-31",
       "data_max": "2026-08-23"
     },
@@ -24607,27 +24622,22 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 643.08
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 580.34
         }
       ],
-      "n": 104,
+      "n": 105,
       "min": 530.84,
       "max": 643.08,
-      "atual": 643.08,
+      "atual": 580.34,
       "data_min": "2026-12-09",
       "data_max": "2026-09-17"
     },
     "Magcubic|X7": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:25",
-          "loja": "ml",
-          "preco": 997.12
-        },
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 951.79
-        },
         {
           "data": "2026-08-16 15:15",
           "loja": "ml",
@@ -25627,9 +25637,14 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 960.53
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 960.53
         }
       ],
-      "n": 202,
+      "n": 201,
       "min": 818.8,
       "max": 1393.5,
       "atual": 960.53,
@@ -25638,11 +25653,6 @@
     },
     "Progaga|PG310": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:16",
-          "loja": "aliexpress",
-          "preco": 289.7
-        },
         {
           "data": "2026-08-16 21:16",
           "loja": "aliexpress",
@@ -25904,7 +25914,7 @@
           "preco": 355.82
         }
       ],
-      "n": 53,
+      "n": 52,
       "min": 223.09,
       "max": 409.93,
       "atual": 355.82,
@@ -25913,11 +25923,6 @@
     },
     "Progaga|PG370 MAX": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:24",
-          "loja": "aliexpress",
-          "preco": 629.7
-        },
         {
           "data": "2026-08-16 21:24",
           "loja": "aliexpress",
@@ -26512,22 +26517,22 @@
           "data": "2026-12-13 21:26",
           "loja": "aliexpress",
           "preco": 490.75
+        },
+        {
+          "data": "2026-12-14 15:15",
+          "loja": "aliexpress",
+          "preco": 626.21
         }
       ],
       "n": 120,
       "min": 384.36,
       "max": 747.68,
-      "atual": 490.75,
+      "atual": 626.21,
       "data_min": "2026-11-27",
       "data_max": "2026-12-04"
     },
     "Progaga|PG610 ATV": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:23",
-          "loja": "aliexpress",
-          "preco": 1296.85
-        },
         {
           "data": "2026-08-16 21:23",
           "loja": "aliexpress",
@@ -27122,22 +27127,22 @@
           "data": "2026-12-13 21:25",
           "loja": "aliexpress",
           "preco": 1011.37
+        },
+        {
+          "data": "2026-12-14 15:15",
+          "loja": "aliexpress",
+          "preco": 1176.19
         }
       ],
       "n": 120,
       "min": 874.93,
       "max": 2072.94,
-      "atual": 1011.37,
+      "atual": 1176.19,
       "data_min": "2026-10-06",
       "data_max": "2026-09-29"
     },
     "Progaga|PG610W": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:17",
-          "loja": "aliexpress",
-          "preco": 971.41
-        },
         {
           "data": "2026-08-16 21:17",
           "loja": "aliexpress",
@@ -27732,22 +27737,22 @@
           "data": "2026-12-13 21:22",
           "loja": "aliexpress",
           "preco": 950.18
+        },
+        {
+          "data": "2026-12-14 15:12",
+          "loja": "aliexpress",
+          "preco": 2286.14
         }
       ],
       "n": 120,
       "min": 804.13,
-      "max": 1182.4,
-      "atual": 950.18,
+      "max": 2286.14,
+      "atual": 2286.14,
       "data_min": "2026-10-06",
-      "data_max": "2026-12-04"
+      "data_max": "2026-12-14"
     },
     "Thundeal|TD80PRO": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:17",
-          "loja": "aliexpress",
-          "preco": 834.55
-        },
         {
           "data": "2026-08-16 21:17",
           "loja": "aliexpress",
@@ -28342,22 +28347,22 @@
           "data": "2026-12-13 21:23",
           "loja": "aliexpress",
           "preco": 479.98
+        },
+        {
+          "data": "2026-12-14 15:12",
+          "loja": "aliexpress",
+          "preco": 767.17
         }
       ],
       "n": 120,
       "min": 402.42,
       "max": 834.55,
-      "atual": 479.98,
+      "atual": 767.17,
       "data_min": "2026-09-15",
-      "data_max": "2026-08-15"
+      "data_max": "2026-08-16"
     },
     "Thundeal|TD80W": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:17",
-          "loja": "aliexpress",
-          "preco": 640.61
-        },
         {
           "data": "2026-08-17 21:18",
           "loja": "aliexpress",
@@ -28462,22 +28467,22 @@
           "data": "2026-12-13 21:23",
           "loja": "aliexpress",
           "preco": 583.75
+        },
+        {
+          "data": "2026-12-14 15:13",
+          "loja": "aliexpress",
+          "preco": 633.89
         }
       ],
       "n": 22,
       "min": 376.17,
-      "max": 640.61,
-      "atual": 583.75,
+      "max": 633.89,
+      "atual": 633.89,
       "data_min": "2026-08-24",
-      "data_max": "2026-08-15"
+      "data_max": "2026-12-14"
     },
     "Thundeal|TD92 Pro": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:18",
-          "loja": "aliexpress",
-          "preco": 758.46
-        },
         {
           "data": "2026-08-16 21:18",
           "loja": "aliexpress",
@@ -28972,22 +28977,22 @@
           "data": "2026-12-13 21:23",
           "loja": "aliexpress",
           "preco": 780.95
+        },
+        {
+          "data": "2026-12-14 15:13",
+          "loja": "aliexpress",
+          "preco": 1085.61
         }
       ],
       "n": 100,
       "min": 568.5,
-      "max": 1053.17,
-      "atual": 780.95,
+      "max": 1085.61,
+      "atual": 1085.61,
       "data_min": "2026-09-03",
-      "data_max": "2026-12-06"
+      "data_max": "2026-12-14"
     },
     "Thundeal|TD95W": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:19",
-          "loja": "aliexpress",
-          "preco": 1007.21
-        },
         {
           "data": "2026-08-16 21:19",
           "loja": "aliexpress",
@@ -29557,22 +29562,22 @@
           "data": "2026-12-13 21:23",
           "loja": "aliexpress",
           "preco": 749.13
+        },
+        {
+          "data": "2026-12-14 15:13",
+          "loja": "aliexpress",
+          "preco": 1034.97
         }
       ],
       "n": 115,
       "min": 642.95,
-      "max": 1007.21,
-      "atual": 749.13,
+      "max": 1034.97,
+      "atual": 1034.97,
       "data_min": "2026-08-24",
-      "data_max": "2026-08-15"
+      "data_max": "2026-12-14"
     },
     "Thundeal|TD98 MINI": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:23",
-          "loja": "aliexpress",
-          "preco": 1234.98
-        },
         {
           "data": "2026-08-16 21:23",
           "loja": "aliexpress",
@@ -30134,7 +30139,7 @@
           "preco": 1209.37
         }
       ],
-      "n": 113,
+      "n": 112,
       "min": 744.98,
       "max": 1461.24,
       "atual": 1209.37,
@@ -30143,11 +30148,6 @@
     },
     "Thundeal|TD98PRO": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:19",
-          "loja": "aliexpress",
-          "preco": 1657.43
-        },
         {
           "data": "2026-08-16 21:19",
           "loja": "aliexpress",
@@ -30727,12 +30727,17 @@
           "data": "2026-12-13 21:23",
           "loja": "aliexpress",
           "preco": 1420.62
+        },
+        {
+          "data": "2026-12-14 15:13",
+          "loja": "aliexpress",
+          "preco": 1910.26
         }
       ],
       "n": 117,
       "min": 1165.94,
       "max": 1975.08,
-      "atual": 1420.62,
+      "atual": 1910.26,
       "data_min": "2026-11-01",
       "data_max": "2026-10-31"
     },
@@ -31087,22 +31092,22 @@
           "data": "2026-12-13 21:26",
           "loja": "aliexpress",
           "preco": 1863.68
+        },
+        {
+          "data": "2026-12-14 15:16",
+          "loja": "aliexpress",
+          "preco": 2517.24
         }
       ],
-      "n": 66,
+      "n": 67,
       "min": 1644.68,
-      "max": 2483.88,
-      "atual": 1863.68,
+      "max": 2517.24,
+      "atual": 2517.24,
       "data_min": "2026-11-27",
-      "data_max": "2026-12-05"
+      "data_max": "2026-12-14"
     },
     "Touyinger|ET32": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:19",
-          "loja": "aliexpress",
-          "preco": 764.75
-        },
         {
           "data": "2026-08-16 21:20",
           "loja": "aliexpress",
@@ -31684,7 +31689,7 @@
           "preco": 803.6
         }
       ],
-      "n": 117,
+      "n": 116,
       "min": 576.42,
       "max": 925.74,
       "atual": 803.6,
@@ -32272,22 +32277,22 @@
           "data": "2026-12-13 21:24",
           "loja": "aliexpress",
           "preco": 607.7
+        },
+        {
+          "data": "2026-12-14 15:13",
+          "loja": "aliexpress",
+          "preco": 608.17
         }
       ],
-      "n": 116,
+      "n": 117,
       "min": 433.77,
       "max": 2132.94,
-      "atual": 607.7,
+      "atual": 608.17,
       "data_min": "2026-11-27",
       "data_max": "2026-09-21"
     },
     "Touyinger|Q13W": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:21",
-          "loja": "aliexpress",
-          "preco": 1954.94
-        },
         {
           "data": "2026-08-16 21:21",
           "loja": "aliexpress",
@@ -32832,27 +32837,22 @@
           "data": "2026-12-13 21:24",
           "loja": "aliexpress",
           "preco": 1850.03
+        },
+        {
+          "data": "2026-12-14 15:14",
+          "loja": "aliexpress",
+          "preco": 3338.52
         }
       ],
       "n": 110,
       "min": 1499.86,
       "max": 3367.06,
-      "atual": 1850.03,
+      "atual": 3338.52,
       "data_min": "2026-08-18",
       "data_max": "2026-12-05"
     },
     "Vevshao|A10": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:21",
-          "loja": "aliexpress",
-          "preco": 1056.99
-        },
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 638.48
-        },
         {
           "data": "2026-08-16 21:21",
           "loja": "aliexpress",
@@ -33239,7 +33239,7 @@
           "preco": 2111.69
         }
       ],
-      "n": 79,
+      "n": 77,
       "min": 360.09,
       "max": 2111.69,
       "atual": 2111.69,
@@ -33248,16 +33248,6 @@
     },
     "Vevshao|A22": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:21",
-          "loja": "aliexpress",
-          "preco": 1145.2
-        },
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 1371.31
-        },
         {
           "data": "2026-08-16 21:21",
           "loja": "aliexpress",
@@ -34442,6 +34432,16 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 990.15
+        },
+        {
+          "data": "2026-12-14 15:14",
+          "loja": "aliexpress",
+          "preco": 1040.19
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 990.15
         }
       ],
       "n": 239,
@@ -34453,11 +34453,6 @@
     },
     "Vevshao|A24 MAX": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:22",
-          "loja": "aliexpress",
-          "preco": 1935.67
-        },
         {
           "data": "2026-08-16 21:22",
           "loja": "aliexpress",
@@ -35477,27 +35472,27 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 1683.48
+        },
+        {
+          "data": "2026-12-14 15:14",
+          "loja": "aliexpress",
+          "preco": 1570.35
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 1683.48
         }
       ],
-      "n": 205,
+      "n": 206,
       "min": 1031.39,
       "max": 1935.67,
       "atual": 1683.48,
       "data_min": "2026-09-15",
-      "data_max": "2026-08-15"
+      "data_max": "2026-08-16"
     },
     "Vevshao|V60": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:22",
-          "loja": "aliexpress",
-          "preco": 2616.85
-        },
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 2271.48
-        },
         {
           "data": "2026-08-16 21:22",
           "loja": "aliexpress",
@@ -36552,22 +36547,22 @@
           "data": "2026-12-06 21:24",
           "loja": "aliexpress",
           "preco": 2782.64
+        },
+        {
+          "data": "2026-12-14 15:14",
+          "loja": "aliexpress",
+          "preco": 2802.91
         }
       ],
-      "n": 213,
+      "n": 212,
       "min": 1438.45,
       "max": 4224.03,
-      "atual": 2782.64,
+      "atual": 2802.91,
       "data_min": "2026-08-24",
       "data_max": "2026-10-16"
     },
     "Voxflix|VF71": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:22",
-          "loja": "aliexpress",
-          "preco": 1182.95
-        },
         {
           "data": "2026-08-16 21:22",
           "loja": "aliexpress",
@@ -37162,27 +37157,22 @@
           "data": "2026-12-13 21:24",
           "loja": "aliexpress",
           "preco": 1197.33
+        },
+        {
+          "data": "2026-12-14 15:14",
+          "loja": "aliexpress",
+          "preco": 1386.26
         }
       ],
       "n": 120,
       "min": 645.55,
       "max": 1433.21,
-      "atual": 1197.33,
+      "atual": 1386.26,
       "data_min": "2026-08-24",
       "data_max": "2026-12-05"
     },
     "Wanbo|T2 Ultra": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:25",
-          "loja": "ml",
-          "preco": 1381.47
-        },
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 1255.94
-        },
         {
           "data": "2026-08-16 21:25",
           "loja": "ml",
@@ -38224,7 +38214,7 @@
           "preco": 1356.08
         }
       ],
-      "n": 210,
+      "n": 208,
       "min": 1113.48,
       "max": 1565.0,
       "atual": 1356.08,
@@ -38233,11 +38223,6 @@
     },
     "Wanbo|Vali 1": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:25",
-          "loja": "ml",
-          "preco": 2090.0
-        },
         {
           "data": "2026-08-16 21:25",
           "loja": "ml",
@@ -38729,7 +38714,7 @@
           "preco": 1899.0
         }
       ],
-      "n": 99,
+      "n": 98,
       "min": 1759.0,
       "max": 2199.0,
       "atual": 1899.0,
@@ -38738,16 +38723,6 @@
     },
     "Wanbo|X5 Pro": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:25",
-          "loja": "ml",
-          "preco": 2598.0
-        },
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 2309.2
-        },
         {
           "data": "2026-08-16 21:25",
           "loja": "ml",
@@ -39922,12 +39897,22 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 2309.22
+        },
+        {
+          "data": "2026-12-14 15:10",
+          "loja": "ml",
+          "preco": 2463.0
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 2542.88
         }
       ],
       "n": 237,
       "min": 2082.88,
       "max": 2699.0,
-      "atual": 2309.22,
+      "atual": 2542.88,
       "data_min": "2026-11-11",
       "data_max": "2026-10-13"
     },
@@ -40288,16 +40273,6 @@
     },
     "XGODY|Gimbal 7": {
       "pontos": [
-        {
-          "data": "2026-08-15 21:24",
-          "loja": "aliexpress",
-          "preco": 701.63
-        },
-        {
-          "data": "2026-08-15 21:33",
-          "loja": "shopee",
-          "preco": 873.08
-        },
         {
           "data": "2026-08-16 21:24",
           "loja": "aliexpress",
@@ -41492,14 +41467,24 @@
           "data": "2026-12-13 21:31",
           "loja": "shopee",
           "preco": 753.48
+        },
+        {
+          "data": "2026-12-14 15:15",
+          "loja": "aliexpress",
+          "preco": 936.99
+        },
+        {
+          "data": "2026-12-14 15:20",
+          "loja": "shopee",
+          "preco": 707.48
         }
       ],
       "n": 241,
       "min": 524.04,
-      "max": 923.99,
-      "atual": 753.48,
+      "max": 936.99,
+      "atual": 707.48,
       "data_min": "2026-11-27",
-      "data_max": "2026-12-05"
+      "data_max": "2026-12-14"
     }
   }
 }
