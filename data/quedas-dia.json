@@ -1,9 +1,9 @@
 {
   "data_coleta": "14/12",
-  "hora_coleta": "15:20",
+  "hora_coleta": "21:30",
   "data_ontem": "13/12",
   "data_hoje": "14/12",
-  "total_quedas": 6,
+  "total_quedas": 7,
   "quedas": [
     {
       "marca": "Magcubic",
@@ -13,7 +13,7 @@
       "preco_ontem": 919.08,
       "delta": -181.97,
       "delta_pct": -19.8,
-      "data_checagem": "2026-12-14 15:20"
+      "data_checagem": "2026-12-14 21:30"
     },
     {
       "marca": "Magcubic",
@@ -23,7 +23,7 @@
       "preco_ontem": 827.08,
       "delta": -125.81,
       "delta_pct": -15.21,
-      "data_checagem": "2026-12-14 15:20"
+      "data_checagem": "2026-12-14 21:30"
     },
     {
       "marca": "Horlat",
@@ -33,17 +33,7 @@
       "preco_ontem": 941.71,
       "delta": -92.28,
       "delta_pct": -9.8,
-      "data_checagem": "2026-12-14 15:12"
-    },
-    {
-      "marca": "Magcubic",
-      "modelo": "L018",
-      "slug": "magcubic-l018",
-      "preco_atual": 580.34,
-      "preco_ontem": 643.08,
-      "delta": -62.74,
-      "delta_pct": -9.76,
-      "data_checagem": "2026-12-14 15:20"
+      "data_checagem": "2026-12-14 21:22"
     },
     {
       "marca": "Magcubic",
@@ -53,7 +43,17 @@
       "preco_ontem": 1222.73,
       "delta": -119.26,
       "delta_pct": -9.75,
-      "data_checagem": "2026-12-14 15:20"
+      "data_checagem": "2026-12-14 21:30"
+    },
+    {
+      "marca": "Magcubic",
+      "modelo": "L018",
+      "slug": "magcubic-l018",
+      "preco_atual": 585.58,
+      "preco_ontem": 643.08,
+      "delta": -57.5,
+      "delta_pct": -8.94,
+      "data_checagem": "2026-12-14 21:30"
     }
   ]
 }
