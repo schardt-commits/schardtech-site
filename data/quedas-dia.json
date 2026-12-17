@@ -1,39 +1,59 @@
 {
-  "data_coleta": "15/12",
-  "hora_coleta": "00:30",
-  "data_ontem": "14/12",
-  "data_hoje": "15/12",
-  "total_quedas": 3,
+  "data_coleta": "17/12",
+  "hora_coleta": "15:20",
+  "data_ontem": "16/12",
+  "data_hoje": "17/12",
+  "total_quedas": 23,
   "quedas": [
     {
       "marca": "Magcubic",
-      "modelo": "HY350 MAX",
-      "slug": "magcubic-hy350-max",
-      "preco_atual": 652.28,
-      "preco_ontem": 689.08,
-      "delta": -36.8,
-      "delta_pct": -5.34,
-      "data_checagem": "2026-12-15 00:30"
+      "modelo": "HY450 MAX",
+      "slug": "magcubic-hy450-max",
+      "preco_atual": 1195.08,
+      "preco_ontem": 2024.0,
+      "delta": -828.92,
+      "delta_pct": -40.95,
+      "data_checagem": "2026-12-17 15:20"
     },
     {
       "marca": "FlixTone",
-      "modelo": "D9W Mini",
-      "slug": "flixtone-d9w-mini",
-      "preco_atual": 1284.65,
-      "preco_ontem": 1312.19,
-      "delta": -27.54,
-      "delta_pct": -2.1,
-      "data_checagem": "2026-12-15 00:21"
+      "modelo": "D10S",
+      "slug": "flixtone-d10s",
+      "preco_atual": 2079.14,
+      "preco_ontem": 2646.7,
+      "delta": -567.56,
+      "delta_pct": -21.44,
+      "data_checagem": "2026-12-17 15:15"
+    },
+    {
+      "marca": "Formovie",
+      "modelo": "Cinema Edge",
+      "slug": "formovie-cinema-edge",
+      "preco_atual": 11369.88,
+      "preco_ontem": 13307.75,
+      "delta": -1937.87,
+      "delta_pct": -14.56,
+      "data_checagem": "2026-12-17 15:11"
     },
     {
       "marca": "Magcubic",
-      "modelo": "L018",
-      "slug": "magcubic-l018",
-      "preco_atual": 580.34,
-      "preco_ontem": 585.58,
-      "delta": -5.24,
-      "delta_pct": -0.89,
-      "data_checagem": "2026-12-15 00:30"
+      "modelo": "HY450GT",
+      "slug": "magcubic-hy450gt",
+      "preco_atual": 1161.55,
+      "preco_ontem": 1222.73,
+      "delta": -61.18,
+      "delta_pct": -5.0,
+      "data_checagem": "2026-12-17 15:20"
+    },
+    {
+      "marca": "Thundeal",
+      "modelo": "TD95W",
+      "slug": "thundeal-td95w",
+      "preco_atual": 863.98,
+      "preco_ontem": 899.12,
+      "delta": -35.14,
+      "delta_pct": -3.91,
+      "data_checagem": "2026-12-17 15:13"
     }
   ]
 }
