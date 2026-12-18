@@ -2135,7 +2135,7 @@ window.PROJETORES_DATA = [
     "tecnologia": "LCD LED",
     "resolucao_nativa": "1920x1080",
     "resolucao_max": "4k 30hz",
-    "brilho_ansi": 260,
+    "brilho_ansi": 190,
     "audio_w": "8",
     "distancia_100pol": "2.9m",
     "distancia_100pol_m": 2.9,
