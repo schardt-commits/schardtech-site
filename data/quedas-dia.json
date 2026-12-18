@@ -1,9 +1,9 @@
 {
   "data_coleta": "17/12",
-  "hora_coleta": "15:20",
+  "hora_coleta": "21:30",
   "data_ontem": "16/12",
   "data_hoje": "17/12",
-  "total_quedas": 23,
+  "total_quedas": 20,
   "quedas": [
     {
       "marca": "Magcubic",
@@ -13,7 +13,7 @@
       "preco_ontem": 2024.0,
       "delta": -828.92,
       "delta_pct": -40.95,
-      "data_checagem": "2026-12-17 15:20"
+      "data_checagem": "2026-12-17 21:30"
     },
     {
       "marca": "FlixTone",
@@ -23,7 +23,7 @@
       "preco_ontem": 2646.7,
       "delta": -567.56,
       "delta_pct": -21.44,
-      "data_checagem": "2026-12-17 15:15"
+      "data_checagem": "2026-12-17 21:25"
     },
     {
       "marca": "Formovie",
@@ -33,17 +33,7 @@
       "preco_ontem": 13307.75,
       "delta": -1937.87,
       "delta_pct": -14.56,
-      "data_checagem": "2026-12-17 15:11"
-    },
-    {
-      "marca": "Magcubic",
-      "modelo": "HY450GT",
-      "slug": "magcubic-hy450gt",
-      "preco_atual": 1161.55,
-      "preco_ontem": 1222.73,
-      "delta": -61.18,
-      "delta_pct": -5.0,
-      "data_checagem": "2026-12-17 15:20"
+      "data_checagem": "2026-12-17 21:21"
     },
     {
       "marca": "Thundeal",
@@ -53,7 +43,17 @@
       "preco_ontem": 899.12,
       "delta": -35.14,
       "delta_pct": -3.91,
-      "data_checagem": "2026-12-17 15:13"
+      "data_checagem": "2026-12-17 21:23"
+    },
+    {
+      "marca": "XGODY",
+      "modelo": "Gimbal 7",
+      "slug": "xgody-gimbal-7",
+      "preco_atual": 760.84,
+      "preco_ontem": 771.88,
+      "delta": -11.04,
+      "delta_pct": -1.43,
+      "data_checagem": "2026-12-17 21:30"
     }
   ]
 }
