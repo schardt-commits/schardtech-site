@@ -1,59 +1,39 @@
 {
-  "data_coleta": "17/12",
-  "hora_coleta": "21:30",
-  "data_ontem": "16/12",
-  "data_hoje": "17/12",
-  "total_quedas": 20,
+  "data_coleta": "18/12",
+  "hora_coleta": "00:31",
+  "data_ontem": "17/12",
+  "data_hoje": "18/12",
+  "total_quedas": 3,
   "quedas": [
     {
-      "marca": "Magcubic",
-      "modelo": "HY450 MAX",
-      "slug": "magcubic-hy450-max",
-      "preco_atual": 1195.08,
-      "preco_ontem": 2024.0,
-      "delta": -828.92,
-      "delta_pct": -40.95,
-      "data_checagem": "2026-12-17 21:30"
+      "marca": "Byintek",
+      "modelo": "Love U12",
+      "slug": "byintek-u12",
+      "preco_atual": 909.78,
+      "preco_ontem": 982.56,
+      "delta": -72.78,
+      "delta_pct": -7.41,
+      "data_checagem": "2026-12-18 00:31"
     },
     {
-      "marca": "FlixTone",
-      "modelo": "D10S",
-      "slug": "flixtone-d10s",
-      "preco_atual": 2079.14,
-      "preco_ontem": 2646.7,
-      "delta": -567.56,
-      "delta_pct": -21.44,
-      "data_checagem": "2026-12-17 21:25"
+      "marca": "Byintek",
+      "modelo": "U80 MAX",
+      "slug": "byintek-u80-max",
+      "preco_atual": 1609.08,
+      "preco_ontem": 1635.76,
+      "delta": -26.68,
+      "delta_pct": -1.63,
+      "data_checagem": "2026-12-18 00:31"
     },
     {
-      "marca": "Formovie",
-      "modelo": "Cinema Edge",
-      "slug": "formovie-cinema-edge",
-      "preco_atual": 11369.88,
-      "preco_ontem": 13307.75,
-      "delta": -1937.87,
-      "delta_pct": -14.56,
-      "data_checagem": "2026-12-17 21:21"
-    },
-    {
-      "marca": "Thundeal",
-      "modelo": "TD95W",
-      "slug": "thundeal-td95w",
-      "preco_atual": 863.98,
-      "preco_ontem": 899.12,
-      "delta": -35.14,
-      "delta_pct": -3.91,
-      "data_checagem": "2026-12-17 21:23"
-    },
-    {
-      "marca": "XGODY",
-      "modelo": "Gimbal 7",
-      "slug": "xgody-gimbal-7",
-      "preco_atual": 760.84,
-      "preco_ontem": 771.88,
-      "delta": -11.04,
-      "delta_pct": -1.43,
-      "data_checagem": "2026-12-17 21:30"
+      "marca": "Byintek",
+      "modelo": "U90 MAX",
+      "slug": "byintek-u90-max",
+      "preco_atual": 2639.48,
+      "preco_ontem": 2647.76,
+      "delta": -8.28,
+      "delta_pct": -0.31,
+      "data_checagem": "2026-12-18 00:31"
     }
   ]
 }
