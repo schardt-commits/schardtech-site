@@ -1,9 +1,9 @@
 {
   "data_coleta": "18/12",
-  "hora_coleta": "09:30",
+  "hora_coleta": "15:20",
   "data_ontem": "17/12",
   "data_hoje": "18/12",
-  "total_quedas": 1,
+  "total_quedas": 24,
   "quedas": [
     {
       "marca": "Magcubic",
@@ -13,7 +13,47 @@
       "preco_ontem": 1287.08,
       "delta": -86.08,
       "delta_pct": -6.69,
-      "data_checagem": "2026-12-18 09:30"
+      "data_checagem": "2026-12-18 15:20"
+    },
+    {
+      "marca": "Byintek",
+      "modelo": "Plato T5 MAX",
+      "slug": "byintek-plato-t5-max",
+      "preco_atual": 2397.61,
+      "preco_ontem": 2415.64,
+      "delta": -18.03,
+      "delta_pct": -0.75,
+      "data_checagem": "2026-12-18 15:10"
+    },
+    {
+      "marca": "Byintek",
+      "modelo": "U14 PRO",
+      "slug": "byintek-u14-pro",
+      "preco_atual": 1560.05,
+      "preco_ontem": 1571.79,
+      "delta": -11.74,
+      "delta_pct": -0.75,
+      "data_checagem": "2026-12-18 15:20"
+    },
+    {
+      "marca": "Progaga",
+      "modelo": "PG370 MAX",
+      "slug": "progaga-pg370-max",
+      "preco_atual": 606.85,
+      "preco_ontem": 611.42,
+      "delta": -4.57,
+      "delta_pct": -0.75,
+      "data_checagem": "2026-12-18 15:15"
+    },
+    {
+      "marca": "Thundeal",
+      "modelo": "TD80PRO",
+      "slug": "thundeal-td80pro",
+      "preco_atual": 729.26,
+      "preco_ontem": 734.75,
+      "delta": -5.49,
+      "delta_pct": -0.75,
+      "data_checagem": "2026-12-18 15:12"
     }
   ]
 }
