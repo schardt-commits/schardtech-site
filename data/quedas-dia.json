@@ -1,8 +1,19 @@
 {
   "data_coleta": "19/12",
-  "hora_coleta": "",
+  "hora_coleta": "09:22",
   "data_ontem": "18/12",
   "data_hoje": "19/12",
-  "total_quedas": 0,
-  "quedas": []
+  "total_quedas": 1,
+  "quedas": [
+    {
+      "marca": "Thundeal",
+      "modelo": "TD80PRO",
+      "slug": "thundeal-td80pro",
+      "preco_atual": 644.05,
+      "preco_ontem": 729.26,
+      "delta": -85.21,
+      "delta_pct": -11.68,
+      "data_checagem": "2026-12-19 09:22"
+    }
+  ]
 }
