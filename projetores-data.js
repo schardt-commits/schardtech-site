@@ -2150,7 +2150,7 @@ window.PROJETORES_DATA = [
     "bateria": false,
     "cap_bateria": "",
     "video_url": "https://youtu.be/ytkdvF1rmQw",
-    "suporte_giratorio": false,
+    "suporte_giratorio": true,
     "audio_qualidade": "",
     "uso_continuo": "4h",
     "preco_min": 450,
