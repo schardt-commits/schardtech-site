@@ -1,59 +1,8 @@
 {
-  "data_coleta": "19/12",
-  "hora_coleta": "21:30",
-  "data_ontem": "18/12",
-  "data_hoje": "19/12",
-  "total_quedas": 22,
-  "quedas": [
-    {
-      "marca": "Thundeal",
-      "modelo": "TD80PRO",
-      "slug": "thundeal-td80pro",
-      "preco_atual": 644.05,
-      "preco_ontem": 729.26,
-      "delta": -85.21,
-      "delta_pct": -11.68,
-      "data_checagem": "2026-12-19 21:22"
-    },
-    {
-      "marca": "Magcubic",
-      "modelo": "HY350 MAX",
-      "slug": "magcubic-hy350-max",
-      "preco_atual": 652.28,
-      "preco_ontem": 701.5,
-      "delta": -49.22,
-      "delta_pct": -7.02,
-      "data_checagem": "2026-12-19 21:30"
-    },
-    {
-      "marca": "Bettdow",
-      "modelo": "AC1099",
-      "slug": "bettdow-ac1099",
-      "preco_atual": 1609.08,
-      "preco_ontem": 1653.0,
-      "delta": -43.92,
-      "delta_pct": -2.66,
-      "data_checagem": "2026-12-19 21:30"
-    },
-    {
-      "marca": "Byintek",
-      "modelo": "Magic 1",
-      "slug": "byintek-magic-1",
-      "preco_atual": 1627.48,
-      "preco_ontem": 1655.08,
-      "delta": -27.6,
-      "delta_pct": -1.67,
-      "data_checagem": "2026-12-19 21:30"
-    },
-    {
-      "marca": "Bettdow",
-      "modelo": "AC1071",
-      "slug": "bettdow-ac1071",
-      "preco_atual": 1506.96,
-      "preco_ontem": 1526.28,
-      "delta": -19.32,
-      "delta_pct": -1.27,
-      "data_checagem": "2026-12-19 21:30"
-    }
-  ]
+  "data_coleta": "20/12",
+  "hora_coleta": "",
+  "data_ontem": "19/12",
+  "data_hoje": "20/12",
+  "total_quedas": 0,
+  "quedas": []
 }
