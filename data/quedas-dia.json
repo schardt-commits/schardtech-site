@@ -1,19 +1,19 @@
 {
   "data_coleta": "22/12",
-  "hora_coleta": "09:30",
+  "hora_coleta": "15:20",
   "data_ontem": "21/12",
   "data_hoje": "22/12",
-  "total_quedas": 4,
+  "total_quedas": 26,
   "quedas": [
     {
       "marca": "Progaga",
       "modelo": "PG370 MAX",
       "slug": "progaga-pg370-max",
-      "preco_atual": 628.44,
+      "preco_atual": 626.79,
       "preco_ontem": 698.76,
-      "delta": -70.32,
-      "delta_pct": -10.06,
-      "data_checagem": "2026-12-22 09:25"
+      "delta": -71.97,
+      "delta_pct": -10.3,
+      "data_checagem": "2026-12-22 15:15"
     },
     {
       "marca": "Magcubic",
@@ -23,17 +23,17 @@
       "preco_ontem": 643.08,
       "delta": -45.08,
       "delta_pct": -7.01,
-      "data_checagem": "2026-12-22 09:30"
+      "data_checagem": "2026-12-22 15:20"
     },
     {
       "marca": "Byintek",
       "modelo": "Magic 1",
       "slug": "byintek-magic-1",
-      "preco_atual": 1134.62,
+      "preco_atual": 1131.16,
       "preco_ontem": 1143.74,
-      "delta": -9.12,
-      "delta_pct": -0.8,
-      "data_checagem": "2026-12-22 09:30"
+      "delta": -12.58,
+      "delta_pct": -1.1,
+      "data_checagem": "2026-12-22 15:20"
     },
     {
       "marca": "Byintek",
@@ -43,7 +43,17 @@
       "preco_ontem": 1701.08,
       "delta": -10.12,
       "delta_pct": -0.59,
-      "data_checagem": "2026-12-22 09:30"
+      "data_checagem": "2026-12-22 15:20"
+    },
+    {
+      "marca": "FlixTone",
+      "modelo": "D10S",
+      "slug": "flixtone-d10s",
+      "preco_atual": 1774.1,
+      "preco_ontem": 1779.89,
+      "delta": -5.79,
+      "delta_pct": -0.33,
+      "data_checagem": "2026-12-22 15:15"
     }
   ]
 }
