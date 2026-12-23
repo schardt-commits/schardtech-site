@@ -1,59 +1,59 @@
 {
   "data_coleta": "23/12",
-  "hora_coleta": "00:30",
+  "hora_coleta": "13:06",
   "data_ontem": "22/12",
   "data_hoje": "23/12",
-  "total_quedas": 5,
+  "total_quedas": 28,
   "quedas": [
     {
       "marca": "Thundeal",
       "modelo": "TD98PRO",
       "slug": "thundeal-td98pro",
-      "preco_atual": 1121.64,
+      "preco_atual": 1115.76,
       "preco_ontem": 1216.2,
-      "delta": -94.56,
-      "delta_pct": -7.78,
-      "data_checagem": "2026-12-23 00:26"
+      "delta": -100.44,
+      "delta_pct": -8.26,
+      "data_checagem": "2026-12-23 12:59"
     },
     {
       "marca": "Thundeal",
       "modelo": "TD99W",
       "slug": "thundeal-td99w",
-      "preco_atual": 1701.23,
+      "preco_atual": 1692.74,
       "preco_ontem": 1826.33,
-      "delta": -125.1,
-      "delta_pct": -6.85,
-      "data_checagem": "2026-12-23 00:26"
+      "delta": -133.59,
+      "delta_pct": -7.31,
+      "data_checagem": "2026-12-23 13:01"
     },
     {
       "marca": "Byintek",
       "modelo": "U14 PRO",
       "slug": "byintek-u14-pro",
-      "preco_atual": 1277.98,
+      "preco_atual": 1271.4,
       "preco_ontem": 1371.13,
-      "delta": -93.15,
-      "delta_pct": -6.79,
-      "data_checagem": "2026-12-23 00:30"
+      "delta": -99.73,
+      "delta_pct": -7.27,
+      "data_checagem": "2026-12-23 13:06"
     },
     {
       "marca": "Thundeal",
       "modelo": "TD98 MINI",
       "slug": "thundeal-td98-mini",
-      "preco_atual": 1262.97,
+      "preco_atual": 1256.89,
       "preco_ontem": 1335.88,
-      "delta": -72.91,
-      "delta_pct": -5.46,
-      "data_checagem": "2026-12-23 00:25"
+      "delta": -78.99,
+      "delta_pct": -5.91,
+      "data_checagem": "2026-12-23 13:00"
     },
     {
       "marca": "XGODY",
       "modelo": "Gimbal 7",
       "slug": "xgody-gimbal-7",
-      "preco_atual": 724.99,
+      "preco_atual": 721.67,
       "preco_ontem": 760.84,
-      "delta": -35.85,
-      "delta_pct": -4.71,
-      "data_checagem": "2026-12-23 00:30"
+      "delta": -39.17,
+      "delta_pct": -5.15,
+      "data_checagem": "2026-12-23 13:06"
     }
   ]
 }
