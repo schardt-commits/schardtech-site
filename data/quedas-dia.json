@@ -1,59 +1,59 @@
 {
-  "data_coleta": "22/12",
-  "hora_coleta": "21:30",
-  "data_ontem": "21/12",
-  "data_hoje": "22/12",
-  "total_quedas": 26,
+  "data_coleta": "23/12",
+  "hora_coleta": "00:30",
+  "data_ontem": "22/12",
+  "data_hoje": "23/12",
+  "total_quedas": 5,
   "quedas": [
     {
-      "marca": "Progaga",
-      "modelo": "PG370 MAX",
-      "slug": "progaga-pg370-max",
-      "preco_atual": 626.79,
-      "preco_ontem": 698.76,
-      "delta": -71.97,
-      "delta_pct": -10.3,
-      "data_checagem": "2026-12-22 21:25"
+      "marca": "Thundeal",
+      "modelo": "TD98PRO",
+      "slug": "thundeal-td98pro",
+      "preco_atual": 1121.64,
+      "preco_ontem": 1216.2,
+      "delta": -94.56,
+      "delta_pct": -7.78,
+      "data_checagem": "2026-12-23 00:26"
     },
     {
-      "marca": "Magcubic",
-      "modelo": "L018",
-      "slug": "magcubic-l018",
-      "preco_atual": 598.0,
-      "preco_ontem": 643.08,
-      "delta": -45.08,
-      "delta_pct": -7.01,
-      "data_checagem": "2026-12-22 21:30"
-    },
-    {
-      "marca": "Byintek",
-      "modelo": "Magic 1",
-      "slug": "byintek-magic-1",
-      "preco_atual": 1131.16,
-      "preco_ontem": 1143.74,
-      "delta": -12.58,
-      "delta_pct": -1.1,
-      "data_checagem": "2026-12-22 21:30"
+      "marca": "Thundeal",
+      "modelo": "TD99W",
+      "slug": "thundeal-td99w",
+      "preco_atual": 1701.23,
+      "preco_ontem": 1826.33,
+      "delta": -125.1,
+      "delta_pct": -6.85,
+      "data_checagem": "2026-12-23 00:26"
     },
     {
       "marca": "Byintek",
-      "modelo": "U80 MAX",
-      "slug": "byintek-u80-max",
-      "preco_atual": 1690.96,
-      "preco_ontem": 1701.08,
-      "delta": -10.12,
-      "delta_pct": -0.59,
-      "data_checagem": "2026-12-22 21:30"
+      "modelo": "U14 PRO",
+      "slug": "byintek-u14-pro",
+      "preco_atual": 1277.98,
+      "preco_ontem": 1371.13,
+      "delta": -93.15,
+      "delta_pct": -6.79,
+      "data_checagem": "2026-12-23 00:30"
     },
     {
-      "marca": "FlixTone",
-      "modelo": "D10S",
-      "slug": "flixtone-d10s",
-      "preco_atual": 1774.1,
-      "preco_ontem": 1779.89,
-      "delta": -5.79,
-      "delta_pct": -0.33,
-      "data_checagem": "2026-12-22 21:25"
+      "marca": "Thundeal",
+      "modelo": "TD98 MINI",
+      "slug": "thundeal-td98-mini",
+      "preco_atual": 1262.97,
+      "preco_ontem": 1335.88,
+      "delta": -72.91,
+      "delta_pct": -5.46,
+      "data_checagem": "2026-12-23 00:25"
+    },
+    {
+      "marca": "XGODY",
+      "modelo": "Gimbal 7",
+      "slug": "xgody-gimbal-7",
+      "preco_atual": 724.99,
+      "preco_ontem": 760.84,
+      "delta": -35.85,
+      "delta_pct": -4.71,
+      "data_checagem": "2026-12-23 00:30"
     }
   ]
 }
