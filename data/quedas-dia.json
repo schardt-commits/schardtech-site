@@ -1,39 +1,8 @@
 {
-  "data_coleta": "24/12",
-  "hora_coleta": "21:30",
-  "data_ontem": "23/12",
-  "data_hoje": "24/12",
-  "total_quedas": 3,
-  "quedas": [
-    {
-      "marca": "Bettdow",
-      "modelo": "AC1093 PRO",
-      "slug": "bettdow-ac1093-pro",
-      "preco_atual": 399.0,
-      "preco_ontem": 494.96,
-      "delta": -95.96,
-      "delta_pct": -19.39,
-      "data_checagem": "2026-12-24 21:30"
-    },
-    {
-      "marca": "Magcubic",
-      "modelo": "L018",
-      "slug": "magcubic-l018",
-      "preco_atual": 598.0,
-      "preco_ontem": 643.08,
-      "delta": -45.08,
-      "delta_pct": -7.01,
-      "data_checagem": "2026-12-24 21:30"
-    },
-    {
-      "marca": "Everycom",
-      "modelo": "HQ11W",
-      "slug": "everycom-hq11w",
-      "preco_atual": 2137.96,
-      "preco_ontem": 2263.84,
-      "delta": -125.88,
-      "delta_pct": -5.56,
-      "data_checagem": "2026-12-24 21:26"
-    }
-  ]
+  "data_coleta": "25/12",
+  "hora_coleta": "",
+  "data_ontem": "24/12",
+  "data_hoje": "25/12",
+  "total_quedas": 0,
+  "quedas": []
 }
