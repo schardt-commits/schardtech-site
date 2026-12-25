@@ -1,8 +1,29 @@
 {
   "data_coleta": "25/12",
-  "hora_coleta": "",
+  "hora_coleta": "09:30",
   "data_ontem": "24/12",
   "data_hoje": "25/12",
-  "total_quedas": 0,
-  "quedas": []
+  "total_quedas": 2,
+  "quedas": [
+    {
+      "marca": "Byintek",
+      "modelo": "U6",
+      "slug": "byintek-u6",
+      "preco_atual": 849.45,
+      "preco_ontem": 863.56,
+      "delta": -14.11,
+      "delta_pct": -1.63,
+      "data_checagem": "2026-12-25 09:30"
+    },
+    {
+      "marca": "XGODY",
+      "modelo": "Gimbal 7",
+      "slug": "xgody-gimbal-7",
+      "preco_atual": 759.92,
+      "preco_ontem": 760.84,
+      "delta": -0.92,
+      "delta_pct": -0.12,
+      "data_checagem": "2026-12-25 09:30"
+    }
+  ]
 }
