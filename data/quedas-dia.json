@@ -1,59 +1,19 @@
 {
-  "data_coleta": "25/12",
-  "hora_coleta": "21:30",
-  "data_ontem": "24/12",
-  "data_hoje": "25/12",
-  "total_quedas": 12,
+  "data_coleta": "26/12",
+  "hora_coleta": "00:30",
+  "data_ontem": "25/12",
+  "data_hoje": "26/12",
+  "total_quedas": 1,
   "quedas": [
     {
       "marca": "XGODY",
       "modelo": "Gimbal 7",
       "slug": "xgody-gimbal-7",
-      "preco_atual": 759.92,
-      "preco_ontem": 760.84,
-      "delta": -0.92,
-      "delta_pct": -0.12,
-      "data_checagem": "2026-12-25 21:30"
-    },
-    {
-      "marca": "Everycom",
-      "modelo": "HQ11W",
-      "slug": "everycom-hq11w",
-      "preco_atual": 2136.95,
-      "preco_ontem": 2137.96,
-      "delta": -1.01,
-      "delta_pct": -0.05,
-      "data_checagem": "2026-12-25 21:26"
-    },
-    {
-      "marca": "Jenovox",
-      "modelo": "M5000 Mini",
-      "slug": "jenovox-m5000-mini",
-      "preco_atual": 2253.89,
-      "preco_ontem": 2255.13,
-      "delta": -1.24,
-      "delta_pct": -0.05,
-      "data_checagem": "2026-12-25 21:22"
-    },
-    {
-      "marca": "Dangbei",
-      "modelo": "Mars Pro 2",
-      "slug": "dangbei-mars-pro-2",
-      "preco_atual": 8952.99,
-      "preco_ontem": 8956.99,
-      "delta": -4.0,
-      "delta_pct": -0.04,
-      "data_checagem": "2026-12-25 21:21"
-    },
-    {
-      "marca": "Everycom",
-      "modelo": "R16",
-      "slug": "everycom-r16",
-      "preco_atual": 922.16,
-      "preco_ontem": 922.57,
-      "delta": -0.41,
-      "delta_pct": -0.04,
-      "data_checagem": "2026-12-25 21:21"
+      "preco_atual": 734.16,
+      "preco_ontem": 759.92,
+      "delta": -25.76,
+      "delta_pct": -3.39,
+      "data_checagem": "2026-12-26 00:30"
     }
   ]
 }
