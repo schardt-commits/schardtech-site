@@ -1,10 +1,30 @@
 {
   "data_coleta": "28/12",
-  "hora_coleta": "09:29",
+  "hora_coleta": "14:09",
   "data_ontem": "27/12",
   "data_hoje": "28/12",
-  "total_quedas": 2,
+  "total_quedas": 5,
   "quedas": [
+    {
+      "marca": "Magcubic",
+      "modelo": "L018",
+      "slug": "magcubic-l018",
+      "preco_atual": 588.8,
+      "preco_ontem": 643.08,
+      "delta": -54.28,
+      "delta_pct": -8.44,
+      "data_checagem": "2026-12-28 14:09"
+    },
+    {
+      "marca": "Magcubic",
+      "modelo": "HY450",
+      "slug": "magcubic-hy450",
+      "preco_atual": 770.04,
+      "preco_ontem": 827.08,
+      "delta": -57.04,
+      "delta_pct": -6.9,
+      "data_checagem": "2026-12-28 14:09"
+    },
     {
       "marca": "Magcubic",
       "modelo": "HY350 MAX",
@@ -13,7 +33,7 @@
       "preco_ontem": 701.5,
       "delta": -17.94,
       "delta_pct": -2.56,
-      "data_checagem": "2026-12-28 09:29"
+      "data_checagem": "2026-12-28 14:09"
     },
     {
       "marca": "XGODY",
@@ -23,7 +43,17 @@
       "preco_ontem": 734.16,
       "delta": -17.48,
       "delta_pct": -2.38,
-      "data_checagem": "2026-12-28 09:29"
+      "data_checagem": "2026-12-28 14:09"
+    },
+    {
+      "marca": "Magcubic",
+      "modelo": "HY450 MAX",
+      "slug": "magcubic-hy450-max",
+      "preco_atual": 1188.0,
+      "preco_ontem": 1195.08,
+      "delta": -7.08,
+      "delta_pct": -0.59,
+      "data_checagem": "2026-12-28 14:09"
     }
   ]
 }
