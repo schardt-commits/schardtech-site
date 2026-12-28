@@ -12,12 +12,12 @@ const projectors = [];
 // DATA — Vídeos em destaque (fonte: YouTube API — canal SchardTech)
 // ============================================================
 const featuredVideos = [
+  { id: "55v3tgk7_jo", title: "Qual Desses Projetores é o Mais Caro? TD98 Pro vs TD99W" },
+  { id: "ss6gnzgSaTs", title: "Os Mais Potentes da Thundeal! TD98 Pro vs TD99W: Qual Comprar?" },
   { id: "AQqd5UFSp8w", title: "Testei 4 Projetores Baratos na Faixa de R$ 500: Qual Eu Escolheria?" },
   { id: "wrxDqdmc3MQ", title: "O Melhor Custo-Benefício que Já Testei! Projetor JMGO O1 Pro!" },
   { id: "xQS7w_3qS-I", title: "Os Top 5 Melhores Projetores de R$1.500 a R$ 2.000 Pra Comprar no Black Friday 2026!" },
   { id: "VoO5ckIMb3M", title: "O Manual Estava Errado! Bettdow AC1099 com Sistema VIDAA!" },
-  { id: "nYEl3QgeuEk", title: "Everycom HQ11W: Projetor GAMER?  Análise Completa" },
-  { id: "qifheaBN8yE", title: "Os Top 5 Melhores Projetores de R$1.000 a R$ 1.500 Pra Comprar no 11.11/Black Friday 2026!" },
 ];
 
 // ============================================================
