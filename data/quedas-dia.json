@@ -1,8 +1,19 @@
 {
-  "data_coleta": "27/12",
-  "hora_coleta": "",
-  "data_ontem": "26/12",
-  "data_hoje": "27/12",
-  "total_quedas": 0,
-  "quedas": []
+  "data_coleta": "28/12",
+  "hora_coleta": "00:30",
+  "data_ontem": "27/12",
+  "data_hoje": "28/12",
+  "total_quedas": 1,
+  "quedas": [
+    {
+      "marca": "Magcubic",
+      "modelo": "HY350 MAX",
+      "slug": "magcubic-hy350-max",
+      "preco_atual": 683.56,
+      "preco_ontem": 701.5,
+      "delta": -17.94,
+      "delta_pct": -2.56,
+      "data_checagem": "2026-12-28 00:30"
+    }
+  ]
 }
