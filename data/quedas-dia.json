@@ -1,9 +1,9 @@
 {
   "data_coleta": "28/12",
-  "hora_coleta": "00:30",
+  "hora_coleta": "09:29",
   "data_ontem": "27/12",
   "data_hoje": "28/12",
-  "total_quedas": 1,
+  "total_quedas": 2,
   "quedas": [
     {
       "marca": "Magcubic",
@@ -13,7 +13,17 @@
       "preco_ontem": 701.5,
       "delta": -17.94,
       "delta_pct": -2.56,
-      "data_checagem": "2026-12-28 00:30"
+      "data_checagem": "2026-12-28 09:29"
+    },
+    {
+      "marca": "XGODY",
+      "modelo": "Gimbal 7",
+      "slug": "xgody-gimbal-7",
+      "preco_atual": 716.68,
+      "preco_ontem": 734.16,
+      "delta": -17.48,
+      "delta_pct": -2.38,
+      "data_checagem": "2026-12-28 09:29"
     }
   ]
 }
