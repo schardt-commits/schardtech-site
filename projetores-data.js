@@ -1051,7 +1051,7 @@ window.PROJETORES_DATA = [
     "uso_continuo": "8h",
     "preco_min": null,
     "preco_max": null,
-    "ali_url": "",
+    "ali_url": "https://s.click.aliexpress.com/e/_c3y5HzEY",
     "ali_cupom_loja": "",
     "ali_cupom_promo": "",
     "ml_url": "",
@@ -1059,8 +1059,8 @@ window.PROJETORES_DATA = [
     "amazon_url": "",
     "ram_gb": 2,
     "armazenamento_gb": 32,
-    "status": "sem_estoque_importado",
-    "link_importado": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=1903814&campaign=&clickref=everycom-yg710w&clickref2=site&clickref3=&clickref4=&clickref5=&clickref6=&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005010459450699.html&platform=pl",
+    "status": "nacional",
+    "link_importado": "",
     "bolsa": ""
   },
   {
