@@ -1,9 +1,9 @@
 {
   "data_coleta": "29/12",
-  "hora_coleta": "00:30",
+  "hora_coleta": "02:10",
   "data_ontem": "28/12",
   "data_hoje": "29/12",
-  "total_quedas": 2,
+  "total_quedas": 6,
   "quedas": [
     {
       "marca": "Bettdow",
@@ -13,7 +13,17 @@
       "preco_ontem": 469.99,
       "delta": -70.99,
       "delta_pct": -15.1,
-      "data_checagem": "2026-12-29 00:30"
+      "data_checagem": "2026-12-29 02:10"
+    },
+    {
+      "marca": "Thundeal",
+      "modelo": "TD92 Pro",
+      "slug": "thundeal-td92-pro",
+      "preco_atual": 1047.69,
+      "preco_ontem": 1163.31,
+      "delta": -115.62,
+      "delta_pct": -9.94,
+      "data_checagem": "2026-12-29 02:02"
     },
     {
       "marca": "Wanbo",
@@ -23,7 +33,27 @@
       "preco_ontem": 2463.0,
       "delta": -151.94,
       "delta_pct": -6.17,
-      "data_checagem": "2026-12-29 00:30"
+      "data_checagem": "2026-12-29 02:10"
+    },
+    {
+      "marca": "Touyinger",
+      "modelo": "L9W Ultra",
+      "slug": "touyinger-l9w-ultra",
+      "preco_atual": 616.91,
+      "preco_ontem": 646.85,
+      "delta": -29.94,
+      "delta_pct": -4.63,
+      "data_checagem": "2026-12-29 02:03"
+    },
+    {
+      "marca": "Byintek",
+      "modelo": "U6",
+      "slug": "byintek-u6",
+      "preco_atual": 883.1,
+      "preco_ontem": 900.58,
+      "delta": -17.48,
+      "delta_pct": -1.94,
+      "data_checagem": "2026-12-29 02:10"
     }
   ]
 }
