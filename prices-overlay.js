@@ -929,7 +929,7 @@
      de compra. Mesmo padrão da barra .pa-mobile-cta já validada nos acessórios —
      CSS injetado aqui porque /projetor/ não carrega acessorio.css. Só produto
      disponível; esgotado não ganha barra. O <a> usa a classe .proj-mobile-cta,
-     que o tracking de clique já mapeia como source 'mobile_sticky'. */
+     que o tracking de clique já mapeia como botao 'mobile_sticky'. */
   function patchMobileCtaDOM(produtos) {
     try {
       if (document.querySelector('.proj-mobile-bar')) return;
@@ -1081,7 +1081,10 @@
   /* Tracking GA4 — listener delegado único.
      click_affiliate: as páginas de acessório já medem com onclick próprio (e não
      carregam este arquivo); isto cobre o resto: /projetor/, comparar, qual-projetor
-     e precos. Mesmos params do padrão dos acessórios (product_slug/loja/source).
+     e precos. Mesmos params do padrão dos acessórios (product_slug/loja/botao).
+     O campo se chama "botao" de proposito: "source" e nome reservado do GA4 e o Google
+     lia como origem da visita (30/12/2026: 23% das visitas saiam com "card_topo" no
+     lugar de "youtube"). Nunca voltar a usar source/medium/campaign em evento.
      copy_coupon (etapa 2.1): cobre TODOS os botões de copiar cupom do site,
      inclusive os assados estáticos nas páginas (que não têm gtag no onclick).
      Sem gtag na página, não faz nada. */
@@ -1153,7 +1156,7 @@
           gtag('event', 'click_affiliate', {
             product_slug: resolveProduto(a) || location.pathname,
             loja: loja,
-            source: source
+            botao: source
           });
           return;
         }
@@ -1179,7 +1182,7 @@
         gtag('event', 'copy_coupon', {
           cupom: cod,
           product_slug: resolveProduto(c) || location.pathname,
-          source: csrc
+          botao: csrc
         });
       } catch (err) { /* tracking nunca pode quebrar a navegação */ }
     }, true);

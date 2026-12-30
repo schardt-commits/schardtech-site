@@ -303,7 +303,7 @@
             gtag('event', 'copy_coupon', {
               cupom: cod,
               product_slug: b.getAttribute('data-slug') || location.pathname,
-              source: b.getAttribute('data-source') || 'v2_card'
+              botao: b.getAttribute('data-source') || 'v2_card'
             });
           }
         } catch (e) { /* tracking nunca quebra a cópia */ }
@@ -394,7 +394,7 @@
     foco.scrollIntoView({ block: 'center' });
     wrap.classList.add('ap-destaque');
     setTimeout(function () { wrap.classList.remove('ap-destaque'); }, 1600);
-    ga('anuncio_alerta_aterrissar', { source: source, product_slug: slugDaPagina(), abriu: abriu });
+    ga('anuncio_alerta_aterrissar', { botao: source, product_slug: slugDaPagina(), abriu: abriu });
     return true;
   }
   /* elemento local de uma novidade: dentro do bloco de alerta usa a chegada
@@ -456,7 +456,7 @@
         if (local) { ev.preventDefault(); destino = 'form'; irAte(local, 'rodape_local'); }
         else if (home) { ev.preventDefault(); destino = 'painel'; irAte(home, 'rodape_home'); }
         ga('anuncio_alerta_click', {
-          source: 'rodape', novidade_id: n.id, product_slug: slugDaPagina(),
+          botao: 'rodape', novidade_id: n.id, product_slug: slugDaPagina(),
           destino: destino, transport_type: 'beacon'
         });
       });

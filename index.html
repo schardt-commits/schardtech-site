@@ -397,7 +397,7 @@
           } else {
             paBtn.textContent = 'Me avisa';
           }
-          if (p) ga('anuncio_alerta_escolher', { source: 'painel_vivo', product_slug: p.slug });
+          if (p) ga('anuncio_alerta_escolher', { botao: 'painel_vivo', product_slug: p.slug });
         });
         paBtn.addEventListener('click', function () {
           var p = escolhido();
@@ -406,7 +406,7 @@
             try { if (sel.showPicker) sel.showPicker(); } catch (e) { /* sem gesto válido: só o foco */ }
             return;
           }
-          ga('anuncio_alerta_click', { source: 'painel_vivo', novidade_id: 'alerta-preco', product_slug: p.slug, destino: 'form', transport_type: 'beacon' });
+          ga('anuncio_alerta_click', { botao: 'painel_vivo', novidade_id: 'alerta-preco', product_slug: p.slug, destino: 'form', transport_type: 'beacon' });
           location.href = 'projetor/' + p.slug + '.html#alerta';
         });
         if (U.getNovidades) {
