@@ -1,19 +1,59 @@
 {
   "data_coleta": "30/12",
-  "hora_coleta": "09:27",
+  "hora_coleta": "15:21",
   "data_ontem": "29/12",
   "data_hoje": "30/12",
-  "total_quedas": 1,
+  "total_quedas": 25,
   "quedas": [
     {
       "marca": "Everycom",
       "modelo": "YG710W",
       "slug": "everycom-yg710w",
-      "preco_atual": 1554.17,
+      "preco_atual": 1550.63,
       "preco_ontem": 1597.23,
-      "delta": -43.06,
-      "delta_pct": -2.7,
-      "data_checagem": "2026-12-30 09:27"
+      "delta": -46.6,
+      "delta_pct": -2.92,
+      "data_checagem": "2026-12-30 15:11"
+    },
+    {
+      "marca": "Byintek",
+      "modelo": "U14 PRO",
+      "slug": "byintek-u14-pro",
+      "preco_atual": 1552.27,
+      "preco_ontem": 1558.87,
+      "delta": -6.6,
+      "delta_pct": -0.42,
+      "data_checagem": "2026-12-30 15:21"
+    },
+    {
+      "marca": "Byintek",
+      "modelo": "U6",
+      "slug": "byintek-u6",
+      "preco_atual": 594.17,
+      "preco_ontem": 596.7,
+      "delta": -2.53,
+      "delta_pct": -0.42,
+      "data_checagem": "2026-12-30 15:21"
+    },
+    {
+      "marca": "Progaga",
+      "modelo": "PG370 MAX",
+      "slug": "progaga-pg370-max",
+      "preco_atual": 625.23,
+      "preco_ontem": 627.84,
+      "delta": -2.61,
+      "delta_pct": -0.42,
+      "data_checagem": "2026-12-30 15:15"
+    },
+    {
+      "marca": "Progaga",
+      "modelo": "PG610 ATV",
+      "slug": "progaga-pg610-atv",
+      "preco_atual": 1145.62,
+      "preco_ontem": 1150.5,
+      "delta": -4.88,
+      "delta_pct": -0.42,
+      "data_checagem": "2026-12-30 15:15"
     }
   ]
 }
