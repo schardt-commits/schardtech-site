@@ -1,8 +1,19 @@
 {
   "data_coleta": "30/12",
-  "hora_coleta": "",
+  "hora_coleta": "09:27",
   "data_ontem": "29/12",
   "data_hoje": "30/12",
-  "total_quedas": 0,
-  "quedas": []
+  "total_quedas": 1,
+  "quedas": [
+    {
+      "marca": "Everycom",
+      "modelo": "YG710W",
+      "slug": "everycom-yg710w",
+      "preco_atual": 1554.17,
+      "preco_ontem": 1597.23,
+      "delta": -43.06,
+      "delta_pct": -2.7,
+      "data_checagem": "2026-12-30 09:27"
+    }
+  ]
 }
