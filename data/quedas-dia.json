@@ -1,19 +1,19 @@
 {
   "data_coleta": "31/12",
-  "hora_coleta": "09:31",
+  "hora_coleta": "15:21",
   "data_ontem": "30/12",
   "data_hoje": "31/12",
-  "total_quedas": 6,
+  "total_quedas": 5,
   "quedas": [
     {
       "marca": "Thundeal",
       "modelo": "TD80PRO",
       "slug": "thundeal-td80pro",
-      "preco_atual": 614.82,
+      "preco_atual": 621.18,
       "preco_ontem": 817.23,
-      "delta": -202.41,
-      "delta_pct": -24.77,
-      "data_checagem": "2026-12-31 09:22"
+      "delta": -196.05,
+      "delta_pct": -23.99,
+      "data_checagem": "2026-12-31 15:13"
     },
     {
       "marca": "Magcubic",
@@ -23,7 +23,7 @@
       "preco_ontem": 919.08,
       "delta": -55.2,
       "delta_pct": -6.01,
-      "data_checagem": "2026-12-31 09:31"
+      "data_checagem": "2026-12-31 15:21"
     },
     {
       "marca": "Magcubic",
@@ -33,7 +33,7 @@
       "preco_ontem": 1188.0,
       "delta": -66.52,
       "delta_pct": -5.6,
-      "data_checagem": "2026-12-31 09:31"
+      "data_checagem": "2026-12-31 15:21"
     },
     {
       "marca": "Magcubic",
@@ -43,7 +43,7 @@
       "preco_ontem": 426.55,
       "delta": -19.0,
       "delta_pct": -4.45,
-      "data_checagem": "2026-12-31 09:31"
+      "data_checagem": "2026-12-31 15:21"
     },
     {
       "marca": "Magcubic",
@@ -53,7 +53,7 @@
       "preco_ontem": 1011.08,
       "delta": -27.6,
       "delta_pct": -2.73,
-      "data_checagem": "2026-12-31 09:31"
+      "data_checagem": "2026-12-31 15:21"
     }
   ]
 }
