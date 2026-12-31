@@ -14,6 +14,15 @@
        20d virou 30d em 14/07/2026 (Fase E) — o histórico passou de
        30 dias completos. Espelhar mudança no prerender_precos.py.
 
+   30/12/2026: abre em 7 dias (WIN_PADRAO), ordena também pelo menor preço,
+   faixa de preço ao lado da busca, condição do preço embaixo dele e busca
+   pelas regras comuns (UI2). As linhas que já vêm prontas no HTML entram na
+   conta desde o começo: com a internet lenta, ou com o arquivo de preço fora
+   do ar, a tabela não se apaga mais. O test_precos_tabela.py confere que o
+   HTML gravado e o que este arquivo desenha são iguais.
+   31/12/2026: brilho embaixo do nome, e quem abre um projetor e volta acha a
+   lista como deixou.
+
    Fase E (14/07/2026, junto com o chrome v2 do precos.html):
      - sparkline novo: menor preço POR DIA (sem o zigue-zague das
        4 checagens/dia), janela 30d, curva suave, gradiente, cores
@@ -26,9 +35,12 @@
 (function () {
   'use strict';
 
-  // ⚙️ ÚNICO lugar pra mexer nas janelas (em dias). A 1ª é o sort padrão.
+  // ⚙️ ÚNICO lugar pra mexer nas janelas (em dias).
   var WINDOWS = [1, 7, 30];
-  var WIN_LABEL = { 1: '24h', 7: '7d', 20: '20d', 30: '30d' };
+  var WIN_LABEL = { 1: '24h', 7: '7 dias', 20: '20 dias', 30: '30 dias' };
+  // Como a tabela abre. Em 24h quase tudo aparecia "0,0%": no mês passado, 10 dias
+  // tinham 5 quedas ou menos pra mostrar; em 7 dias, só 2.
+  var WIN_PADRAO = 7;
 
   var MOTION_OK = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -44,7 +56,15 @@
     return /^https?:\/\//i.test(t) ? t : '';
   }
   function norm(s) { return String(s || '').trim().toLowerCase(); }
-  function winLabel(n) { return WIN_LABEL[n] || (n + 'd'); }
+  function winLabel(n) { return WIN_LABEL[n] || (n + ' dias'); }
+
+  // Regras comuns do site (ui-interacoes.js, carregado antes deste). O reserva cobre os
+  // minutos em que o navegador ainda tem a versão antiga daquele arquivo guardada.
+  var U = window.UI2 || {};
+  var combina = U.combina || function (nome, q) { return norm(nome).indexOf(norm(q)) !== -1; };
+  var chaveBusca = U.chaveBusca || norm;
+  var condicaoPreco = U.condicaoPreco || function () { return {}; };
+  var situacao = U.situacao || function () { return { tipo: '', frase: '' }; };
   function fmtBRL(v) {
     if (v == null || isNaN(v)) return '—';
     return 'R$ ' + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -52,6 +72,10 @@
   function fmtPct(p) {
     return Math.abs(p).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
   }
+
+  // "1.755 ANSI", do brilho_ansi do cadastro. Sem número a linha não aparece.
+  // Espelhado em prerender_precos.py (ansi_txt).
+  function ansiTxt(v) { return typeof v === 'number' && v > 0 ? Math.round(v).toLocaleString('pt-BR') + ' ANSI' : ''; }
 
   // Thumb do projetor = capa do vídeo do YouTube (não há foto local).
   function ytId(url) {
@@ -64,12 +88,13 @@
     return id ? 'https://img.youtube.com/vi/' + id + '/mqdefault.jpg' : '';
   }
 
-  var MK_LABEL = {
-    aliexpress: 'AliExpress',
-    shopee: 'Shopee',
-    mercado_livre: 'Mercado Livre',
-    ml: 'Mercado Livre',
-    amazon: 'Amazon'
+  // AliExpress e Mercado Livre são "no", Shopee e Amazon são "na" (NA_LOJA no prerender_precos.py)
+  var NA_LOJA = {
+    aliexpress: 'no AliExpress',
+    shopee: 'na Shopee',
+    mercado_livre: 'no Mercado Livre',
+    ml: 'no Mercado Livre',
+    amazon: 'na Amazon'
   };
 
   // ---------- variação a partir do histórico ----------
@@ -193,6 +218,7 @@
 
       var v = {}, spark = '';
       WINDOWS.forEach(function (n) { v[n] = null; });
+      v.preco = proj.preco_atual; // ordenar por preço = mais uma coluna
       if (h && h.pontos && h.pontos.length) {
         var porDia = porDiaMins(h.pontos);
         var datasAsc = Object.keys(porDia).sort();
@@ -203,28 +229,64 @@
       var venc = proj.marketplace_vencedor || '';
       var mk = (proj.marketplaces || {})[venc] || {};
       var offerLink = safeUrl(mk.link);
-      var offerLabel = MK_LABEL[venc] || 'loja';
-      var cupomLoja = (venc === 'aliexpress' && mk.cupom) ? String(mk.cupom).trim() : '';
-      var cupomPlat = (venc === 'aliexpress' && mk.cupom_plataforma) ? String(mk.cupom_plataforma).trim() : '';
+      var offerLabel = NA_LOJA[venc] || 'na loja';
+      var cond = condicaoPreco(proj);
 
-      rows.push({
+      var r = {
         nome: (proj.marca + ' ' + proj.modelo).trim(),
         marca: proj.marca,
+        modelo: proj.modelo,
         buscaKey: norm(proj.marca + ' ' + proj.modelo),
         slug: proj.slug || '',
         preLanc: proj.pre_lancamento === true,
         thumb: thumbUrl(proj.video_url),
+        ansi: ansiTxt(proj.brilho_ansi),
         preco: proj.preco_atual,
         v: v, spark: spark,
         offerLink: offerLink, offerLabel: offerLabel,
-        cupomLoja: cupomLoja, cupomPlat: cupomPlat,
+        cond: cond.tipo || '', cupomLojaTira: cond.desconto || null,
+        cupomLoja: String(cond.codigo || '').trim(), cupomPlat: String(cond.plataforma || '').trim(),
         cupomLojaVal: venc === 'aliexpress' ? (mk.cupom_validade || null) : null,
         cupomLojaMin: venc === 'aliexpress' ? (mk.cupom_minimo || null) : null,
         cupomPlatVal: venc === 'aliexpress' ? (mk.cupom_plataforma_validade || null) : null,
         cupomPlatMin: venc === 'aliexpress' ? (mk.cupom_plataforma_minimo || null) : null
-      });
+      };
+      r.hNome = nameCell(r);
+      r.hCond = condCell(r);
+      r.hOferta = offerCell(r);
+      rows.push(r);
     }
     return rows;
+  }
+
+  // As linhas que já vieram prontas no HTML (prerender_precos.py). Valem até o preço do
+  // dia chegar e, se ele não chegar, ficam. Antes a tabela se apagava e dizia "0
+  // projetores"; e um toque em "30d" antes de o arquivo chegar fazia a mesma coisa.
+  function linhasGravadas() {
+    var out = [];
+    function pct(el) {
+      var s = el ? el.textContent : '';
+      var n = parseFloat(s.replace(/[^0-9,]/g, '').replace(',', '.'));
+      return isNaN(n) ? null : (s.indexOf('▼') !== -1 ? -n : n);
+    }
+    function html(el) { return el ? el.innerHTML : ''; }
+    document.querySelectorAll('#ptBody tr[data-k]').forEach(function (tr) {
+      var celPreco = tr.querySelector('.pt-c-price');
+      var celNome = tr.querySelector('.pt-name-txt');
+      var m = celPreco && celPreco.textContent.match(/([\d.]+),(\d\d)/);
+      if (!m || !celNome) return;
+      var nome = celNome.textContent, cond = tr.querySelector('.pt-cond');
+      var spark = tr.querySelector('svg.pt-spark'), cels = tr.querySelectorAll('.pt-c-var'), v = {};
+      WINDOWS.forEach(function (n, i) { v[n] = pct(cels[i]); });
+      v.preco = Number(m[1].replace(/\./g, '') + '.' + m[2]);
+      out.push({
+        nome: nome, modelo: nome.split(' ').slice(1).join(' '), buscaKey: tr.getAttribute('data-k'),
+        preco: v.preco, v: v, spark: spark ? spark.outerHTML : '',
+        hNome: html(tr.querySelector('.pt-c-name')), hCond: cond ? cond.outerHTML : '',
+        hOferta: html(tr.querySelector('.pt-c-offer'))
+      });
+    });
+    return out;
   }
 
   // ---------- render de pedaços ----------
@@ -239,10 +301,11 @@
     var img = r.thumb
       ? '<img class="pt-thumb" src="' + escHtml(r.thumb) + '" alt="" loading="lazy" width="64" height="36">'
       : '<span class="pt-thumb pt-thumb-ph">' + escHtml((r.marca || '?').slice(0, 1)) + '</span>';
-    // Etiqueta fora da .pt-name-txt: o GA lê o textContent dela (prices-overlay.js).
+    // Brilho e etiqueta fora da .pt-name-txt: o GA lê o textContent dela (prices-overlay.js).
     // Espelhado em prerender_precos.py (name_cell).
-    var inner = img + '<span class="pt-name-txt">' + escHtml(r.nome) + '</span>' +
-      (r.preLanc ? '<span class="pa-novo">vídeo em breve</span>' : '');
+    var nome = '<span class="pt-name-txt">' + escHtml(r.nome) + '</span>';
+    if (r.ansi) nome = '<span class="pt-name-col">' + nome + ' <span class="pt-ansi">' + r.ansi + '</span></span>';
+    var inner = img + nome + (r.preLanc ? '<span class="pa-novo">vídeo em breve</span>' : '');
     if (r.slug) return '<a class="pt-name" href="projetor/' + escHtml(r.slug) + '.html">' + inner + '</a>';
     return '<span class="pt-name">' + inner + '</span>';
   }
@@ -253,9 +316,9 @@
     if (validade && /^\d{4}-\d{2}-\d{2}$/.test(String(validade))) {
       var d = new Date();
       var hojeIso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-      if (validade === hojeIso) { partes.push('expira hoje'); hoje = true; }
-      else if (validade > hojeIso) partes.push('válido até ' + validade.slice(8, 10) + '/' + validade.slice(5, 7));
-      // vencida: não mostra nada (próxima rodada limpa o cupom)
+      // só chega aqui cupom vivo (UI2.cupomVivo): o de ontem ainda vale até as 5 da manhã
+      if (validade <= hojeIso) { partes.push('expira hoje'); hoje = true; }
+      else partes.push('válido até ' + validade.slice(8, 10) + '/' + validade.slice(5, 7));
     }
     if (minimo && Number(minimo) > 0) partes.push('pedido mínimo R$ ' + Math.round(Number(minimo)).toLocaleString('pt-BR'));
     return { txt: partes.join(' · '), hoje: hoje };
@@ -263,31 +326,38 @@
 
   // data-cod: clique copia o código (listener no boot) e o prices-overlay manda
   // gtag copy_coupon. Espelhado em prerender_precos.py (cupom_span).
-  function cupomSpan(cod, plat, validade, minimo) {
+  function cupomSpan(cod, plat, validade, minimo, tira) {
     var meta = cupomMetaTxt(validade, minimo);
-    var base = plat ? 'Cupom da plataforma AliExpress' : 'Cupom da loja';
+    var base = plat ? 'Cupom da plataforma AliExpress' : 'Cupom da loja, já descontado no preço' +
+      (tira ? ' (tira R$ ' + Math.round(tira).toLocaleString('pt-BR') + ')' : '');
     var title = base + (meta.txt ? ' · ' + meta.txt : '') + ' · clique para copiar';
     var cls = plat ? 'pt-coupon pt-coupon-plat' : 'pt-coupon';
-    var pre = plat ? '+ ' : '🎟 ';
-    var inline = meta.hoje ? ' <span class="pt-coupon-hoje">· expira hoje</span>' : '';
+    var hoje = meta.hoje ? ' <span class="pt-coupon-hoje">(expira hoje)</span>' : '';
     return '<span class="' + cls + '" title="' + escHtml(title) + '" data-cod="' + escHtml(cod) + '"' +
-      ' role="button" tabindex="0">' + pre + escHtml(cod) + inline + '</span>';
+      ' role="button" tabindex="0">' + escHtml(cod) + '</span>' + hoje;
+  }
+
+  // A condição do preço, embaixo dele: o do AliExpress já vem com o cupom descontado e o
+  // da Shopee é o do Pix. Substitui o código solto que ficava embaixo do botão.
+  // Espelhado em prerender_precos.py (cond_cell).
+  function condCell(r) {
+    var plat = r.cupomPlat ? cupomSpan(r.cupomPlat, true, r.cupomPlatVal, r.cupomPlatMin) : '';
+    var txt = '';
+    if (r.cond === 'pix') txt = 'no Pix';
+    else if (r.cond === 'cupom') {
+      txt = 'com o cupom ' + cupomSpan(r.cupomLoja, false, r.cupomLojaVal, r.cupomLojaMin, r.cupomLojaTira) +
+        (plat ? ' e o do AliExpress ' + plat : '');
+    } else if (r.cond === 'cupom_ali') txt = 'com o cupom do AliExpress ' + plat;
+    else if (r.cond === 'cupom_venceu') {
+      var vale = r.cupomLoja ? cupomSpan(r.cupomLoja, false, r.cupomLojaVal, r.cupomLojaMin, r.cupomLojaTira) : plat;
+      txt = vale ? 'um cupom venceu, pode estar mais caro. Ainda vale ' + vale : 'o cupom venceu, pode estar mais caro';
+    }
+    return txt ? '<div class="pt-cond">' + txt + '</div>' : '';
   }
 
   function offerCell(r) {
-    var html = '';
-    if (r.offerLink) {
-      html += '<a class="pt-offer-btn" href="' + escHtml(r.offerLink) + '" target="_blank" rel="noopener sponsored">Ver no ' + escHtml(r.offerLabel) + ' ↗</a>';
-    } else {
-      html += '<span class="pt-offer-btn pt-offer-off">Ver na loja</span>';
-    }
-    if (r.cupomLoja || r.cupomPlat) {
-      html += '<div class="pt-coupons">';
-      if (r.cupomLoja) html += cupomSpan(r.cupomLoja, false, r.cupomLojaVal, r.cupomLojaMin);
-      if (r.cupomPlat) html += cupomSpan(r.cupomPlat, true, r.cupomPlatVal, r.cupomPlatMin);
-      html += '</div>';
-    }
-    return html;
+    if (!r.offerLink) return '<span class="pt-offer-btn pt-offer-off">Ver na loja</span>';
+    return '<a class="pt-offer-btn" href="' + escHtml(r.offerLink) + '" target="_blank" rel="noopener sponsored">Ver ' + escHtml(r.offerLabel) + ' ↗</a>';
   }
 
   function renderTable(rows, win) {
@@ -300,11 +370,11 @@
       out.push(
         '<tr data-k="' + escHtml(r.buscaKey) + '">' +
         '<td class="pt-rank">' + (i + 1) + '</td>' +
-        '<td class="pt-c-name">' + nameCell(r) + '</td>' +
-        '<td class="pt-c-price">' + fmtBRL(r.preco) + '</td>' +
+        '<td class="pt-c-name">' + r.hNome + '</td>' +
+        '<td class="pt-c-price' + (win === 'preco' ? ' pt-active' : '') + '">' + fmtBRL(r.preco) + r.hCond + '</td>' +
         vcols +
         '<td class="pt-c-spark">' + (r.spark || '<span class="pt-na">—</span>') + '</td>' +
-        '<td class="pt-c-offer">' + offerCell(r) + '</td>' +
+        '<td class="pt-c-offer">' + r.hOferta + '</td>' +
         '</tr>'
       );
     }
@@ -323,14 +393,16 @@
         '<div class="pt-card" data-k="' + escHtml(r.buscaKey) + '">' +
         '<div class="pt-card-top">' +
         '<div class="pt-card-rank">' + (i + 1) + '</div>' +
-        nameCell(r) +
+        r.hNome +
         '</div>' +
         '<div class="pt-card-mid">' +
         '<div class="pt-card-price">' + fmtBRL(r.preco) + '</div>' +
-        (r.spark || '') +
+        // id próprio: com o mesmo da tabela (escondida no celular) o degradê não aparecia
+        r.spark.replace(/ptg/g, 'ptc') +
         '</div>' +
+        r.hCond +
         '<div class="pt-chips">' + chips + '</div>' +
-        '<div class="pt-card-offer">' + offerCell(r) + '</div>' +
+        '<div class="pt-card-offer">' + r.hOferta + '</div>' +
         '</div>'
       );
     }
@@ -342,22 +414,21 @@
     // Segmented control
     var seg = document.getElementById('ptSeg');
     if (seg) {
-      seg.innerHTML = WINDOWS.map(function (n, i) {
-        return '<button type="button" data-win="' + n + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' +
-          winLabel(n) + '<span class="pt-sort-ind"></span></button>';
+      seg.innerHTML = WINDOWS.concat('preco').map(function (n) {
+        return '<button type="button" data-win="' + n + '" aria-pressed="false">' +
+          (n === 'preco' ? 'Menor preço' : winLabel(n)) + '<span class="pt-sort-ind"></span></button>';
       }).join('');
     }
     // Cabeçalho da tabela (desktop)
     var head = document.getElementById('ptHead');
     if (head) {
-      var vth = WINDOWS.map(function (n, i) {
-        return '<th class="pt-th-var" data-win="' + n + '" tabindex="0" role="button" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' +
-          winLabel(n) + '<span class="pt-sort-ind"></span></th>';
+      var vth = ['preco'].concat(WINDOWS).map(function (n) {
+        return '<th' + (n === 'preco' ? '' : ' class="pt-th-var"') + ' data-win="' + n + '" tabindex="0" role="button" aria-pressed="false">' +
+          (n === 'preco' ? 'Preço' : winLabel(n)) + '<span class="pt-sort-ind"></span></th>';
       }).join('');
       head.innerHTML = '<tr>' +
         '<th class="pt-th-num">#</th>' +
         '<th>Projetor</th>' +
-        '<th>Preço</th>' +
         vth +
         '<th>Últimos 30 dias</th>' +
         '<th class="pt-th-var">Oferta</th>' +
@@ -367,7 +438,10 @@
 
   // ---------- estado + ordenação ----------
   var ALL = [];
-  var state = { win: WINDOWS[0], dir: 'queda', q: '' }; // dir: 'queda' = maior queda primeiro
+  var carregado = false; // true quando as linhas são as do preço do dia, não as gravadas
+  // win: janela em dias ou 'preco'. dir: 'queda' = maior queda (ou menor preço) primeiro.
+  // max: limite da listinha de faixa de preço, 0 = qualquer preço
+  var state = { win: WIN_PADRAO, dir: 'queda', q: '', max: 0 };
 
   // Cascata de entrada (Fase E): --i vira delay no CSS; body.pt-anim liga o
   // conjunto (linhas + traço do sparkline). Busca digitada passa anim=false
@@ -423,9 +497,13 @@
     var animar = MOTION_OK && anim !== false;
     document.body.classList.toggle('pt-anim', animar);
 
-    var rows = state.q ? ALL.filter(function (r) { return r.buscaKey.indexOf(state.q) !== -1; }) : ALL.slice();
+    var achados = ALL.filter(function (r) { return combina(r.nome, state.q); });
+    var rows = state.max ? achados.filter(function (r) { return r.preco <= state.max; }) : achados;
     var win = state.win, dir = state.dir;
     rows.sort(function (a, b) {
+      // nome inteiro igual ao digitado vem antes ("a 10" casa com 20 nomes)
+      var ex = nomeInteiro(b) - nomeInteiro(a);
+      if (ex) return ex;
       var pa = a.v[win], pb = b.v[win];
       var na = (pa == null), nb = (pb == null);
       if (na && nb) return a.buscaKey < b.buscaKey ? -1 : 1;
@@ -438,8 +516,23 @@
     var tbody = document.getElementById('ptBody');
     var cards = document.getElementById('ptCards');
 
+    var fora = state.q ? foraDaTabela() : [];
+    var linhaFora = elFora();
+    if (linhaFora) {
+      linhaFora.innerHTML = rows.length ? htmlFora(fora) : '';
+      linhaFora.hidden = !linhaFora.innerHTML;
+    }
+    clearTimeout(espera);
+
     if (!rows.length) {
-      var msg = 'Nenhum projetor bate com essa busca — tenta só a marca (ex.: "wanbo").';
+      var msg = htmlFora(fora);
+      if (achados.length) {
+        msg = 'Achei ' + achados.length + (achados.length > 1 ? ', todos' : ',') + ' acima de R$ ' + state.max.toLocaleString('pt-BR') + '.' +
+          '<button type="button" class="pt-sem-limite">Ver em qualquer preço</button>' + (msg ? '<br>' + msg : '');
+      } else if (!msg) {
+        msg = 'Não achei esse. Tente só a marca ou só o modelo, ou <a href="projetores.html">veja todos os testados</a>.';
+        if (carregado) espera = setTimeout(anotaVazio, 1500);
+      }
       if (tbody) tbody.innerHTML = '<tr><td class="pt-vazio" colspan="' + (5 + WINDOWS.length) + '">' + msg + '</td></tr>';
       if (cards) cards.innerHTML = '<div class="pt-vazio">' + msg + '</div>';
     } else {
@@ -450,21 +543,106 @@
     }
 
     var count = document.getElementById('ptCount');
-    if (count) count.textContent = rows.length + ' projetores';
+    if (count) count.textContent = textoOrdem(rows.length);
 
     syncControls();
   }
 
+  function nomeInteiro(r) {
+    var q = chaveBusca(state.q);
+    return q && (chaveBusca(r.modelo) === q || chaveBusca(r.nome) === q) ? 1 : 0;
+  }
+
+  // Diz em que ordem a lista está. O prerender grava a mesma frase (texto_ordem).
+  function textoOrdem(total) {
+    var s = total ? total + (total === 1 ? ' projetor' : ' projetores') : 'Nenhum à venda';
+    if (state.max) s += ' até R$ ' + state.max.toLocaleString('pt-BR');
+    if (!total && state.q) s += ' com esse nome';
+    if (total < 2) return s;
+    if (state.win === 'preco') {
+      return s + (state.dir === 'queda' ? ', do mais barato pro mais caro' : ', do mais caro pro mais barato');
+    }
+    return s + ', quem mais ' + (state.dir === 'queda' ? 'caiu' : 'subiu') + ' em ' + winLabel(state.win) + ' primeiro';
+  }
+
+  // Quem a pessoa procurou e não está à venda. A tabela só tem quem tem preço, e procurar
+  // um esgotado dizia "nenhum projetor", como se ele nunca tivesse sido testado.
+  // Com o arquivo de preço fora do ar todo mundo fica sem preco_atual: quem tem linha na
+  // tabela gravada está à venda e não entra aqui.
+  function foraDaTabela() {
+    var naTabela = {};
+    ALL.forEach(function (r) { naTabela[r.buscaKey] = true; });
+    return (window.PROJETORES_DATA || []).filter(function (p) {
+      var nome = p.marca + ' ' + p.modelo;
+      return p.preco_atual == null && p.slug && p.listar !== false && !naTabela[norm(nome)] && combina(nome, state.q);
+    }).map(function (p) {
+      return { nome: p.marca + ' ' + p.modelo, marca: p.marca, modelo: p.modelo, slug: p.slug, sit: situacao(p) };
+    }).sort(function (a, b) { return nomeInteiro(b) - nomeInteiro(a); });
+  }
+  function htmlFora(lista) {
+    if (!lista.length) return '';
+    function link(p, nome) { return '<a href="projetor/' + escHtml(p.slug) + '.html">' + escHtml(nome) + '</a>'; }
+    if (lista.length === 1) {
+      var p = lista[0], f = p.sit.frase || '';
+      f = f.charAt(0).toLowerCase() + f.slice(1);
+      if (p.sit.tipo === 'sem_estoque') return link(p, p.nome) + ' está ' + f + '. A gente avisa quando aparecer.';
+      return link(p, p.nome) + (f ? ': ' + f + '.' : ' está sem preço na tabela agora.');
+    }
+    // vários: um grupo por situação, e só o modelo quando é tudo da mesma marca
+    var mesma = lista.every(function (x) { return x.marca === lista[0].marca; });
+    var grupos = {}, ordem = [];
+    lista.slice(0, 8).forEach(function (x) {
+      var f = x.sit.frase || 'Sem preço na tabela agora';
+      if (!grupos[f]) { grupos[f] = []; ordem.push(f); }
+      grupos[f].push(link(x, mesma ? x.modelo : x.nome));
+    });
+    return ordem.map(function (f) { return f + ': ' + grupos[f].join(', ') + '.'; }).join(' ') +
+      (lista.length > 8 ? ' E mais ' + (lista.length - 8) + '.' : '');
+  }
+  // precos.html gerado antes de 30/12/2026 não tem o lugar da frase: cria
+  function elFora() {
+    var el = document.getElementById('ptFora'), count = document.getElementById('ptCount');
+    if (el || !count || !count.parentNode) return el;
+    el = document.createElement('p');
+    el.id = 'ptFora';
+    el.className = 'pt-fora';
+    count.parentNode.insertBefore(el, count.nextSibling);
+    return el;
+  }
+
+  // O que procuraram e não existe aqui (30/12/2026). Só depois que a pessoa para de
+  // digitar, uma vez por palavra, e nunca o que parece e-mail, telefone ou documento.
+  var vazios = {}, espera = null;
+  function anotaVazio() {
+    var s = norm(state.q).replace(/\s+/g, ' ');
+    if (s.length < 2 || s.length > 40 || vazios[s]) return;
+    if (s.indexOf('@') !== -1 || /\d{6}/.test(s.replace(/[\s.,\-()\/+]/g, ''))) return;
+    vazios[s] = true;
+    if (typeof gtag === 'function') gtag('event', 'busca_sem_resultado', { termo: s, onde: 'precos' });
+  }
+
+  function winDe(el) {
+    var w = el.getAttribute('data-win');
+    return w === 'preco' ? w : parseInt(w, 10);
+  }
   function syncControls() {
-    var arrow = state.dir === 'queda' ? '▼' : '▲';
     document.querySelectorAll('[data-win]').forEach(function (el) {
-      var w = parseInt(el.getAttribute('data-win'), 10);
+      var w = winDe(el), botao = el.tagName === 'BUTTON';
       var active = (w === state.win);
       el.classList.toggle('pt-active', active);
       el.setAttribute('aria-pressed', active ? 'true' : 'false');
       var ind = el.querySelector('.pt-sort-ind');
+      if (!ind) return;
+      if (botao && w === 'preco') {
+        // o botão de preço troca de nome em vez de ganhar seta
+        el.firstChild.nodeValue = active && state.dir === 'alta' ? 'Maior preço' : 'Menor preço';
+        ind.textContent = '';
+        return;
+      }
+      // ▼ = maior queda primeiro; no preço, ▲ = do menor pro maior
+      var seta = (state.dir === 'queda') === (w === 'preco') ? '▲' : '▼';
       // coluna inativa ganha "↕" apagado — sem isso ninguém descobre que ordena
-      if (ind) ind.textContent = active ? (' ' + arrow) : ' ↕';
+      ind.textContent = active ? ' ' + seta : (botao ? '' : ' ↕');
     });
   }
 
@@ -477,6 +655,12 @@
       '[data-win]:not(.pt-active) .pt-sort-ind{opacity:0.45}' +
       '.pt-coupon[data-cod]{cursor:pointer}' +
       '.pt-coupon-hoje{color:rgba(255,155,122,0.95);font-weight:600}';
+    if (!document.getElementById('ptFora')) { // página gerada antes de 30/12/2026
+      st.textContent += '.pt-cond{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--txt-2);white-space:normal}' +
+        '.pt-fora{font-size:13.5px;color:var(--txt-2);margin:0 0 12px}.pt-fora a,.pt-vazio a{color:var(--brand)}' +
+        '.pt-ansi{display:block;font-family:var(--mono);font-size:12px;line-height:1.35;color:var(--txt-2)}' +
+        '.pt-seglabel{display:none}';
+    }
     document.head.appendChild(st);
   })();
 
@@ -521,9 +705,42 @@
     applyView(true);
   }
 
+  // Põe a lista de acordo com o que está escrito na busca e escolhido na faixa. Roda também
+  // quando a página volta: o navegador repõe a faixa sozinho, sem avisar, e a lista mostrava
+  // todos com "Até R$ 800" escolhido.
+  function leControles() {
+    var search = document.getElementById('ptSearch'), faixa = document.getElementById('ptFaixa');
+    // "proj..." é a palavra "projetor" sendo digitada, não pedaço de nome
+    var q = search ? search.value.replace(/(^|\s)proj\S*/gi, ' ').trim() : '';
+    if (!chaveBusca(q)) q = ''; // só ponto ou sinal não é busca
+    var max = faixa ? Number(faixa.value) || 0 : 0;
+    if (q === state.q && max === state.max) return;
+    state.q = q;
+    state.max = max;
+    applyView(false);
+  }
+
+  // Quem abre um projetor e volta acha a lista como deixou (31/12/2026): a ordem, a faixa e a
+  // busca ficam na memória da aba. Só na volta; quem chega pelo menu vê a tabela padrão. O botão
+  // Atualizar tem a memória dele (ui-interacoes.js), que só vale pra recarga.
+  var GUARDADA = 'precos-lista';
+  function guardaLista() {
+    var r = { win: state.win, dir: state.dir, vazios: vazios };
+    ['ptSearch', 'ptFaixa'].forEach(function (id) { var c = document.getElementById(id); r[id] = c ? c.value : ''; });
+    try { sessionStorage.setItem(GUARDADA, JSON.stringify(r)); } catch (e) { /* aba sem memória: volta no padrão */ }
+  }
+  function devolveLista() {
+    var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0], r = null;
+    try { if (nav && nav.type === 'back_forward') r = JSON.parse(sessionStorage.getItem(GUARDADA)); } catch (e) { /* idem */ }
+    if (!r || WINDOWS.concat('preco').indexOf(r.win) === -1) return;
+    ['ptSearch', 'ptFaixa'].forEach(function (id) { var c = document.getElementById(id); if (c) c.value = r[id]; });
+    state = { win: r.win, dir: r.dir, q: null, max: 0 };   // q null: o leControles logo depois desenha
+    vazios = r.vazios;   // busca sem resultado já anotada não conta de novo
+  }
+
   function bindControls() {
     document.querySelectorAll('[data-win]').forEach(function (el) {
-      var w = parseInt(el.getAttribute('data-win'), 10);
+      var w = winDe(el);
       el.addEventListener('click', function () { onWinClick(w); });
       // <button> nativo já dispara click no Enter/Espaço; só os <th> (role=button)
       // precisam do handler de teclado — senão o botão do segmented dispara 2x.
@@ -534,9 +751,16 @@
       }
     });
     var search = document.getElementById('ptSearch');
-    if (search) {
-      search.addEventListener('input', function () { state.q = norm(this.value); applyView(false); });
-    }
+    if (search) search.addEventListener('input', leControles);
+    var faixa = document.getElementById('ptFaixa');
+    if (faixa) faixa.addEventListener('change', leControles);
+    window.addEventListener('pageshow', leControles);
+    window.addEventListener('pagehide', guardaLista);
+    document.addEventListener('click', function (e) {
+      if (!faixa || !e.target || !e.target.closest || !e.target.closest('.pt-sem-limite')) return;
+      faixa.value = '';
+      leControles();
+    });
   }
 
   // ---------- boot ----------
@@ -550,9 +774,22 @@
     }
   }
 
+  // Preço do dia não chegou: fica a tabela gravada, com a hora dela, e sem o "ao vivo"
+  function avisaGravada() {
+    var el = document.getElementById('ptUpdated');
+    var m = el && el.textContent.match(/(\d\d\/\d\d) às (\d\d):(\d\d)/);
+    if (m) el.textContent = 'Preços de ' + m[1] + ' às ' + m[2] + 'h' + m[3];
+    var ponto = document.querySelector('.pt-live-dot');
+    if (ponto) ponto.style.display = 'none';
+  }
+
   function boot() {
+    ALL = linhasGravadas();
     buildHeader();
     bindControls();
+    devolveLista();
+    syncControls();
+    leControles();
     var overlay = window.PRICES_OVERLAY_READY || Promise.resolve();
     var bp = (window.SITE_BASE_PATH || '');
     var histFetch = fetch(bp + 'data/prices-history.json', { cache: 'no-store' })
@@ -560,12 +797,16 @@
       .then(function (j) { window.PRICES_HISTORY = j; })
       .catch(function () { window.PRICES_HISTORY = null; });
 
-    Promise.all([overlay, histFetch]).then(function () {
-      ALL = buildRows();
-      setMeta();
-      applyView(true);
+    Promise.all([overlay, histFetch]).then(function (res) {
       var loading = document.getElementById('ptLoading');
       if (loading) loading.style.display = 'none';
+      // o overlay devolve null quando o prices.json não veio
+      var novas = res[0] && window.PRICES_HISTORY ? buildRows() : [];
+      if (!novas.length) { avisaGravada(); return; }
+      ALL = novas;
+      carregado = true;
+      setMeta();
+      applyView(true);
     });
   }
 
