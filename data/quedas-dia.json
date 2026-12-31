@@ -1,9 +1,9 @@
 {
   "data_coleta": "31/12",
-  "hora_coleta": "15:21",
+  "hora_coleta": "17:14",
   "data_ontem": "30/12",
   "data_hoje": "31/12",
-  "total_quedas": 5,
+  "total_quedas": 4,
   "quedas": [
     {
       "marca": "Thundeal",
@@ -13,7 +13,7 @@
       "preco_ontem": 817.23,
       "delta": -196.05,
       "delta_pct": -23.99,
-      "data_checagem": "2026-12-31 15:13"
+      "data_checagem": "2026-12-31 17:06"
     },
     {
       "marca": "Magcubic",
@@ -23,7 +23,7 @@
       "preco_ontem": 919.08,
       "delta": -55.2,
       "delta_pct": -6.01,
-      "data_checagem": "2026-12-31 15:21"
+      "data_checagem": "2026-12-31 17:14"
     },
     {
       "marca": "Magcubic",
@@ -33,7 +33,7 @@
       "preco_ontem": 1188.0,
       "delta": -66.52,
       "delta_pct": -5.6,
-      "data_checagem": "2026-12-31 15:21"
+      "data_checagem": "2026-12-31 17:14"
     },
     {
       "marca": "Magcubic",
@@ -43,17 +43,7 @@
       "preco_ontem": 426.55,
       "delta": -19.0,
       "delta_pct": -4.45,
-      "data_checagem": "2026-12-31 15:21"
-    },
-    {
-      "marca": "Magcubic",
-      "modelo": "X7",
-      "slug": "magcubic-x7",
-      "preco_atual": 983.48,
-      "preco_ontem": 1011.08,
-      "delta": -27.6,
-      "delta_pct": -2.73,
-      "data_checagem": "2026-12-31 15:21"
+      "data_checagem": "2026-12-31 17:14"
     }
   ]
 }
