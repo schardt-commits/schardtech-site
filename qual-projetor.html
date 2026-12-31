@@ -51,16 +51,8 @@
   <style>
     /* ===== reskin v2 do recomendador (classes .qp-* preservadas) ===== */
     .wrap.qp-narrow { max-width: 800px; }
+    .qp-narrow .migalha, .qp-narrow .eyebrow, .qp-card .s-label, .qp-card .regua-labels { font-size: 12px; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-
-    /* SHORT de apoio no topo */
-    .qp-short-wrap { margin-top: 30px; max-width: 240px; }
-    .qp-short-label { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--txt-2); margin-bottom: 10px; }
-    .qp-short-link { display: block; position: relative; width: 100%; padding-top: 177.78%; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); text-decoration: none; transition: transform 150ms, border-color 150ms; }
-    .qp-short-link:hover { transform: translateY(-3px); border-color: var(--brand); }
-    .qp-short-link img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .qp-short-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(9, 12, 17, 0.3); }
-    .qp-short-play svg { width: 52px; height: 52px; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6)); }
 
     /* QUESTIONÁRIO (seções numeradas, mesmo ritmo do comparativo) */
     .qp-questions { border-top: 0; padding: 12px 0 0; }
@@ -96,7 +88,7 @@
     .qp-option svg { flex-shrink: 0; }
 
     .qp-sub-options { margin-top: 12px; padding: 14px 16px; border-left: 2px solid var(--brand-borda); background: var(--brand-dim); border-radius: 0 var(--radius) var(--radius) 0; }
-    .qp-sub-label { font-family: var(--mono); font-size: 10px; font-weight: 600; color: var(--txt-2); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.1em; }
+    .qp-sub-label { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--txt-2); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.1em; }
     .qp-sub-hint { font-size: 12.5px; color: var(--txt-2); line-height: 1.55; margin: -4px 0 12px; }
 
     .qp-dist-input-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
@@ -120,7 +112,7 @@
 
     .qp-adv-section { margin-bottom: 26px; }
     .qp-adv-section:last-child { margin-bottom: 0; }
-    .qp-adv-title { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--txt); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 7px; }
+    .qp-adv-title { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--txt); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 7px; }
     .qp-adv-hint { font-size: 13px; color: var(--txt-2); margin-bottom: 12px; line-height: 1.55; }
     .qp-adv-sep { border: none; border-top: 1px solid var(--line); margin: 22px 0; }
 
@@ -137,11 +129,33 @@
     .qp-results-header .eyebrow { justify-content: center; }
     .qp-results-header h2 .grad { color: var(--brand); }
     .qp-results-header p { color: var(--txt-2); font-size: 14px; margin-top: 12px; }
-    .qp-back-btn { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 20px; padding: 9px 18px; border-radius: var(--radius); border: 1px solid var(--line); background: transparent; color: var(--txt-2); font-family: var(--mono); font-size: 12px; font-weight: 600; cursor: pointer; transition: color 150ms, border-color 150ms, background 150ms; }
+    .qp-results-header .qp-sem-preco { color: var(--alerta); }
+    /* "Ajustar filtros" gruda embaixo do menu fixo (67 px): antes parava atrás dele, e o
+       resultado tem umas 10 telas de altura no celular (30/12/2026) */
+    .qp-questions, .qp-results { scroll-margin-top: 67px; }
+    .qp-barra { position: sticky; top: 67px; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0; background: var(--bg); }
+    @media (max-height: 480px) { .qp-barra { position: static; } }   /* celular deitado: a tela é baixa demais pra barra grudada */
+    .qp-back-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 9px 14px; border-radius: var(--radius); border: 1px solid var(--line); background: transparent; color: var(--txt-2); font-family: var(--mono); font-size: 12px; font-weight: 600; cursor: pointer; transition: color 150ms, border-color 150ms, background 150ms; }
     .qp-back-btn:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-dim); }
+    .qp-back-btn[hidden] { display: none; }
+    .qp-cta .qp-back-btn { margin-top: 12px; }
+    .qp-results .qp-cards a, .qp-results .qp-cards button { scroll-margin-top: 140px; }   /* no teclado, o foco não para atrás do menu e da barra; vence a margem geral do v2.css, que só conta o menu */
+    .qp-questions button, .qp-questions input { scroll-margin-top: 80px; }   /* o mesmo nas perguntas, onde só tem o menu */
+
+    /* vídeo de apoio: só um link, no fim da página */
+    .qp-video { padding: 0 0 64px; }
+    .qp-video p { text-align: center; color: var(--txt-2); font-size: 14px; }
+    .qp-video a { display: inline-block; padding: 9px 0; color: var(--brand); }
 
     /* arena: resultados numa bandeja um tom mais clara que o fundo (padrão do comparativo) */
     .qp-arena { background: #0F1520; border: 1px solid var(--line); border-radius: 18px; padding: 34px clamp(16px, 3vw, 32px) 38px; }
+
+    /* ninguém atende tudo: saídas prontas */
+    .qp-results-header h2:focus { outline: none; }   /* recebe o foco por script, não é botão */
+    .qp-vazio-txt { text-align: center; color: var(--txt); font-size: 15px; }
+    .qp-saida { display: block; width: 100%; max-width: 470px; min-height: 48px; margin: 0 auto; padding: 11px 18px; border-radius: var(--radius); border: 1px solid var(--brand-borda); background: var(--brand-dim); color: var(--txt); font-family: inherit; font-size: 15px; line-height: 1.45; cursor: pointer; transition: border-color 150ms; }
+    .qp-saida:hover { border-color: var(--brand); }
+    .qp-saida b { color: var(--brand); font-weight: 600; }
 
     /* CARDS DE RESULTADO */
     .qp-cards { display: flex; flex-direction: column; gap: 16px; }
@@ -150,42 +164,38 @@
     /* entrada em cascata (transitionDelay vem do JS) */
     .qp-card.nasce { opacity: 0; transform: translateY(16px); transition: opacity 500ms ease, transform 500ms ease, border-color 150ms, box-shadow 150ms; }
     .qp-card.nasce.viva { opacity: 1; transform: none; }
-    /* nº 1 = tinta verde (mesma decisão do MELHOR no comparativo) */
-    .qp-card.featured { border-color: rgba(47, 224, 138, 0.32); }
-    .qp-card.featured .qp-card-body { background: linear-gradient(135deg, var(--win-dim) 0%, transparent 50%); }
 
     /* thumb do review no topo do card (mesmo tratamento dos slots do comparativo) */
     .qp-card-media { position: relative; display: block; height: 150px; overflow: hidden; background: var(--card-2); }
     .qp-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.92); transform: scale(1.02); transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1); }
     .qp-card:hover .qp-card-media img { transform: scale(1.06); }
     .qp-card-media::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--brand), transparent 85%); z-index: 2; }
-    .qp-card.featured .qp-card-media::after { background: linear-gradient(90deg, var(--win), var(--brand) 55%, transparent 95%); }
     .qp-card-media-veil { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(17, 23, 34, 0.94) 100%), linear-gradient(90deg, rgba(91, 200, 238, 0.10), transparent 55%); pointer-events: none; }
-    .qp-card.featured .qp-card-media-veil { background: linear-gradient(180deg, transparent 30%, rgba(17, 23, 34, 0.94) 100%), linear-gradient(90deg, rgba(47, 224, 138, 0.10), transparent 55%); }
     .qp-card-media.sem-video { display: flex; align-items: center; justify-content: center; }
     .qp-card-media-ini { font-family: var(--display); font-weight: 700; font-size: 1.3rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--txt-2); opacity: 0.45; }
 
     /* posição na lista: número colorido no top 3 (mesma regra do ranking) */
-    .qp-rank { position: absolute; top: 12px; left: 16px; z-index: 3; font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--txt-2); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85); }
-    .qp-rank.r1 { color: var(--ouro); font-size: 19px; text-shadow: 0 0 16px rgba(246, 196, 83, 0.45), 0 1px 8px rgba(0, 0, 0, 0.85); }
+    .qp-rank { position: absolute; top: 12px; left: 12px; z-index: 3; padding: 2px 8px; border-radius: 6px; background: rgba(9, 12, 17, 0.72); font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--txt-2); }
+    .qp-rank.r1 { color: var(--ouro); font-size: 19px; }
     .qp-rank.r2 { color: var(--prata); font-size: 17px; }
     .qp-rank.r3 { color: var(--bronze); font-size: 17px; }
 
     /* chip de play: a própria thumb é o link da análise completa */
-    .qp-card-media-play { position: absolute; right: 12px; bottom: 10px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: rgba(9, 12, 17, 0.72); border: 1px solid var(--line); color: var(--txt); font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; transition: border-color 150ms, color 150ms; }
+    .qp-card-media-play { position: absolute; right: 12px; bottom: 10px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: rgba(9, 12, 17, 0.72); border: 1px solid var(--line); color: var(--txt); font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; transition: border-color 150ms, color 150ms; }
     .qp-card-media-play svg { flex-shrink: 0; }
     a.qp-card-media:hover .qp-card-media-play { border-color: var(--brand); color: var(--brand); }
 
     .qp-card-body { padding: 20px 26px 26px; }
     /* barras vivas de Brilho/Lag (mesma régua da home) */
     .qp-card .qp-stats { margin: 2px 0 18px; max-width: 470px; gap: 8px; }
+    .qp-luz { margin: -5px 0 2px 62px; font-size: 12.5px; line-height: 1.4; color: var(--txt-2); }   /* 62px = coluna do rótulo do .stat */
 
     .qp-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 
     .qp-card-name { font-family: var(--display); font-size: 21px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; color: var(--txt); }
     .qp-card-name .marca { color: var(--txt-2); font-weight: 500; }
     /* Quando tem página individual, o nome vira link */
-    a.qp-card-name { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; transition: color 150ms; }
+    a.qp-card-name { display: inline-flex; align-items: center; gap: 8px; padding: 8px 0; margin: -8px 0; text-decoration: none; transition: color 150ms; }   /* o padding só aumenta a área do toque */
     a.qp-card-name:hover { color: var(--brand); }
     a.qp-card-name:hover .marca { color: var(--txt); }
     a.qp-card-name .qp-card-name-arrow { opacity: 0; transform: translate(-4px, 0); transition: opacity 0.18s ease, transform 0.18s ease; color: var(--brand); flex-shrink: 0; }
@@ -193,20 +203,22 @@
 
     .qp-card-price { text-align: right; flex-shrink: 0; }
     .qp-price-current { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--txt); line-height: 1.2; word-break: break-word; }
-    .qp-price-marketplace { font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--txt-2); margin-left: 4px; }
-    .qp-price-meta { font-family: var(--mono); font-size: 11px; color: var(--txt-2); margin-top: 4px; }
+    .qp-price-cond { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--txt); white-space: nowrap; }
+    .qp-price-marketplace { font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--txt-2); margin-left: 4px; }
+    .qp-price-meta { font-family: var(--mono); font-size: 12px; color: var(--txt-2); margin-top: 4px; }
     .qp-card-price .regua-blk { width: 210px; margin: 12px 0 0 auto; gap: 6px; }
     .qp-card-price-range { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--txt); white-space: nowrap; }
-    .qp-card-price-note { font-family: var(--mono); font-size: 10.5px; color: var(--txt-2); margin-top: 3px; }
+    .qp-card-price-note { font-family: var(--mono); font-size: 12px; color: var(--txt-2); margin-top: 3px; }
     .qp-card-price-na { font-family: var(--mono); font-size: 12px; color: var(--txt-2); font-style: italic; }
     @media (max-width: 480px) {
       .qp-price-current { font-size: 18px; }
       .qp-price-marketplace { display: block; margin-left: 0; margin-top: 2px; }
+      .qp-coupon-label { flex-basis: 100%; }   /* rótulo em cima, código e Copiar embaixo: numa linha só o botão saía do cartão em 360 px */
     }
-    .qp-tag-importado { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px; background: rgba(255, 155, 122, 0.12); border: 1px solid rgba(255, 155, 122, 0.4); color: var(--alerta); font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.05em; vertical-align: middle; margin-left: 7px; text-transform: uppercase; }
+    .qp-tag-importado { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px; background: rgba(255, 155, 122, 0.12); border: 1px solid rgba(255, 155, 122, 0.4); color: var(--alerta); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.05em; vertical-align: middle; margin-left: 7px; text-transform: uppercase; }
 
     .qp-card-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .qp-spec { display: flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--card-2); border: 1px solid var(--line); border-radius: 5px; font-family: var(--mono); font-size: 11.5px; }
+    .qp-spec { display: flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--card-2); border: 1px solid var(--line); border-radius: 5px; font-family: var(--mono); font-size: 12px; }
     .qp-spec-label { color: var(--txt-2); }
     .qp-spec-value { font-weight: 600; color: var(--txt); }
     .qp-spec-value.hi   { color: var(--num); }
@@ -228,16 +240,16 @@
 
     /* Cupom (Ali-only): padrão tracejado ciano do v2 */
     .qp-coupons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .qp-coupon { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 6px; border: 1px dashed rgba(91, 200, 238, 0.55); background: rgba(91, 200, 238, 0.10); font-family: var(--mono); font-size: 11.5px; }
+    .qp-coupon { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 5px 5px 5px 12px; border-radius: 6px; border: 1px dashed rgba(91, 200, 238, 0.55); background: rgba(91, 200, 238, 0.10); font-family: var(--mono); font-size: 12px; }
     .qp-coupon-label { color: var(--txt-2); }
     .qp-coupon-code { font-weight: 700; color: var(--num); letter-spacing: 0.05em; text-transform: uppercase; }
-    .qp-coupon-copy { padding: 3px 9px; border-radius: 4px; border: 1px solid var(--brand-borda); background: transparent; color: var(--brand); font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: background 150ms, color 150ms, border-color 150ms; }
+    .qp-coupon-copy { min-height: 40px; margin-left: auto; padding: 3px 12px; border-radius: 4px; border: 1px solid var(--brand-borda); background: transparent; color: var(--brand); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: background 150ms, color 150ms, border-color 150ms; }
     .qp-coupon-copy:hover { background: var(--brand-dim); }
     .qp-coupon-copy.copied { color: var(--win); border-color: var(--win); }
-    .qp-coupon-note { font-family: var(--mono); font-size: 11px; color: var(--txt-2); margin-top: 7px; }
+    .qp-coupon-note { font-family: var(--mono); font-size: 12px; color: var(--txt-2); margin-top: 7px; }
 
     .qp-buy-section { margin-top: 16px; padding: 14px 16px; border-radius: var(--radius); background: var(--bg-2); border: 1px solid var(--line); }
-    .qp-buy-label { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--txt-2); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
+    .qp-buy-label { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--txt-2); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
 
     @media (max-width: 640px) {
       .qp-arena { padding: 20px 12px 26px; border-radius: 14px; }
@@ -306,18 +318,6 @@
       <div class="eyebrow">Ferramenta gratuita</div>
       <h1>Qual projetor <span class="grad">é pra você?</span></h1>
       <p class="sub">Nenhuma pergunta é obrigatória: responda o que souber.</p>
-      <div class="qp-short-wrap">
-        <p class="qp-short-label">Não sabe por onde começar?</p>
-        <a class="qp-short-link" href="https://youtube.com/shorts/y40NWkwjuYg" target="_blank" rel="noopener" aria-label="Ver como usar a ferramenta no YouTube">
-          <img src="https://img.youtube.com/vi/y40NWkwjuYg/hqdefault.jpg" alt="Como usar o recomendador de projetores" loading="lazy">
-          <div class="qp-short-play">
-            <svg viewBox="0 0 68 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="68" height="48" rx="12" fill="#FF0000"/>
-              <path d="M27 15L50 24L27 33V15Z" fill="white"/>
-            </svg>
-          </div>
-        </a>
-      </div>
     </div>
   </section>
 
@@ -340,13 +340,16 @@
       <div class="qp-question">
         <h3><span class="q-num">02</span> Qual o seu orçamento?</h3>
         <p class="q-hint">Baseado no valor mínimo por loja. Promoções e variações de estoque podem mudar bastante. Use como referência.</p>
+        <!-- Mesmos cortes da página inicial (500, 1.000, 1.500 e 2.000), só com teto: a faixa com
+             piso tirava da lista os mais baratos (30/12/2026). O 2.500 já existia aqui. -->
         <div class="qp-options" id="orcPills">
           <button class="qp-option" onclick="pickOrc(null,null,this)">Sem limite</button>
-          <button class="qp-option" onclick="pickOrc(null,400,this)">Até R$400</button>
-          <button class="qp-option" onclick="pickOrc(400,700,this)">R$400–700</button>
-          <button class="qp-option" onclick="pickOrc(700,1200,this)">R$700–1.200</button>
-          <button class="qp-option" onclick="pickOrc(1200,2500,this)">R$1.200–2.500</button>
-          <button class="qp-option" onclick="pickOrc(2500,null,this)">Acima de R$2.500</button>
+          <button class="qp-option" onclick="pickOrc(null,500,this)">Até R$ 500</button>
+          <button class="qp-option" onclick="pickOrc(null,1000,this)">Até R$ 1.000</button>
+          <button class="qp-option" onclick="pickOrc(null,1500,this)">Até R$ 1.500</button>
+          <button class="qp-option" onclick="pickOrc(null,2000,this)">Até R$ 2.000</button>
+          <button class="qp-option" onclick="pickOrc(null,2500,this)">Até R$ 2.500</button>
+          <button class="qp-option" onclick="pickOrc(2500,null,this)">Acima de R$ 2.500</button>
         </div>
         <div class="qp-dist-input-row" style="margin-top:14px;">
           <label for="orcMinInput" class="qp-dist-label">De R$</label>
@@ -364,14 +367,14 @@
         <div class="qp-options">
           <button class="qp-option" onclick="pick('uso','filmes',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2.18"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></svg> Filmes e séries</button>
           <button class="qp-option" onclick="pick('uso','jogos',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15.5 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.97 3.59c-.01.05-.66 5.87-.69 7.41A3 3 0 0 0 5 19c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.42.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 2.98-3c-.03-1.54-.68-7.36-.69-7.41A4 4 0 0 0 17.32 5z"/></svg> Jogos</button>
-          <button class="qp-option" onclick="pick('uso','geral',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg> Uso geral</button>
+          <button class="qp-option" onclick="pick('uso','geral',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg> Uso geral, TV e aula</button>
         </div>
       </div>
 
       <!-- 4. Apps nativos (SO simplificado) -->
       <div class="qp-question">
         <h3><span class="q-num">04</span> Como vai usar streaming no projetor?</h3>
-        <p class="q-hint">Netflix, Prime Video e HBO só rodam em qualidade máxima em sistemas licenciados. No Android não homologado o YouTube funciona bem, mas serviços de streaming ficam em SD.</p>
+        <p class="q-hint">Netflix, Prime Video e HBO só rodam em qualidade máxima em sistemas licenciados. No Android não homologado o YouTube funciona bem. Netflix e os outros abrem, mas em SD ou HD.</p>
         <div class="qp-options" id="appsMain">
           <button class="qp-option" onclick="pickApps('quero',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg> Quero Netflix e afins em qualidade máxima</button>
           <button class="qp-option" onclick="pickApps('nao_quero',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M17 2l-5 5-5-5"/></svg> YouTube resolve / Já tenho stick ou box</button>
@@ -458,7 +461,7 @@
             <div class="qp-options">
               <button class="qp-option" onclick="pick('resolucao','720p',this)">720p</button>
               <button class="qp-option" onclick="pick('resolucao','1080p',this)">Full HD (1080p)</button>
-              <button class="qp-option" onclick="pick('resolucao','4k_nativa',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4K nativa</button>
+              <button class="qp-option" onclick="pick('resolucao','4k_nativa',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4K</button>
             </div>
           </div>
 
@@ -472,7 +475,7 @@
               <button class="qp-option" onclick="pick('entrada','4k_30hz',this)">4K 30Hz</button>
               <button class="qp-option" onclick="pick('entrada','4k_60hz',this)">4K 60Hz</button>
               <button class="qp-option" onclick="pick('entrada','4k_60hz_120hz',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> 4K 60Hz + 1080p 120Hz</button>
-              <button class="qp-option" onclick="pick('entrada','1080p_120hz',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15.5 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.97 3.59c-.01.05-.66 5.87-.69 7.41A3 3 0 0 0 5 19c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.42.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 2.98-3c-.03-1.54-.68-7.36-.69-7.41A4 4 0 0 0 17.32 5z"/></svg> 4K 60Hz + 1080p 240Hz</button>
+              <button class="qp-option" onclick="pick('entrada','1080p_120hz',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15.5 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.97 3.59c-.01.05-.66 5.87-.69 7.41A3 3 0 0 0 5 19c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.42.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 2.98-3c-.03-1.54-.68-7.36-.69-7.41A4 4 0 0 0 17.32 5z"/></svg> 1080p 120Hz ou mais</button>
             </div>
           </div>
 
@@ -481,7 +484,7 @@
           <!-- Ótica -->
           <div class="qp-adv-section">
             <div class="qp-adv-title">Ótica</div>
-            <div class="qp-adv-hint">Ótica selada protege as lentes de poeira interna e preserva a qualidade da imagem a longo prazo. Sem selagem, a poeira que entra com o tempo aparece como manchas na projeção e a limpeza exige abrir o aparelho.</div>
+            <div class="qp-adv-hint">Ótica selada protege as lentes de poeira interna e preserva a qualidade da imagem a longo prazo. Sem selagem, a poeira que entra com o tempo aparece como manchas na projeção e precisa de limpeza de vez em quando: em alguns dá pela portinha, em outros só abrindo o aparelho. Não existe norma pra isso e cada marca fala uma coisa: aqui vale a avaliação do canal, olhando a construção de cada um.</div>
             <div class="qp-options">
               <button class="qp-option" onclick="pickOtica('sem',this)">Sem ótica selada</button>
               <button class="qp-option" onclick="pickOtica('com',this)">Com ótica selada</button>
@@ -493,7 +496,7 @@
           <!-- Horas de uso -->
           <div class="qp-adv-section">
             <div class="qp-adv-title">Tempo de uso contínuo</div>
-            <div class="qp-adv-hint">Classificação do canal com câmera térmica. Relevante se você usa por muitas horas seguidas ou em ambientes quentes.</div>
+            <div class="qp-adv-hint">Recomendação do canal. Relevante se você usa por muitas horas seguidas ou em ambientes quentes.</div>
             <div class="qp-options">
               <button class="qp-option" onclick="pick('uso_horas','6h',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg> 6h ou mais</button>
               <button class="qp-option" onclick="pick('uso_horas','8h',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg> 8h ou mais</button>
@@ -505,7 +508,7 @@
           <!-- Custo-benefício -->
           <div class="qp-adv-section">
             <div class="qp-adv-title">Custo-benefício</div>
-            <div class="qp-adv-hint">Projetos mais baratos dentro do orçamento ganham pontos extras. Funciona melhor com orçamento máximo definido. Preços são estimativas e podem variar bastante com promoções e estoque.</div>
+            <div class="qp-adv-hint">Projetores mais baratos dentro do orçamento ganham pontos extras. Funciona melhor com orçamento máximo definido. Preços são estimativas e podem variar bastante com promoções e estoque.</div>
             <div class="qp-options">
               <button class="qp-option active" onclick="pick('custo_beneficio',null,this)">Não priorizar</button>
               <button class="qp-option" onclick="pick('custo_beneficio','moderado',this)">Moderado</button>
@@ -517,8 +520,9 @@
       </div>
 
       <div class="qp-cta">
-        <button class="btn btn-primary" onclick="showResults()">Ver Recomendações <span class="seta">&rarr;</span></button>
+        <button class="btn btn-primary" onclick="showResults().then(() => document.getElementById('resultsTitle').focus({ preventScroll: true }))">Ver Recomendações <span class="seta">&rarr;</span></button>
         <p class="qp-live-count" id="liveCount" role="status"></p>
+        <button class="qp-back-btn" id="limpaRespostas" onclick="comecarDeNovo()" hidden>Começar de novo</button>
       </div>
 
     </div>
@@ -526,18 +530,29 @@
 
   <section class="qp-results" id="resultsSection">
     <div class="wrap qp-narrow">
-      <button class="qp-back-btn" onclick="scrollToQuestions()">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-        Ajustar filtros
-      </button>
+      <div class="qp-barra">
+        <button class="qp-back-btn" onclick="scrollToQuestions()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          Ajustar filtros
+        </button>
+        <button class="qp-back-btn" onclick="comecarDeNovo()">Começar de novo</button>
+      </div>
       <div class="qp-arena">
         <div class="qp-results-header">
           <div class="eyebrow">Resultado</div>
-          <h2>Recomendados <span class="grad">para você</span></h2>
+          <h2 id="resultsTitle" tabindex="-1">Recomendados <span class="grad">para você</span></h2>
           <p id="resultsSubtitle">Baseado nas suas respostas, estes são os projetores que mais combinam com o seu perfil.</p>
+          <p class="qp-sem-preco" id="semPreco" hidden>Os preços de hoje não carregaram. Os valores aqui são estimativa, e algum projetor pode estar sem estoque.</p>
         </div>
         <div class="qp-cards" id="cardsContainer"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- Vídeo de apoio: no topo ele empurrava a primeira pergunta pra fora da tela (30/12/2026) -->
+  <section class="qp-video sem-borda">
+    <div class="wrap qp-narrow">
+      <p>Prefere ver em vídeo? <a href="https://youtube.com/shorts/y40NWkwjuYg" target="_blank" rel="noopener">Veja como usar no YouTube</a></p>
     </div>
   </section>
 
@@ -559,12 +574,12 @@
           <div class="social">
             <a href="https://www.youtube.com/@SchardTech" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
             <a href="https://www.tiktok.com/@schardtech" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.24 8.24 0 004.84 1.55V6.79a4.85 4.85 0 01-1.07-.1z"/></svg></a>
-            <span class="off" aria-label="Instagram em breve"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.51"/></svg></span>
           </div>
         </div>
         <div class="foot-col">
           <h4>Navegação</h4>
           <a href="projetores.html">Projetores</a>
+          <a href="ajuda.html">Ajuda com o projetor</a>
           <a href="sobre.html">Sobre</a>
           <a href="politica-privacidade.html">Privacidade</a>
           <a href="mailto:contato@schardtech.com.br">Contato</a>
@@ -580,7 +595,6 @@
           <h4>Conteúdo</h4>
           <a href="https://www.youtube.com/@SchardTech" target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href="https://www.tiktok.com/@schardtech" target="_blank" rel="noopener noreferrer">TikTok</a>
-          <span class="off">Instagram (em breve)</span>
         </div>
       </div>
       <div class="foot-bottom">
@@ -656,7 +670,8 @@
     function lerCampoNum(inp, opts) {
       const txt = inp.value.trim();
       let v;
-      if (typeof parseNumeroBR === 'function') v = parseNumeroBR(txt, opts);
+      if (opts && opts.metro && typeof parseMetroBR === 'function') v = parseMetroBR(txt);
+      else if (typeof parseNumeroBR === 'function') v = parseNumeroBR(txt, opts);
       else { const f = parseFloat(txt.replace(',', '.')); v = isFinite(f) ? f : null; } // script.js velho no cache
       const invalido = txt !== '' && v === null;
       if (invalido) inp.setAttribute('aria-invalid', 'true');
@@ -672,10 +687,12 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('distInput').addEventListener('input', function() {
-        const c = lerCampoNum(this);
-        answers.distancia_metros = c.v > 0 ? c.v : null;
-        document.getElementById('distAviso').textContent = c.invalido
-          ? 'Digite só o número, tipo 2,5.' : '';
+        const c = lerCampoNum(this, { metro: true });
+        const demais = c.v > 20;   // "250" é centímetro: filtrar por 250 m não deixava nenhum
+        if (demais) this.setAttribute('aria-invalid', 'true');
+        answers.distancia_metros = c.v > 0 && !demais ? c.v : null;
+        document.getElementById('distAviso').textContent = demais ? 'A distância é em metros, tipo 2,5.'
+          : c.invalido ? 'Digite só o número, tipo 2,5.' : '';
         updateCount();
       });
       document.getElementById('orcMinInput').addEventListener('input', function() {
@@ -693,9 +710,17 @@
         updateCount();
       });
       updateCount();
-      // Reconta após o overlay carregar: pros 6 indisponíveis (X30, R16, Page One, T09,
-      // DaVinci 1, Mozart 1, T2 Max New) caírem do contador inicial assim que o fetch volta.
-      (window.PRICES_OVERLAY_READY || Promise.resolve()).then(() => updateCount());
+      devolve();
+      // Botão ou campo: o pick* da resposta roda primeiro, e o evento sobe até aqui.
+      // Liga só depois do devolve(): repetir os toques não é mudar de resposta.
+      const perguntas = document.querySelector('.qp-questions');
+      perguntas.addEventListener('click', e => { if (e.target.closest('.qp-option')) mudouResposta(); });
+      perguntas.addEventListener('input', mudouResposta);
+      // o último aviso antes de sair da página ou de o celular guardar a aba
+      window.addEventListener('pagehide', guarda);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) guarda(); });
+      // Reconta quando o preço do dia chega: quem está sem estoque sai da contagem inicial.
+      (window.PRICES_OVERLAY_READY || Promise.resolve()).then(() => { precoChegou = true; updateCount(); });
     });
 
     function pickOrc(min, max, el) {
@@ -725,16 +750,29 @@
       const n = data.filter(p => passesFilter(p, answers)).length;
       const el = document.getElementById('liveCount');
       if (!el) return;
-      if (n === 0) {
-        el.textContent = 'Nenhum projetor com esses filtros. Tente remover algum critério.';
+      if (!data.length) {
+        el.textContent = 'A lista de projetores não carregou. Atualize a página pra tentar de novo.';
+        el.className = 'qp-live-count warn';
+      } else if (n === 0) {
+        el.textContent = 'Nenhum projetor atende tudo isso. Toque em Ver Recomendações pra saber o que mudar.';
         el.className = 'qp-live-count warn';
       } else {
         el.textContent = `${n} projetor${n !== 1 ? 'es' : ''} encontrado${n !== 1 ? 's' : ''} com esses filtros`;
         el.className = 'qp-live-count ok';
       }
+      document.getElementById('limpaRespostas').hidden =
+        !perfilMarcado().length && !CAMPOS.some(id => document.getElementById(id).value);
     }
 
     /* ── Pick functions ── */
+    /* Esconde a segunda pergunta (sistema, tipo de DLP) e apaga o que estava aceso nela:
+       botão que ninguém vê não pode voltar valendo. */
+    function fechaSub(id) {
+      const sub = document.getElementById(id);
+      sub.style.display = 'none';
+      sub.querySelectorAll('.qp-option').forEach(o => o.classList.remove('active'));
+    }
+
     function pick(q, val, el) {
       if (el.classList.contains('active')) {
         answers[q] = null;
@@ -752,7 +790,7 @@
         answers.tec_main = null;
         answers.tec_sub = null;
         el.classList.remove('active');
-        document.getElementById('tecSub').style.display = 'none';
+        fechaSub('tecSub');
         updateCount();
         return;
       }
@@ -764,7 +802,7 @@
         document.getElementById('tecSub').style.display = 'block';
         document.querySelectorAll('#tecSub .qp-option').forEach(o => o.classList.remove('active'));
       } else {
-        document.getElementById('tecSub').style.display = 'none';
+        fechaSub('tecSub');
       }
       updateCount();
     }
@@ -786,7 +824,7 @@
       if (el.classList.contains('active')) {
         answers.sistema = null;
         el.classList.remove('active');
-        document.getElementById('soSub').style.display = 'none';
+        fechaSub('soSub');
         updateCount();
         return;
       }
@@ -799,7 +837,7 @@
         document.querySelectorAll('#advSoOptions .qp-option').forEach(o => o.classList.remove('active'));
       } else {
         answers.sistema = 'nao_homologado';
-        soSub.style.display = 'none';
+        fechaSub('soSub');
       }
       updateCount();
     }
@@ -847,6 +885,13 @@
       'Não Selada': 0, 'Não Selada+': 1, 'Não Selada++': 2,
       'Selada-': 3, 'Selada': 4, 'Selada+': 5, 'Selada++': 6
     };
+
+    // As mesmas palavras dos botões "Com/Sem ótica selada", do comparador e da página de cada um.
+    // Sem o dado no cadastro não diz nada (o comparador mostra "—").
+    function oticaTexto(p) {
+      if (!(p.otica_selada in OTICA_TIER)) return '';
+      return OTICA_TIER[p.otica_selada] >= 3 ? 'Selada' : 'Não selada';
+    }
 
     // Pontuação direta: Não Selada++ > Selada- intencionalmente
     const OTICA_POINTS = {
@@ -932,10 +977,8 @@
         if (a.entrada === '1080p_120hz'   && !rm.includes('120hz') && !rm.includes('240hz')) return false;
       }
       if (a.otica) {
-        // 'com' = classificação começa em Selada- (tier 3); 'sem' = família Não Selada
-        const tier = OTICA_TIER[p.otica_selada] ?? 0;
-        if (a.otica === 'com' && tier < 3)  return false;
-        if (a.otica === 'sem' && tier >= 3) return false;
+        // vale o que o cartão escreve; quem está sem o dado não sai nem no "com" nem no "sem"
+        if (oticaTexto(p) !== (a.otica === 'com' ? 'Selada' : 'Não selada')) return false;
       }
       if (a.sistema) {
         const so = (p.sistema_operacional || '').toLowerCase();
@@ -944,7 +987,9 @@
         const isWOS = so.includes('whaleos');
         const isVID = so.includes('vidaa');   // VIDAA (Hisense): homologado, nota do Android TV
         const isHom = isGTV || isATV || isWOS || isVID;
-        if (a.sistema === 'nao_homologado'      &&  isHom) return false;
+        // 'nao_homologado' (YouTube resolve / já tenho stick) não elimina ninguém (30/12/2026):
+        // quem já tem stick não liga pro sistema, e o corte escondia sem avisar todos os que
+        // vêm com Netflix oficial.
         if (a.sistema === 'homologado_tantofaz' && !isHom) return false;
         if (a.sistema === 'google_tv'           && !isGTV) return false;
         if (a.sistema === 'android_tv'          && !isATV) return false;
@@ -968,6 +1013,7 @@
         if ((parseFloat(String(p.uso_continuo)) || 0) < minH) return false;
       }
 
+      if (a.distancia_metros != null && a.distancia_metros < p.foco_min_m) return false;   // perto demais: não foca
       if (a.distancia_metros != null && p.distancia_100pol_m) {
         const pol = Math.round((a.distancia_metros / p.distancia_100pol_m) * 100);
         if (pol < 40 || pol > 250) return false;
@@ -982,7 +1028,9 @@
       const tecnologias = (p.tecnologias || '').toLowerCase();
       if (a.uso === 'filmes') {
         s += 5;
-        if (tecnologias.includes('hdr'))  s += 12;
+        // HDR só vale ponto com luz pra mostrar (30/12/2026): com menos de 300 ANSI o bônus
+        // sozinho punha em 1º um projetor bem mais escuro que os outros da lista.
+        if (tecnologias.includes('hdr') && ansi >= 300)  s += 12;
         if (tecnologias.includes('memc')) s += 8;
       } else if (a.uso === 'jogos') {
         s += lag == null ? 3 : Math.max(-10, Math.round(40 - (lag - 10) * 0.5));
@@ -1009,6 +1057,8 @@
       const ramGb = p.ram_gb || 0;
       const ramBonus = ramGb >= 3 ? 9 : ramGb >= 2 ? 5 : 0;
       if (a.sistema === 'nao_homologado') {
+        // Este bônus fica: sem ele (ou dando pra todos) o topo muda em 138 (ou 31) de 332
+        // combinações e sobe projetor de R$ 9 mil pra quem não pôs limite de preço.
         s += (!isHom) ? (4 + ramBonus) : 0;
       } else if (a.sistema === 'homologado_tantofaz') {
         s += isGTV ? 40 : (isATV || isVID) ? 35 : isWOS ? 22 : 0;
@@ -1068,7 +1118,8 @@
         const os_ = p.sistema_operacional || '';
         // Bonus de SO calibrado: Google TV ≈ preço de um Fire Stick (~R$ 300). Antes valia 15
         // (em projetor de R$ 2k equivalia a R$ 1.000-1.500 de desconto fantasma).
-        const osBase = os_.includes('Google TV') ? 8 : (os_.includes('Android TV') || os_.includes('VIDAA')) ? 5 : os_.includes('WhaleOS') ? 2 : 0;
+        const osBase = os_.includes('Google TV') ? 8 : (os_.includes('Android TV') || os_.includes('VIDAA')) ? 5 : os_.includes('WhaleOS') ? 2 : os_.includes('Linux') ? 1.5 : 0;
+        // Linux (X30): acima do Android sem homologação e abaixo de todos os homologados (dono, 31/12/2026).
         // soOverride: marcas com sistema Android não-homologado mas notavelmente bom ganham +1
         // (entre NH=0 e WhaleOS=2, sem passar do WhaleOS).
         let soOverride = 0;
@@ -1143,11 +1194,62 @@
       return s;
     }
 
-    function lagClass(lag) {
-      if (lag == null) return '';
-      if (lag <= 25) return 'hi';
-      if (lag <= 50) return '';
-      return 'warn';
+    /* ── Ninguém atende tudo: saídas prontas ── */
+    /* O que a pessoa pode soltar, uma resposta por vez. Cada item diz o que muda em `answers`
+       (muda) e o toque que faz isso na tela (toque: seletor do botão, ou [campo, valor]).
+       `botao` é nome fixo: é o único dado daqui que vai pro Analytics. */
+    function respostasQueSoltam(data, a) {
+      const l = [];
+      const solta = (botao, texto, muda, toque) => l.push({ botao, texto, muda, toque });
+      const aceso = trecho => `.qp-option.active[onclick*="${trecho}"]`;
+
+      // Teto: sobe até o mais barato que atende todo o resto (importado conta em dobro, como no filtro)
+      if (a.orcamento_max !== null) {
+        const custos = data.filter(p => passesFilter(p, { ...a, orcamento_max: null }))
+          .map(p => (p.preco_atual || p.preco_min) * (p.status === 'importado' ? 2 : 1));
+        if (custos.length) {
+          const teto = Math.ceil(Math.min(...custos));
+          solta('subir_teto', `subindo o teto pra R$\u00a0${teto.toLocaleString('pt-BR')}`, { orcamento_max: teto }, ['orcMaxInput', String(teto)]);
+        }
+      }
+      if (a.orcamento_min > 0) solta('sem_minimo', 'sem o preço mínimo', { orcamento_min: null }, ['orcMinInput', '']);
+
+      // "Bateria + giratória": soltar uma deixa a outra marcada
+      const junto = a.mobilidade === 'ambos';
+      if (junto || a.mobilidade === 'base')
+        solta('sem_base', 'sem a base giratória', { mobilidade: junto ? 'bateria' : null }, `[onclick*="'mobilidade','${junto ? 'bateria' : 'base'}'"]`);
+      if (junto || a.mobilidade === 'bateria')
+        solta('sem_bateria', 'sem a bateria', { mobilidade: junto ? 'base' : null }, `[onclick*="'mobilidade','${junto ? 'base' : 'bateria'}'"]`);
+
+      if (a.som) solta('sem_som', a.som === 'excelente' ? 'sem exigir o melhor som' : 'sem exigir um bom som', { som: null }, aceso("'som'"));
+      const so = { google_tv: 'Google TV', android_tv: 'Android TV', whaleos: 'WhaleOS' }[a.sistema];
+      if (so) solta('sem_sistema', `sem exigir ${so}`, { sistema: 'homologado_tantofaz' }, '#advSoOptions .active');
+      if (a.sistema && a.sistema !== 'nao_homologado') solta('sem_netflix', 'sem exigir Netflix oficial', { sistema: null }, '#appsMain .active');
+      if (a.iluminacao && a.iluminacao !== 'escuro') solta('no_escuro', 'usando no escuro', { iluminacao: 'escuro' }, `[onclick*="'iluminacao','escuro'"]`);
+      if (a.distancia_metros !== null) solta('sem_distancia', 'sem contar a distância', { distancia_metros: null }, ['distInput', '']);
+
+      if (a.tec_sub) solta('sem_tipo_dlp', 'com qualquer DLP', { tec_sub: null }, '#tecSub .active');
+      if (a.tec_main) solta('sem_tecnologia', `sem exigir ${a.tec_main.toUpperCase()}`, { tec_main: null, tec_sub: null }, '#tecMain .active');
+      if (a.resolucao) solta('sem_resolucao', `sem exigir ${{ '720p': '720p', '1080p': 'Full HD', '4k_nativa': '4K' }[a.resolucao]}`, { resolucao: null }, aceso("'resolucao'"));
+      if (a.entrada) solta('sem_entrada', `sem exigir ${{ '4k_30hz': '4K 30Hz', '4k_60hz': '4K 60Hz', '4k_60hz_120hz': '4K 60Hz e 1080p 120Hz', '1080p_120hz': '1080p 120Hz' }[a.entrada]}`, { entrada: null }, aceso("'entrada'"));
+      if (a.otica) solta('sem_otica', a.otica === 'com' ? 'sem exigir ótica selada' : 'aceitando ótica selada', { otica: null }, aceso('pickOtica'));
+      if (a.uso_horas) solta('sem_horas', `sem exigir ${a.uso_horas} de uso seguido`, { uso_horas: null }, aceso("'uso_horas'"));
+      return l;
+    }
+
+    /* Até 3 saídas, as que trazem mais projetor primeiro. Tenta mudando UMA resposta; só quando
+       nenhuma resolve sozinha é que junta duas (ou três). Tudo com o preço do dia, na hora. */
+    function saidasDoVazio(data, a) {
+      const achadas = new Map();
+      const procura = (r, passos, faltam) => respostasQueSoltam(data, r).forEach(s => {
+        const novas = { ...r, ...s.muda }, caminho = [...passos, s];
+        if (faltam > 1) { procura(novas, caminho, faltam - 1); return; }
+        const quem = data.filter(p => passesFilter(p, novas));
+        const chave = JSON.stringify(novas);   // A+B e B+A dão no mesmo lugar
+        if (quem.length && !achadas.has(chave)) achadas.set(chave, { passos: caminho, quem });
+      });
+      for (let n = 1; n <= 3 && !achadas.size; n++) procura(a, [], n);
+      return [...achadas.values()].sort((x, y) => y.quem.length - x.quem.length).slice(0, 3);
     }
 
     function audioLabel(audioW, audioQualidade) {
@@ -1182,7 +1284,7 @@
       return `verificado há ${diff} dias`;
     }
 
-    function renderCard(p, featured, idx) {
+    function renderCard(p, idx) {
       const hasPrice = p.preco_atual || p.preco_min || p.preco_max;
       const r = n => 'R$ ' + Math.round(Number(n)).toLocaleString('pt-BR');
       const isImportado = p.status === 'importado';
@@ -1198,11 +1300,14 @@
           histLine = `<div class="regua-blk"><div class="regua"><div class="r-fill" style="width:${pos}%"></div><div class="r-dot" style="left:${pos}%"></div></div><div class="regua-labels"><span class="min">mín ${r(min)}</span><span>máx ${r(max)}</span></div></div>`;
         }
         const mkSpan = mk ? ` <span class="qp-price-marketplace">${mk.prep} ${mk.label}</span>` : '';
+        // "com cupom" / "no Pix", a mesma regra do resto do site. O código fica só no botão de copiar.
+        const cond = (window.UI2 && typeof UI2.condicaoPreco === 'function') ? UI2.condicaoPreco(p).curto : '';
+        const condSpan = cond ? ` <span class="qp-price-cond">${escAttr(cond)}</span>` : '';
         // Linha extra: só "verificado há X" (o cupom já aparece no chip da seção de compra)
         const verif = verifLabel(p.data_verificacao);
         const extraLine = verif ? `<div class="qp-price-meta">${verif}</div>` : '';
         priceHtml = `<div class="qp-card-price">
-          <div class="qp-price-current">${r(p.preco_atual)}${mkSpan}${importadoTag}</div>
+          <div class="qp-price-current">${r(p.preco_atual)}${condSpan}${mkSpan}${importadoTag}</div>
           ${extraLine}
           ${histLine}
         </div>`;
@@ -1219,7 +1324,9 @@
       const statBars = [];
       if (p.brilho_ansi) {
         const wB = Math.max(4, Math.min(100, Math.round(p.brilho_ansi / 1800 * 100)));
-        statBars.push(`<div class="stat"><span class="s-label">Brilho</span><div class="seg"><div class="seg-fill" data-w="${wB}"></div></div><span class="s-val">${p.brilho_ansi} ANSI</span></div>`);
+        // Onde esse brilho serve (régua da página do projetor, não a do filtro daqui). Só informa: não mexe na nota.
+        const luz = (window.UI2 && typeof UI2.luz === 'function') ? UI2.luz(p) : '';
+        statBars.push(`<div class="stat"><span class="s-label">Brilho</span><div class="seg"><div class="seg-fill" data-w="${wB}"></div></div><span class="s-val">${Number(p.brilho_ansi).toLocaleString('pt-BR')} ANSI</span></div>${luz ? `<p class="qp-luz">${escAttr(luz)}</p>` : ''}`);
       }
       if (p.input_lag_ms != null) {
         const wL = Math.max(4, Math.min(100, Math.round((1 - p.input_lag_ms / 200) * 100)));
@@ -1233,10 +1340,11 @@
         specs.push(`<div class="qp-spec"><span class="qp-spec-label">Na sua distância</span><span class="qp-spec-value hi">~${pol} pol.</span></div>`);
       }
       if (p.resolucao_nativa)     specs.push(`<div class="qp-spec"><span class="qp-spec-label">Resolução</span><span class="qp-spec-value">${p.resolucao_nativa}</span></div>`);
-      if (p.resolucao_max)        specs.push(`<div class="qp-spec"><span class="qp-spec-label">Entrada</span><span class="qp-spec-value">${p.resolucao_max}</span></div>`);
+      if (p.resolucao_max)        specs.push(`<div class="qp-spec"><span class="qp-spec-label">Entrada</span><span class="qp-spec-value">${p.resolucao_max.replace(/4k/gi, '4K').replace(/(\d)\s*hz/gi, '$1&nbsp;Hz').replace(/\s*\/\s*/g, ', ')}</span></div>`);
       if (p.tecnologia)           specs.push(`<div class="qp-spec"><span class="qp-spec-label">Tecnologia</span><span class="qp-spec-value">${p.tecnologia}</span></div>`);
       if (p.sistema_operacional)  specs.push(`<div class="qp-spec"><span class="qp-spec-label">Sistema</span><span class="qp-spec-value">${p.sistema_operacional}</span></div>`);
-      if (p.otica_selada)         specs.push(`<div class="qp-spec"><span class="qp-spec-label">Ótica</span><span class="qp-spec-value">${p.otica_selada}</span></div>`);
+      const otica = oticaTexto(p);
+      if (otica)                  specs.push(`<div class="qp-spec"><span class="qp-spec-label">Ótica</span><span class="qp-spec-value">${otica}</span></div>`);
       const audioLbl = audioLabel(p.audio_w, p.audio_qualidade);
       if (audioLbl) {
         const wRaw = String(p.audio_w || '').trim();
@@ -1251,7 +1359,7 @@
         const batTxt = p.cap_bateria ? `Bateria ${p.cap_bateria}` : 'Com bateria';
         specs.push(`<div class="qp-spec"><span class="qp-spec-value">${batTxt}</span></div>`);
       }
-      if (p.uso_continuo)         specs.push(`<div class="qp-spec"><span class="qp-spec-label">Uso contínuo</span><span class="qp-spec-value">${p.uso_continuo}</span></div>`);
+      if (p.uso_continuo) specs.push(`<div class="qp-spec"><span class="qp-spec-label">Uso contínuo</span><span class="qp-spec-value">${p.uso_continuo}</span></div>`);
 
       const mkts = p.marketplaces || {};
       const btnPreco = v => (v != null && isFinite(v) && v > 0) ? ' &middot; ' + r(v) : '';
@@ -1307,11 +1415,11 @@
 
       const bottomHtml = stores.length
         ? `<hr class="qp-divider">
-           <div class="qp-buy-section"><div class="qp-buy-label">Compre pelo melhor preço</div><div class="qp-card-actions">${stores.join('')}</div>${couponsHtml}</div>`
+           <div class="qp-buy-section"><div class="qp-buy-label">Onde comprar</div><div class="qp-card-actions">${stores.join('')}</div>${couponsHtml}</div>`
         : couponsHtml;
 
       return `
-        <div class="qp-card nasce${featured ? ' featured' : ''}">
+        <div class="qp-card nasce">
           ${mediaHtml}
           <div class="qp-card-body">
           <div class="qp-card-top">
@@ -1330,6 +1438,45 @@
         </div>`;
     }
 
+    let saidasNaTela = [];
+    function renderVazio(saidas) {
+      saidasNaTela = saidas;
+      const intro = [
+        'São muitas exigências juntas. Toque em "Ajustar filtros" e tire algumas.',
+        'Mudando uma resposta só, já aparece:',
+        'Aqui precisa mudar duas respostas:',
+        'Aqui precisa mudar três respostas:'
+      ][saidas.length ? saidas[0].passos.length : 0];
+      const botoes = saidas.map(({ passos, quem }, i) => {
+        const t = passos.map(s => s.texto);
+        const texto = (t.length > 1 ? t.slice(0, -1).join(', ') + ' e ' : '') + t[t.length - 1];
+        // subindo o teto aparece um só: melhor dizer qual é
+        const quais = quem.length === 1 && passos.some(s => s.botao === 'subir_teto')
+          ? quem[0].modelo : `${quem.length} projetor${quem.length > 1 ? 'es' : ''}`;
+        return `<button type="button" class="qp-saida" onclick="usaSaida(${i})">${escAttr(texto[0].toUpperCase() + texto.slice(1))}: <b>${escAttr(quais)}</b></button>`;
+      });
+      return `<p class="qp-vazio-txt">${intro}</p>${botoes.join('')}`;
+    }
+
+    /* Escreve num campo como se a pessoa tivesse digitado (o input refaz resposta, aviso e contagem). */
+    function escreveCampo(id, valor) {
+      const campo = document.getElementById(id);
+      campo.value = valor;
+      campo.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    /* Aplica a saída pelos próprios botões e campos: o que fica aceso na tela é o que valeu. */
+    function usaSaida(i) {
+      const saida = saidasNaTela[i];
+      if (!saida) return;
+      mede('quiz_ajuste', { botao: saida.passos.map(s => s.botao).join('+') });
+      saida.passos.forEach(({ toque }) => {
+        if (Array.isArray(toque)) escreveCampo(...toque);
+        else document.querySelector(toque).click();
+      });
+      showResults().then(() => document.getElementById('resultsTitle').focus({ preventScroll: true }));
+    }
+
     function copyCoupon(btn, code) {
       navigator.clipboard.writeText(code).then(() => {
         btn.textContent = 'Copiado!';
@@ -1344,27 +1491,165 @@
       if (btn && btn.dataset.code) copyCoupon(btn, btn.dataset.code);
     });
 
-    function scrollToQuestions() {
-      document.querySelector('.qp-questions').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    /* A tela anda logo depois do toque, e o 2º toque de um toque duplo caía no botão que passasse
+       embaixo do dedo: apagava as respostas ou abria um link. Por um instante nada aceita toque. */
+    function seguraToque() {
+      const pagina = document.getElementById('main');
+      pagina.style.pointerEvents = 'none';
+      setTimeout(() => { pagina.style.pointerEvents = ''; }, 700);
     }
 
-    function showResults() {
+    function scrollToQuestions() {
+      seguraToque();
+      document.querySelector('.qp-questions').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // quem está no teclado continua das perguntas, não do meio do resultado
+      document.querySelector('.qp-option').focus({ preventScroll: true });
+    }
+
+    /* Resposta mudou: o resultado na tela já não é o dela. Some até ver as recomendações de novo. */
+    function mudouResposta() {
+      temResultado = false;
+      document.getElementById('resultsSection').classList.remove('visible');
+      guarda();
+    }
+
+    /* ── Respostas guardadas enquanto a aba existir ── */
+    /* O celular joga a página fora quando falta memória, e voltar de um projetor apagava as
+       respostas e o resultado (30/12/2026). Guarda os botões acesos e os campos e, na volta,
+       repete os mesmos toques: quem decide o que cada resposta vale continua sendo o pick*.
+       Fica só no navegador da pessoa e some quando ela fecha a aba. */
+    const GUARDADO = 'quiz_respostas';
+    const CAMPOS = ['orcMinInput', 'orcMaxInput', 'distInput'];
+    let temResultado = false;   // pediu as recomendações e não mudou nada depois
+    let jaRolou = false;        // andou na página enquanto o preço da volta carregava
+    let precoChegou = false;
+
+    function guarda() {
+      try {
+        sessionStorage.setItem(GUARDADO, JSON.stringify({
+          botoes: [...document.querySelectorAll('.qp-option.active')].map(b => b.getAttribute('onclick')),
+          campos: CAMPOS.map(id => document.getElementById(id).value),
+          avancado: document.getElementById('advancedPanel').classList.contains('open'),
+          resultado: temResultado,
+          rolagem: Math.round(scrollY - document.getElementById('resultsSection').offsetTop)   // contada do resultado
+        }));
+      } catch (e) { /* navegador sem armazenamento: o quiz segue igual, só não lembra */ }
+    }
+
+    function devolve() {
+      let g = null;
+      try { g = JSON.parse(sessionStorage.getItem(GUARDADO)); } catch (e) { /* idem */ }
+      if (!g || !Array.isArray(g.botoes) || !Array.isArray(g.campos)) return;
+      // na ordem da página: a segunda pergunta (sistema, tipo de DLP) só existe depois da primeira
+      document.querySelectorAll('.qp-option').forEach(b => {
+        if (g.botoes.includes(b.getAttribute('onclick')) !== b.classList.contains('active')) b.click();
+      });
+      // a faixa pronta já escreveu o preço nos campos; escrever de novo apagaria o botão dela
+      const faixa = document.querySelector('#orcPills .active');
+      CAMPOS.forEach((id, i) => {
+        if (g.campos[i] && !(faixa && id !== 'distInput')) escreveCampo(id, g.campos[i]);
+      });
+      if (g.avancado) document.querySelector('.qp-advanced-toggle').click();
+      // volta pro ponto da tela só quem voltou ou recarregou; quem abriu pelo menu começa do topo
+      const nav = performance.getEntriesByType('navigation')[0];
+      const voltou = document.wasDiscarded || (nav && nav.type !== 'navigate');
+      ['wheel', 'touchmove', 'keydown'].forEach(t => addEventListener(t, () => { jaRolou = true; }, { once: true, passive: true }));
+      if (g.resultado) showResults({ rolagem: voltou ? g.rolagem : null });
+    }
+
+    function comecarDeNovo() {
+      CAMPOS.forEach(id => escreveCampo(id, ''));
+      // de trás pra frente: a segunda pergunta apaga antes da primeira, que esconde ela
+      [...document.querySelectorAll('.qp-option.active')].reverse().forEach(b => b.click());
+      document.querySelector('[onclick*="\'custo_beneficio\',null"]').click();   // já vem aceso na página
+      scrollToQuestions();
+    }
+
+    /* Registro no Analytics. Só vai a quantidade de projetores e o nome fixo do botão: nada
+       do que a pessoa marcou ou digitou. Medir nunca atrapalha o quiz. */
+    function mede(evento, dados) {
+      try { if (typeof gtag === 'function') gtag('event', evento, dados); } catch (e) { /* segue sem medir */ }
+    }
+
+    // volta = { rolagem } quando quem pede é o devolve(); no toque da pessoa vem vazio
+    function showResults(volta) {
+      temResultado = true;
+      // internet lenta: sem este aviso o toque parecia não ter feito nada (são até 15 s)
+      if (!precoChegou) document.getElementById('liveCount').textContent = 'Buscando os preços de hoje...';
       // Espera o overlay completar (fetch) antes de renderizar resultados.
       // Quando overlay falha, a Promise resolve com null e usamos dados estáticos.
-      return (window.PRICES_OVERLAY_READY || Promise.resolve()).then(() => _showResultsInner());
+      return (window.PRICES_OVERLAY_READY || Promise.resolve()).then(() => {
+        if (volta && !temResultado) return;   // já mexeu numa resposta enquanto o preço carregava
+        _showResultsInner(volta);
+      });
     }
 
-    function _showResultsInner() {
+    /* Abre o resultado e leva até ele. Na volta, para onde a pessoa estava, sem animação. */
+    function abreResultado(volta) {
+      const sec = document.getElementById('resultsSection');
+      temResultado = true;
+      sec.classList.add('visible');
+      if (!volta) { seguraToque(); setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }
+      else if (volta.rolagem !== null && !jaRolou) window.scrollTo({ top: sec.offsetTop + volta.rolagem, behavior: 'instant' });
+      guarda();
+    }
+
+    /* Tudo que a pessoa marcou, na ordem das perguntas. É a linha "Perfil" do resultado
+       (30/12/2026: orçamento, streaming, som e quase todas as técnicas ficavam de fora, e
+       quem punha um teto achava que ele tinha sido ignorado). */
+    function perfilMarcado() {
+      const a = answers;
+      const reais = v => 'R$\u00a0' + v.toLocaleString('pt-BR', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+      // "Sem limite" e "Tenho caixa" valem null na resposta: só o botão aceso conta que foram marcados
+      const aceso = ini => !!document.querySelector(`.qp-option.active[onclick^="${ini}"]`);
+      const de = a.orcamento_min > 0 ? a.orcamento_min : null, ate = a.orcamento_max;
+      return [
+        { escuro: 'escuro', pouca_luz: 'luz baixa', muita_luz: 'iluminado', luz_intensa: 'muito iluminado' }[a.iluminacao],
+        de !== null && ate !== null ? `de ${reais(de)} a ${reais(ate)}`
+          : ate !== null ? `até ${reais(ate)}`
+          : de !== null ? `acima de ${reais(de)}`
+          : aceso('pickOrc(null,null') && 'sem limite de preço',
+        { filmes: 'filmes e séries', jogos: 'jogos', geral: 'uso geral, TV e aula' }[a.uso],
+        { homologado_tantofaz: 'Netflix oficial', google_tv: 'Google TV', android_tv: 'Android TV', whaleos: 'WhaleOS',
+          nao_homologado: 'YouTube ou stick próprio' }[a.sistema],
+        { fixo: 'fixo', base: 'base giratória', bateria: 'com bateria', ambos: 'bateria e base giratória' }[a.mobilidade],
+        { bom: 'bom som', excelente: 'o melhor som' }[a.som] || (aceso("pick('som',null") && 'som tanto faz'),
+        a.distancia_metros && `a ${a.distancia_metros.toLocaleString('pt-BR')} m da parede`,
+        { dlp_led: 'DLP LED', dlp_laser: 'DLP Laser' }[a.tec_sub] || { lcd: 'LCD', dlp: 'DLP' }[a.tec_main],
+        { '720p': '720p', '1080p': 'Full HD', '4k_nativa': '4K' }[a.resolucao],
+        { '4k_30hz': 'entrada 4K 30Hz', '4k_60hz': 'entrada 4K 60Hz', '4k_60hz_120hz': 'entrada 4K 60Hz e 1080p 120Hz',
+          '1080p_120hz': 'entrada 1080p 120Hz ou mais' }[a.entrada],
+        { com: 'ótica selada', sem: 'sem ótica selada' }[a.otica],
+        a.uso_horas && `${a.uso_horas} ou mais de uso seguido`,
+        { moderado: 'peso moderado no custo-benefício', bastante: 'peso grande no custo-benefício' }[a.custo_beneficio]
+      ].filter(Boolean);
+    }
+
+    function _showResultsInner(volta) {
       const lux = 0; // entrada de lux removida do formulário (14/07); o ramo de lux do scoring fica dormente
       const data = window.PROJETORES_DATA || [];
+      if (!data.length) return;   // o cadastro não carregou: o aviso já está embaixo do botão
       const filtered = data.filter(p => passesFilter(p, answers));
+      const vazio = filtered.length === 0;
+      // Uma vez por resultado: voltar pra página ou pedir de novo sem mudar nada não conta outra vez
+      if (!volta && !document.getElementById('resultsSection').classList.contains('visible'))
+        mede('quiz_resultado', { quantos: filtered.length, vazio: vazio ? 'sim' : 'nao' });
 
-      if (filtered.length === 0) {
-        document.getElementById('cardsContainer').innerHTML =
-          '<p style="text-align:center;color:var(--txt-2);padding:60px 0;font-size:0.95rem;">Nenhum projetor encontrado com esses filtros.<br>Tente remover alguns critérios mais restritivos.</p>';
-        const sec = document.getElementById('resultsSection');
-        sec.classList.add('visible');
-        setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+      document.getElementById('resultsTitle').innerHTML = vazio
+        ? 'Nenhum projetor <span class="grad">atende tudo isso</span>'
+        : 'Recomendados <span class="grad">para você</span>';
+      // Escreve sempre, até sem nada marcado: senão fica o perfil da busca anterior.
+      // Sem resposta nenhuma todos empatam na nota, e o desempate é pelo brilho.
+      const marcado = perfilMarcado();
+      document.getElementById('resultsSubtitle').textContent = marcado.length
+        ? `Perfil: ${marcado.join(' · ')}.`
+        : 'Você não marcou nada, então os de mais brilho vêm primeiro.';
+      // sem o prices.json só existe a estimativa do cadastro, que não sabe quem está sem estoque
+      document.getElementById('semPreco').hidden = data.some(p => p.preco_atual);
+
+      if (vazio) {
+        document.getElementById('cardsContainer').innerHTML = renderVazio(saidasDoVazio(data, answers));
+        abreResultado(volta);
         return;
       }
 
@@ -1374,14 +1659,17 @@
         .slice(0, 10);
 
       document.getElementById('cardsContainer').innerHTML = scored
-        .map((p, i) => renderCard(p, i === 0, i))
+        .map((p, i) => renderCard(p, i))
         .join('');
 
       // cascata: cada card sobe em sequência e as barras crescem junto
       const cards = document.querySelectorAll('#cardsContainer .qp-card.nasce');
+      // na volta o cartão já aparece no lugar: o Chrome às vezes contava a subida de 16 px como
+      // rolagem e deixava a tela fora do ponto
+      if (volta) cards.forEach(c => c.classList.remove('nasce'));
       requestAnimationFrame(() => requestAnimationFrame(() => {
         cards.forEach((c, i) => {
-          const d = Math.min(i, 8) * 70;
+          const d = volta ? 0 : Math.min(i, 8) * 70;
           c.style.transitionDelay = d + 'ms';
           c.querySelectorAll('.seg-fill[data-w]').forEach(f => {
             f.style.transitionDelay = (d + 180) + 'ms';
@@ -1395,27 +1683,7 @@
         }), 8 * 70 + 1200);
       }));
 
-      const labelMap = {
-        iluminacao: { escuro: 'escuro', pouca_luz: 'luz baixa', muita_luz: 'iluminado', luz_intensa: 'muito iluminado' },
-        uso:        { filmes: 'filmes', jogos: 'jogos', geral: 'geral' },
-        mobilidade: { fixo: 'fixo', base: 'base giratória', bateria: 'portátil c/ bateria', ambos: 'bateria + giratória' },
-      };
-      const parts = Object.entries(labelMap)
-        .filter(([k]) => answers[k])
-        .map(([k, map]) => map[answers[k]])
-        .filter(Boolean);
-      if (answers.tec_main) {
-        const tecLabel = answers.tec_sub === 'dlp_laser' ? 'DLP Laser' : answers.tec_sub === 'dlp_led' ? 'DLP LED' : answers.tec_main.toUpperCase();
-        parts.push(tecLabel);
-      }
-      if (answers.resolucao) parts.push({ '720p': '720p', '1080p': '1080p', '4k_nativa': '4K nativa' }[answers.resolucao]);
-      if (answers.distancia_metros) parts.push(`${answers.distancia_metros}m`);
-      if (parts.length)
-        document.getElementById('resultsSubtitle').textContent = `Perfil: ${parts.join(' · ')}.`;
-
-      const sec = document.getElementById('resultsSection');
-      sec.classList.add('visible');
-      setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+      abreResultado(volta);
       // Email capture desativado (10/05/2026): sem estratégia de envio definida ainda.
       // Pra reativar: descomentar as 2 linhas abaixo + voltar o style do <section id="emailCapture">.
       // const emailCap = document.getElementById('emailCapture');
