@@ -1,10 +1,30 @@
 {
   "data_coleta": "30/12",
-  "hora_coleta": "15:21",
+  "hora_coleta": "21:31",
   "data_ontem": "29/12",
   "data_hoje": "30/12",
-  "total_quedas": 25,
+  "total_quedas": 24,
   "quedas": [
+    {
+      "marca": "Thundeal",
+      "modelo": "TD92 Pro",
+      "slug": "thundeal-td92-pro",
+      "preco_atual": 1044.51,
+      "preco_ontem": 1165.06,
+      "delta": -120.55,
+      "delta_pct": -10.35,
+      "data_checagem": "2026-12-30 21:23"
+    },
+    {
+      "marca": "Touyinger",
+      "modelo": "L9W Ultra",
+      "slug": "touyinger-l9w-ultra",
+      "preco_atual": 617.14,
+      "preco_ontem": 648.48,
+      "delta": -31.34,
+      "delta_pct": -4.83,
+      "data_checagem": "2026-12-30 21:24"
+    },
     {
       "marca": "Everycom",
       "modelo": "YG710W",
@@ -13,7 +33,17 @@
       "preco_ontem": 1597.23,
       "delta": -46.6,
       "delta_pct": -2.92,
-      "data_checagem": "2026-12-30 15:11"
+      "data_checagem": "2026-12-30 21:21"
+    },
+    {
+      "marca": "Formovie",
+      "modelo": "Cinema Edge",
+      "slug": "formovie-cinema-edge",
+      "preco_atual": 11131.0,
+      "preco_ontem": 11337.85,
+      "delta": -206.85,
+      "delta_pct": -1.82,
+      "data_checagem": "2026-12-30 21:22"
     },
     {
       "marca": "Byintek",
@@ -23,37 +53,7 @@
       "preco_ontem": 1558.87,
       "delta": -6.6,
       "delta_pct": -0.42,
-      "data_checagem": "2026-12-30 15:21"
-    },
-    {
-      "marca": "Byintek",
-      "modelo": "U6",
-      "slug": "byintek-u6",
-      "preco_atual": 594.17,
-      "preco_ontem": 596.7,
-      "delta": -2.53,
-      "delta_pct": -0.42,
-      "data_checagem": "2026-12-30 15:21"
-    },
-    {
-      "marca": "Progaga",
-      "modelo": "PG370 MAX",
-      "slug": "progaga-pg370-max",
-      "preco_atual": 625.23,
-      "preco_ontem": 627.84,
-      "delta": -2.61,
-      "delta_pct": -0.42,
-      "data_checagem": "2026-12-30 15:15"
-    },
-    {
-      "marca": "Progaga",
-      "modelo": "PG610 ATV",
-      "slug": "progaga-pg610-atv",
-      "preco_atual": 1145.62,
-      "preco_ontem": 1150.5,
-      "delta": -4.88,
-      "delta_pct": -0.42,
-      "data_checagem": "2026-12-30 15:15"
+      "data_checagem": "2026-12-30 21:31"
     }
   ]
 }
