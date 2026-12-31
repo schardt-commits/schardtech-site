@@ -15,10 +15,10 @@
   <link rel="icon" type="image/png" href="/favicon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <title>Ranking de Projetores: ANSI Real, Input Lag e Consumo | SchardTech</title>
-  <meta name="description" content="Ranking dos projetores que eu testei. Brilho ANSI medido no luxímetro, input lag, distância para 100 polegadas, áudio e consumo. Sem número de fabricante.">
+  <meta name="description" content="Ranking dos projetores que eu testei. Brilho ANSI medido no luxímetro, input lag, distância para 100 polegadas e consumo na tomada.">
   <link rel="canonical" href="https://schardtech.com.br/ranking.html">
   <meta property="og:title" content="Ranking de Projetores: ANSI Real, Input Lag e Consumo | SchardTech">
-  <meta property="og:description" content="Ranking dos projetores que eu testei. Brilho ANSI medido no luxímetro, input lag, distância para 100 polegadas, áudio e consumo.">
+  <meta property="og:description" content="Ranking dos projetores que eu testei. Brilho ANSI medido no luxímetro, input lag, distância para 100 polegadas e consumo na tomada.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://schardtech.com.br/ranking.html">
   <meta property="og:site_name" content="SchardTech">
@@ -27,14 +27,14 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ranking de Projetores: ANSI Real, Input Lag e Consumo | SchardTech">
-  <meta name="twitter:description" content="Ranking dos projetores que eu testei. Brilho ANSI medido no luxímetro, input lag, áudio e consumo.">
+  <meta name="twitter:description" content="Ranking dos projetores que eu testei. Brilho ANSI medido no luxímetro, input lag, distância para 100 polegadas e consumo na tomada.">
   <meta name="twitter:image" content="https://schardtech.com.br/og-image.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Dataset",
     "name": "Ranking de projetores testados pela SchardTech",
-    "description": "Medições de brilho ANSI, input lag, distância para 100 polegadas, potência de áudio e consumo dos projetores testados no canal SchardTech.",
+    "description": "Medições de brilho ANSI, input lag, distância para 100 polegadas e consumo na tomada dos projetores testados no canal SchardTech.",
     "url": "https://schardtech.com.br/ranking.html",
     "keywords": ["projetor", "ANSI lumens", "input lag", "brilho", "consumo", "ranking"],
     "measurementTechnique": "Medição de brilho com luxímetro",
@@ -45,6 +45,15 @@
       "url": "https://schardtech.com.br"
     }
   }
+  </script>
+  <script>
+    /* rk-js = tem JavaScript (aqui em cima, senão os botões de medida aparecem depois e empurram a lista).
+       rk-espera = 400 ms sem mostrar a lista gravada: na internet boa a viva chega antes e entra com a
+       animação dela; na lenta a gravada aparece e a troca é na mesma posição, sem piscar. */
+    (function (h) {
+      h.classList.add('rk-js', 'rk-espera');
+      setTimeout(function () { h.classList.remove('rk-espera'); }, 400);
+    })(document.documentElement);
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,25 +70,30 @@
       border-bottom: 1px solid var(--line);
     }
     .rk-picker .rank-chips { margin-top: 0; justify-content: center; }
+    /* letra de no mínimo 12 (30/12/2026); o toque pega 4 px além da borda, sem mudar o desenho */
+    .rk-picker .rank-chip { position: relative; font-size: 12px; }
+    .rk-picker .rank-chip::after { content: ''; position: absolute; inset: -5px; }
+    .migalha, .page-head .eyebrow { font-size: 12px; }
 
     .rk-section { border-top: 0; padding: 0 0 96px; }
 
-    /* ── linha compacta: badge da métrica + filtros + contagem ── */
-    .rk-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+    /* ── duas linhas: badge da métrica + filtros; legenda + botão + contagem.
+       O botão fica fora da linha do título: nela, "Distância p/ 100 polegadas" quebrava e a lista pulava ── */
+    .rk-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 14px; margin-bottom: 18px; }
     .rk-head-esq { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .rk-title { font-family: var(--display); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
-    .rk-title .m-tag { font-size: 10px; }
+    .rk-title .m-tag { font-size: 12px; }
     .rk-count { font-family: var(--mono); color: var(--txt-2); font-size: 12px; font-weight: 600; white-space: nowrap; }
     .rk-dir {
       display: inline-block; padding: 3px 10px; border-radius: 999px;
-      font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+      font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
       text-transform: uppercase; vertical-align: middle;
       background: var(--win-dim); color: var(--win); border: 1px solid rgba(47, 224, 138, 0.3);
     }
     .rk-dir.is-neutro { background: var(--card-2); color: var(--txt-2); border-color: var(--line); }
 
     /* ── filtros ── */
-    .rk-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .rk-filters, .rk-acoes { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
     .rk-select-wrap { position: relative; }
     .rk-select {
       appearance: none; -webkit-appearance: none;
@@ -93,13 +107,25 @@
     .rk-clear {
       height: 40px; padding: 0 14px; background: transparent;
       border: 1px solid var(--line); border-radius: var(--radius);
-      color: var(--txt-2); font-family: var(--mono); font-size: 11.5px; font-weight: 600; cursor: pointer;
+      color: var(--txt-2); font-family: var(--mono); font-size: 12px; font-weight: 600; cursor: pointer;
       transition: border-color 150ms, color 150ms;
     }
     .rk-clear:hover { border-color: var(--alerta); color: var(--alerta); }
+    /* liga e desliga; nasce desligado (30/12/2026) */
+    .rk-so {
+      display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 14px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+      color: var(--txt); font-family: var(--mono); font-size: 12.5px; white-space: nowrap; cursor: pointer;
+      transition: border-color 150ms, color 150ms;
+    }
+    .rk-so[hidden] { display: none; }
+    .rk-so::before { content: ''; width: 13px; height: 13px; border: 1.5px solid var(--txt-2); border-radius: 3px; }
+    .rk-so:hover, .rk-so[aria-pressed="true"] { border-color: var(--brand); }
+    .rk-so[aria-pressed="true"] { color: var(--brand); }
+    .rk-so[aria-pressed="true"]::before { border-color: var(--brand); background: var(--brand); box-shadow: inset 0 0 0 2px var(--bg); }
 
     /* ── legenda de tecnologia ── */
-    .rk-legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 18px; }
+    .rk-legend { display: flex; flex-wrap: wrap; gap: 16px; }
     .rk-leg-item { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 12px; color: var(--txt-2); }
     .rk-leg-dot { width: 11px; height: 11px; border-radius: 3px; flex: none; }
 
@@ -114,23 +140,23 @@
       gap: 14px; align-items: center; padding: 0 14px;
       border-radius: var(--radius);
       text-decoration: none; color: var(--txt);
-      transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms, background 120ms;
+      transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms, visibility 300ms, background 120ms;
       will-change: transform;
     }
-    .rk-row:nth-child(even) { background: rgba(17, 23, 34, 0.4); }
+    .rk-row.par { background: rgba(17, 23, 34, 0.4); }   /* pela posição na tela: a ordem no HTML não muda quando a lista reordena */
     a.rk-row[href]:hover { background: var(--card-2); }
     a.rk-row[href]:hover .rr-modelo { color: var(--brand); }
     a.rk-row[href]:hover .rr-pos::after { content: '\2192'; font-family: var(--mono); font-size: 12px; color: var(--brand); position: absolute; left: 100%; margin-left: 4px; }
-    .rk-row.fora { opacity: 0; pointer-events: none; }
+    .rk-row.fora { opacity: 0; visibility: hidden; pointer-events: none; }   /* hidden: o Tab não para em linha que saiu da lista */
 
     .rr-pos { position: relative; font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--txt-2); }
     .rr-pos.r1 { color: var(--ouro); font-size: 18px; text-shadow: 0 0 16px rgba(246, 196, 83, 0.45); }
     .rr-pos.r2 { color: var(--prata); font-size: 17px; }
     .rr-pos.r3 { color: var(--bronze); font-size: 17px; }
     .rr-nome { min-width: 0; }
-    .rr-marca { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--txt-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rr-marca { display: block; font-family: var(--mono); font-size: 12px; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: var(--txt-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .rr-modelo { display: block; font-family: var(--display); font-weight: 700; font-size: 15px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 120ms; }
-    .rr-modelo .desc { opacity: 0.5; font-size: 0.72em; font-weight: 400; }
+    .rr-modelo .desc { color: var(--txt-2); font-family: Inter, Arial, sans-serif; font-size: 12px; font-weight: 400; white-space: nowrap; }
 
     .rr-bar { position: relative; height: 12px; border-radius: 999px; background: var(--card-2); overflow: hidden; }
     .rr-fill {
@@ -140,6 +166,25 @@
     .rr-fill::after { content: ''; position: absolute; inset: 0; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 55%); }
 
     .rr-val { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--num); text-align: right; white-space: nowrap; }
+    .rr-val small { display: block; font-family: Inter, Arial, sans-serif; font-size: 12px; font-weight: 400; line-height: 1.2; color: var(--txt-2); }
+
+    /* ── lista gravada no arquivo (30/12/2026) ─────────────────
+       Sai do prerender_catalogo.py, pra quem lê sem JavaScript.
+       Com JavaScript ela guarda o lugar da lista viva (a página
+       não pula) e aparece se o script demorar ou falhar. ── */
+    .rk-gravada .rk-row { position: static; transition: none; will-change: auto; }
+    .rk-gravada .rk-row:nth-child(even) { background: rgba(17, 23, 34, 0.4); }
+    .rk-gravada .rr-fill { transition: none; background: #8D9CB2; }
+    .rk-gravada .lcd { background: linear-gradient(90deg, #5BC8EE59, #5BC8EE); }
+    .rk-gravada .dlp { background: linear-gradient(90deg, #7B8CFF59, #7B8CFF); }
+    .rk-gravada .laser { background: linear-gradient(90deg, #F6C45359, #F6C453); }
+    .rr-mais { grid-column: 2 / -1; font-size: 13px; color: var(--txt-2); }
+    .rk-js .rr-mais { display: none; }
+    html:not(.rk-js) .rk-gravada .rk-row { height: auto; min-height: var(--rk-row); padding-top: 9px; padding-bottom: 9px; row-gap: 4px; }
+    html:not(.rk-js) .rk-picker, html:not(.rk-js) .rk-filters, html:not(.rk-js) .rk-acoes { display: none; }
+    .rk-espera .rk-gravada { visibility: hidden; }
+    /* troca da lista gravada (já na tela) pela viva: sem animação, pra não piscar */
+    .rk-board.sem-anim, .rk-board.sem-anim .rk-row, .rk-board.sem-anim .rr-fill { transition: none; }
 
     .rk-fallback { display: none; padding: 40px 20px; text-align: center; color: var(--txt-2); font-size: 14.5px; border: 1px dashed var(--line); border-radius: var(--radius); margin-top: 8px; }
     .rk-fallback a { color: var(--brand); }
@@ -155,22 +200,31 @@
     .rk-note strong { color: var(--txt); font-weight: 600; }
 
     @media (max-width: 980px) {
-      .rk-row { grid-template-columns: 40px minmax(150px, 200px) 1fr 110px; }
+      .rk-row { grid-template-columns: 40px minmax(150px, 230px) 1fr 110px; }
+      .rk-head { display: flex; flex-wrap: wrap; gap: 10px; }
+      .rk-filters, .rk-acoes { display: contents; }
+      .rk-head-esq, .rk-legend { flex: 0 0 100%; }
+      .rk-legend { order: 5; margin-top: 6px; }
+      .rk-count { margin-left: auto; }
     }
     @media (max-width: 720px) {
       .rk-picker { padding: 11px 0; }
       .rk-board { --rk-row: 72px; }
       .rk-row {
-        grid-template-columns: 30px 1fr 96px; grid-template-rows: auto 12px;
-        row-gap: 7px; column-gap: 10px; padding: 0 10px; align-content: center;
+        grid-template-columns: 30px minmax(0, 1fr) auto; grid-template-rows: auto 12px;
+        row-gap: 7px; column-gap: 8px; padding: 0 10px; align-content: center;
       }
       .rr-pos { grid-row: 1; }
       .rr-nome { grid-row: 1; }
+      .rr-modelo { white-space: normal; }   /* o aviso que não cabe do lado desce inteiro, nunca corta */
       .rr-val { grid-row: 1; font-size: 12.5px; }
       .rr-bar { grid-column: 2 / 4; grid-row: 2; height: 9px; }
       .rr-pos.r1 { font-size: 16px; }
-      .rk-select { min-width: 0; flex: 1; }
-      .rk-filters { width: 100%; }
+      .rk-head { gap: 10px 8px; }
+      .rk-select { min-width: 0; padding: 0 28px 0 12px; }
+      .rk-select-chevron { right: 10px; }
+      /* contagem do lado do primeiro filtro: com o botão novo a lista não desce */
+      .rk-tec { order: 2; } .rk-so, .rk-clear { order: 3; } .rk-count { order: 1; }
     }
   </style>
 </head>
@@ -227,43 +281,137 @@
   <section class="rk-section">
     <div class="rk-picker">
       <div class="wrap">
-        <div class="rank-chips" id="rkChips" role="group" aria-label="Escolha a métrica"></div>
+        <div class="rank-chips" id="rkChips" role="group" aria-label="Escolha a métrica">
+          <button type="button" class="rank-chip ativa" data-i="0" aria-pressed="true">Brilho ANSI</button>
+          <button type="button" class="rank-chip" data-i="1" aria-pressed="false">Input Lag</button>
+          <button type="button" class="rank-chip" data-i="2" aria-pressed="false">Distância p/ 100"</button>
+          <button type="button" class="rank-chip" data-i="3" aria-pressed="false">Consumo</button>
+        </div>
       </div>
     </div>
 
     <div class="wrap">
       <div class="rk-head">
         <div class="rk-head-esq">
-          <span class="rk-title" id="rkTitle">Brilho ANSI</span>
-          <span id="rkDir"></span>
+          <span class="rk-title" id="rkTitle">Brilho ANSI<span class="m-tag">MEDIDO</span></span>
+          <span id="rkDir"><span class="rk-dir">maior é melhor</span></span>
         </div>
         <div class="rk-filters">
           <div class="rk-select-wrap">
-            <select class="rk-select" id="rkBrand" aria-label="Filtrar por marca"></select>
+            <select class="rk-select" id="rkBrand" aria-label="Filtrar por marca"><option value="">Todas as marcas</option></select>
             <svg class="rk-select-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </div>
-          <div class="rk-select-wrap">
-            <select class="rk-select" id="rkTech" aria-label="Filtrar por tecnologia"></select>
+          <div class="rk-select-wrap rk-tec">
+            <select class="rk-select" id="rkTech" aria-label="Filtrar por tecnologia"><option value="">Todas as tecnologias</option></select>
             <svg class="rk-select-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </div>
+        </div>
+        <!-- a cor das barras, já escrita: na internet lenta ela chegava depois e empurrava a lista -->
+        <div class="rk-legend" id="rkLegend"><span class="rk-leg-item"><span class="rk-leg-dot" style="background:#5BC8EE"></span>LCD LED</span><span class="rk-leg-item"><span class="rk-leg-dot" style="background:#7B8CFF"></span>DLP LED</span><span class="rk-leg-item"><span class="rk-leg-dot" style="background:#F6C453"></span>DLP Laser</span></div>
+        <div class="rk-acoes">
+          <button type="button" class="rk-so" id="rkSo" aria-pressed="false">Só os que dá pra comprar</button>
           <button type="button" class="rk-clear" id="rkClear" hidden>Limpar</button>
-          <span class="rk-count" id="rkCount"></span>
+          <span class="rk-count" id="rkCount">85/85 com medição</span>
         </div>
       </div>
 
-      <div class="rk-legend" id="rkLegend"></div>
-
-      <div class="rk-board" id="rkBoard"></div>
-
-      <div class="rk-fallback" id="rkFallback">
-        Nenhum projetor com essa combinação de filtros.
-        Veja as specs completas em <a href="comparar.html">Comparativo</a> ou na lista de <a href="projetores.html">projetores</a>.
+      <div class="rk-board" id="rkBoard">
+        <div class="rk-gravada" id="rkGravada"><!--rklista:ini-->
+<a class="rk-row" href="projetor/dangbei-mars-pro-2.html"><span class="rr-pos r1">1</span> <span class="rr-nome"><span class="rr-marca">Dangbei</span> <span class="rr-modelo">Mars Pro 2</span></span> <span class="rr-bar"><span class="rr-fill laser" style="width:100%"></span></span> <span class="rr-val">2.600 ANSI</span> <span class="rr-mais">Input lag de 16 ms, 100 polegadas a 2,9 m, consumo de 154 W</span></a>
+<a class="rk-row" href="projetor/formovie-cinema-edge.html"><span class="rr-pos r2">2</span> <span class="rr-nome"><span class="rr-marca">Formovie</span> <span class="rr-modelo">Cinema Edge</span></span> <span class="rr-bar"><span class="rr-fill laser" style="width:81%"></span></span> <span class="rr-val">2.100 ANSI</span> <span class="rr-mais">Input lag de 30 ms, 100 polegadas a 0,2 m, consumo de 250 W</span></a>
+<a class="rk-row" href="projetor/flixtone-d10s.html"><span class="rr-pos r3">3</span> <span class="rr-nome"><span class="rr-marca">FlixTone</span> <span class="rr-modelo">D10S</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:68%"></span></span> <span class="rr-val">1.755 ANSI</span> <span class="rr-mais">Input lag de 35 ms, 100 polegadas a 2,8 m, consumo de 200 W</span></a>
+<a class="rk-row" href="projetor/touyinger-q13w.html"><span class="rr-pos">4</span> <span class="rr-nome"><span class="rr-marca">Touyinger</span> <span class="rr-modelo">Q13W</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:65%"></span></span> <span class="rr-val">1.700 ANSI</span> <span class="rr-mais">Input lag de 35 ms, 100 polegadas a 2,8 m, consumo de 200 W</span></a>
+<a class="rk-row" href="projetor/flixtone-d9w-ultra.html"><span class="rr-pos">5</span> <span class="rr-nome"><span class="rr-marca">FlixTone</span> <span class="rr-modelo">D9W Ultra</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:62%"></span></span> <span class="rr-val">1.600 ANSI</span> <span class="rr-mais">Input lag de 35 ms, 100 polegadas a 2,8 m, consumo de 200 W</span></a>
+<a class="rk-row" href="projetor/everycom-cubelite-max.html"><span class="rr-pos">6</span> <span class="rr-nome"><span class="rr-marca">Everycom</span> <span class="rr-modelo">Cubelite MAX</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:57%"></span></span> <span class="rr-val">1.475 ANSI</span> <span class="rr-mais">Input lag de 25 ms, 100 polegadas a 2,8 m, consumo de 203 W</span></a>
+<a class="rk-row" href="projetor/everycom-cubelite-e1.html"><span class="rr-pos">7</span> <span class="rr-nome"><span class="rr-marca">Everycom</span> <span class="rr-modelo">Cubelite E1</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:53%"></span></span> <span class="rr-val">1.375 ANSI</span> <span class="rr-mais">Input lag de 35 ms, 100 polegadas a 2,8 m, consumo de 196 W</span></a>
+<a class="rk-row" href="projetor/thundeal-td99w.html"><span class="rr-pos">8</span> <span class="rr-nome"><span class="rr-marca">Thundeal</span> <span class="rr-modelo">TD99W</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:52%"></span></span> <span class="rr-val">1.350 ANSI</span> <span class="rr-mais">Input lag de 25 ms, 100 polegadas a 2,65 m, consumo de 168 W</span></a>
+<a class="rk-row" href="projetor/thundeal-td98pro-atv.html"><span class="rr-pos">9</span> <span class="rr-nome"><span class="rr-marca">Thundeal</span> <span class="rr-modelo">TD98PRO ATV</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:50%"></span></span> <span class="rr-val">1.300 ANSI</span> <span class="rr-mais">Input lag de 40 ms, 100 polegadas a 2,8 m, consumo de 200 W</span></a>
+<a class="rk-row" href="projetor/vevshao-a24-max.html"><span class="rr-pos">10</span> <span class="rr-nome"><span class="rr-marca">Vevshao</span> <span class="rr-modelo">A24 MAX</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:50%"></span></span> <span class="rr-val">1.300 ANSI</span> <span class="rr-mais">Input lag de 40 ms, 100 polegadas a 2,8 m, consumo de 197 W</span></a>
+<a class="rk-row" href="projetor/thundeal-td98pro.html"><span class="rr-pos">11</span> <span class="rr-nome"><span class="rr-marca">Thundeal</span> <span class="rr-modelo">TD98PRO</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:47%"></span></span> <span class="rr-val">1.210 ANSI</span> <span class="rr-mais">Input lag de 10 ms, 100 polegadas a 2,8 m, consumo de 190 W</span></a>
+<a class="rk-row" href="projetor/flixtone-d9w-mini.html"><span class="rr-pos">12</span> <span class="rr-nome"><span class="rr-marca">FlixTone</span> <span class="rr-modelo">D9W Mini</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:44%"></span></span> <span class="rr-val">1.150 ANSI</span> <span class="rr-mais">Input lag de 40 ms, 100 polegadas a 2,75 m, consumo de 145 W</span></a>
+<a class="rk-row" href="projetor/bettdow-ac1071.html"><span class="rr-pos">13</span> <span class="rr-nome"><span class="rr-marca">Bettdow</span> <span class="rr-modelo">AC1071</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:39%"></span></span> <span class="rr-val">1.010 ANSI</span> <span class="rr-mais">Input lag de 10 ms, 100 polegadas a 2,9 m, consumo de 167 W</span></a>
+<a class="rk-row" href="projetor/byintek-u14-pro.html"><span class="rr-pos">14</span> <span class="rr-nome"><span class="rr-marca">Byintek</span> <span class="rr-modelo">U14 PRO</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:38%"></span></span> <span class="rr-val">980 ANSI</span> <span class="rr-mais">Input lag de 20 ms, 100 polegadas a 2,7 m, consumo de 140 W</span></a>
+<a class="rk-row" href="projetor/everycom-hq9w-ultra.html"><span class="rr-pos">15</span> <span class="rr-nome"><span class="rr-marca">Everycom</span> <span class="rr-modelo">HQ9W ULTRA</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:36%"></span></span> <span class="rr-val">940 ANSI</span> <span class="rr-mais">Input lag de 120 ms, 100 polegadas a 2,7 m, consumo de 174 W</span></a>
+<a class="rk-row" href="projetor/everycom-hq11w.html"><span class="rr-pos">16</span> <span class="rr-nome"><span class="rr-marca">Everycom</span> <span class="rr-modelo">HQ11W</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:36%"></span></span> <span class="rr-val">930 ANSI</span> <span class="rr-mais">Input lag de 13 ms, 100 polegadas a 2,7 m, consumo de 156 W</span></a>
+<a class="rk-row" href="projetor/magcubic-x7.html"><span class="rr-pos">17</span> <span class="rr-nome"><span class="rr-marca">Magcubic</span> <span class="rr-modelo">X7</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:35%"></span></span> <span class="rr-val">920 ANSI</span> <span class="rr-mais">Input lag de 75 ms, 100 polegadas a 2,5 m, consumo de 140 W</span></a>
+<a class="rk-row" href="projetor/bettdow-ac1099.html"><span class="rr-pos">18</span> <span class="rr-nome"><span class="rr-marca">Bettdow</span> <span class="rr-modelo">AC1099</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:35%"></span></span> <span class="rr-val">900 ANSI</span> <span class="rr-mais">Input lag de 39 ms, 100 polegadas a 2,7 m, consumo de 125 W</span></a>
+<a class="rk-row" href="projetor/magcubic-hy450-max.html"><span class="rr-pos">19</span> <span class="rr-nome"><span class="rr-marca">Magcubic</span> <span class="rr-modelo">HY450 MAX</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:35%"></span></span> <span class="rr-val">900 ANSI</span> <span class="rr-mais">Input lag de 75 ms, 100 polegadas a 2,3 m, consumo de 121 W</span></a>
+<a class="rk-row" href="projetor/magcubic-hy450gt.html"><span class="rr-pos">20</span> <span class="rr-nome"><span class="rr-marca">Magcubic</span> <span class="rr-modelo">HY450GT</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:34%"></span></span> <span class="rr-val">880 ANSI</span> <span class="rr-mais">Input lag de 75 ms, 100 polegadas a 2,3 m, consumo de 120 W</span></a>
+<a class="rk-row" href="projetor/jmgo-o1-pro.html"><span class="rr-pos">21</span> <span class="rr-nome"><span class="rr-marca">JMGO</span> <span class="rr-modelo">O1 Pro</span></span> <span class="rr-bar"><span class="rr-fill dlp" style="width:33%"></span></span> <span class="rr-val">857 ANSI</span> <span class="rr-mais">Input lag de 17 ms, 100 polegadas a 0,23 m, consumo de 102 W</span></a>
+<a class="rk-row" href="projetor/horlat-t9n.html"><span class="rr-pos">22</span> <span class="rr-nome"><span class="rr-marca">Horlat</span> <span class="rr-modelo">T9N</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:32%"></span></span> <span class="rr-val">830 ANSI</span> <span class="rr-mais">Input lag de 40 ms, 100 polegadas a 3,0 m, consumo de 110 W</span></a>
+<a class="rk-row" href="projetor/progaga-pg610w.html"><span class="rr-pos">23</span> <span class="rr-nome"><span class="rr-marca">Progaga</span> <span class="rr-modelo">PG610W</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:32%"></span></span> <span class="rr-val">830 ANSI</span> <span class="rr-mais">Input lag de 50 ms, 100 polegadas a 2,8 m, consumo de 120 W</span></a>
+<a class="rk-row" href="projetor/bettdow-ac1079.html"><span class="rr-pos">24</span> <span class="rr-nome"><span class="rr-marca">Bettdow</span> <span class="rr-modelo">AC1079</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:32%"></span></span> <span class="rr-val">820 ANSI</span> <span class="rr-mais">Input lag de 50 ms, 100 polegadas a 2,8 m, consumo de 123 W</span></a>
+<a class="rk-row" href="projetor/byintek-u14.html"><span class="rr-pos">25</span> <span class="rr-nome"><span class="rr-marca">Byintek</span> <span class="rr-modelo">Love U14</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:30%"></span></span> <span class="rr-val">790 ANSI</span> <span class="rr-mais">Input lag de 140 ms, 100 polegadas a 2,6 m, consumo de 183 W</span></a>
+<a class="rk-row" href="projetor/everycom-yg710w.html"><span class="rr-pos">26</span> <span class="rr-nome"><span class="rr-marca">Everycom</span> <span class="rr-modelo">YG710W</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:29%"></span></span> <span class="rr-val">750 ANSI</span> <span class="rr-mais">Input lag de 75 ms, 100 polegadas a 3,0 m, consumo de 96 W</span></a>
+<a class="rk-row" href="projetor/progaga-pg610-atv.html"><span class="rr-pos">27</span> <span class="rr-nome"><span class="rr-marca">Progaga</span> <span class="rr-modelo">PG610 ATV</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:29%"></span></span> <span class="rr-val">750 ANSI</span> <span class="rr-mais">Input lag de 40 ms, 100 polegadas a 2,8 m, consumo de 127 W</span></a>
+<a class="rk-row" href="projetor/vevshao-a22.html"><span class="rr-pos">28</span> <span class="rr-nome"><span class="rr-marca">Vevshao</span> <span class="rr-modelo">A22</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:28%"></span></span> <span class="rr-val">740 ANSI</span> <span class="rr-mais">Input lag de 40 ms, 100 polegadas a 2,6 m, consumo de 114 W</span></a>
+<a class="rk-row" href="projetor/thundeal-td98w.html"><span class="rr-pos">29</span> <span class="rr-nome"><span class="rr-marca">Thundeal</span> <span class="rr-modelo">TD98W</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:28%"></span></span> <span class="rr-val">730 ANSI</span> <span class="rr-mais">Input lag de 130 ms, 100 polegadas a 3,0 m, consumo de 170 W</span></a>
+<a class="rk-row" href="projetor/bettdow-ac1080.html"><span class="rr-pos">30</span> <span class="rr-nome"><span class="rr-marca">Bettdow</span> <span class="rr-modelo">AC1080 <span class="desc">(descontinuado)</span></span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:28%"></span></span> <span class="rr-val">720 ANSI</span> <span class="rr-mais">Input lag de 90 ms, 100 polegadas a 3,0 m, consumo de 103 W</span></a>
+<a class="rk-row" href="projetor/magcubic-hy450c.html"><span class="rr-pos">31</span> <span class="rr-nome"><span class="rr-marca">Magcubic</span> <span class="rr-modelo">HY450C</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:28%"></span></span> <span class="rr-val">720 ANSI</span> <span class="rr-mais">Input lag de 70 ms, 100 polegadas a 1,3 m, consumo de 116 W</span></a>
+<a class="rk-row" href="projetor/bettdow-ac1053.html"><span class="rr-pos">32</span> <span class="rr-nome"><span class="rr-marca">Bettdow</span> <span class="rr-modelo">AC1053</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:27%"></span></span> <span class="rr-val">710 ANSI</span> <span class="rr-mais">Input lag de 10 ms, 100 polegadas a 3,2 m, consumo de 171 W</span></a>
+<a class="rk-row" href="projetor/thundeal-td98-mini.html"><span class="rr-pos">33</span> <span class="rr-nome"><span class="rr-marca">Thundeal</span> <span class="rr-modelo">TD98 MINI</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:27%"></span></span> <span class="rr-val">710 ANSI</span> <span class="rr-mais">Input lag de 50 ms, 100 polegadas a 3,3 m, consumo de 123 W</span></a>
+<a class="rk-row" href="projetor/bettdow-ac1073.html"><span class="rr-pos">34</span> <span class="rr-nome"><span class="rr-marca">Bettdow</span> <span class="rr-modelo">AC1073</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:25%"></span></span> <span class="rr-val">650 ANSI</span> <span class="rr-mais">Input lag de 35 ms, 100 polegadas a 3,1 m, consumo de 106 W</span></a>
+<a class="rk-row" href="projetor/bettdow-ac1061.html"><span class="rr-pos">35</span> <span class="rr-nome"><span class="rr-marca">Bettdow</span> <span class="rr-modelo">AC1061</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:24%"></span></span> <span class="rr-val">630 ANSI</span> <span class="rr-mais">Input lag de 32 ms, 100 polegadas a 2,6 m, consumo de 106 W</span></a>
+<a class="rk-row" href="projetor/magcubic-hy450.html"><span class="rr-pos">36</span> <span class="rr-nome"><span class="rr-marca">Magcubic</span> <span class="rr-modelo">HY450</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:24%"></span></span> <span class="rr-val">620 ANSI</span> <span class="rr-mais">Input lag de 70 ms, 100 polegadas a 1,3 m, consumo de 116 W</span></a>
+<a class="rk-row" href="projetor/byintek-plato-t5-max.html"><span class="rr-pos">37</span> <span class="rr-nome"><span class="rr-marca">Byintek</span> <span class="rr-modelo">Plato T5 MAX</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:23%"></span></span> <span class="rr-val">610 ANSI</span> <span class="rr-mais">Input lag de 35 ms, 100 polegadas a 2,6 m, consumo de 116 W</span></a>
+<a class="rk-row" href="projetor/magcubic-hy350-max.html"><span class="rr-pos">38</span> <span class="rr-nome"><span class="rr-marca">Magcubic</span> <span class="rr-modelo">HY350 MAX</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:23%"></span></span> <span class="rr-val">610 ANSI</span> <span class="rr-mais">Input lag de 60 ms, 100 polegadas a 2,3 m, consumo de 100 W</span></a>
+<a class="rk-row" href="projetor/bettdow-ac1082.html"><span class="rr-pos">39</span> <span class="rr-nome"><span class="rr-marca">Bettdow</span> <span class="rr-modelo">AC1082</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:23%"></span></span> <span class="rr-val">590 ANSI</span> <span class="rr-mais">Input lag de 30 ms, 100 polegadas a 3,0 m, consumo de 101 W</span></a>
+<a class="rk-row" href="projetor/xgody-gimbal-7.html"><span class="rr-pos">40</span> <span class="rr-nome"><span class="rr-marca">XGODY</span> <span class="rr-modelo">Gimbal 7</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:23%"></span></span> <span class="rr-val">590 ANSI</span> <span class="rr-mais">Input lag de 60 ms, 100 polegadas a 2,3 m, consumo de 98 W</span></a>
+<a class="rk-row" href="projetor/voxflix-vf71.html"><span class="rr-pos">41</span> <span class="rr-nome"><span class="rr-marca">Voxflix</span> <span class="rr-modelo">VF71</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:22%"></span></span> <span class="rr-val">580 ANSI</span> <span class="rr-mais">Input lag de 40 ms, 100 polegadas a 2,9 m, consumo de 130 W</span></a>
+<a class="rk-row" href="projetor/wanbo-x5-pro.html"><span class="rr-pos">42</span> <span class="rr-nome"><span class="rr-marca">Wanbo</span> <span class="rr-modelo">X5 Pro</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:22%"></span></span> <span class="rr-val">570 ANSI</span> <span class="rr-mais">Input lag de 25 ms, 100 polegadas a 2,8 m, consumo de 120 W</span></a>
+<a class="rk-row" href="projetor/caiwei-a8-plus.html"><span class="rr-pos">43</span> <span class="rr-nome"><span class="rr-marca">Caiwei</span> <span class="rr-modelo">A8+</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:22%"></span></span> <span class="rr-val">560 ANSI</span> <span class="rr-mais">Input lag de 35 ms, 100 polegadas a 3,1 m, consumo de 140 W</span></a>
+<a class="rk-row"><span class="rr-pos">44</span> <span class="rr-nome"><span class="rr-marca">Wanbo</span> <span class="rr-modelo">Mozart 1 <span class="desc">(descontinuado)</span></span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:21%"></span></span> <span class="rr-val">550 ANSI</span> <span class="rr-mais">Input lag de 40 ms, 100 polegadas a 2,7 m, consumo de 120 W</span></a>
+<a class="rk-row" href="projetor/byintek-u12.html"><span class="rr-pos">45</span> <span class="rr-nome"><span class="rr-marca">Byintek</span> <span class="rr-modelo">Love U12</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:21%"></span></span> <span class="rr-val">540 ANSI</span> <span class="rr-mais">Input lag de 50 ms, 100 polegadas a 3,1 m, consumo de 130 W</span></a>
+<a class="rk-row" href="projetor/bettdow-ac1041.html"><span class="rr-pos">46</span> <span class="rr-nome"><span class="rr-marca">Bettdow</span> <span class="rr-modelo">AC1041</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:20%"></span></span> <span class="rr-val">510 ANSI</span> <span class="rr-mais">Input lag de 48 ms, 100 polegadas a 3,0 m, consumo de 99 W</span></a>
+<a class="rk-row" href="projetor/thundeal-td95w.html"><span class="rr-pos">47</span> <span class="rr-nome"><span class="rr-marca">Thundeal</span> <span class="rr-modelo">TD95W</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:19%"></span></span> <span class="rr-val">505 ANSI</span> <span class="rr-mais">Input lag de 60 ms, 100 polegadas a 3,0 m, consumo de 100 W</span></a>
+<a class="rk-row" href="projetor/wanbo-vali-1.html"><span class="rr-pos">48</span> <span class="rr-nome"><span class="rr-marca">Wanbo</span> <span class="rr-modelo">Vali 1</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:19%"></span></span> <span class="rr-val">500 ANSI</span> <span class="rr-mais">Input lag de 50 ms, 100 polegadas a 2,85 m, consumo de 110 W</span></a>
+<a class="rk-row"><span class="rr-pos">49</span> <span class="rr-nome"><span class="rr-marca">Wanbo</span> <span class="rr-modelo">DaVinci 1 <span class="desc">(descontinuado)</span></span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:19%"></span></span> <span class="rr-val">490 ANSI</span> <span class="rr-mais">Input lag de 55 ms, 100 polegadas a 2,8 m, consumo de 100 W</span></a>
+<a class="rk-row" href="projetor/jenovox-m5000-mini.html"><span class="rr-pos">50</span> <span class="rr-nome"><span class="rr-marca">Jenovox</span> <span class="rr-modelo">M5000 Mini</span></span> <span class="rr-bar"><span class="rr-fill dlp" style="width:18%"></span></span> <span class="rr-val">460 ANSI</span> <span class="rr-mais">Input lag de 65 ms, 100 polegadas a 2,7 m, consumo de 53 W</span></a>
+<a class="rk-row" href="projetor/byintek-x30.html"><span class="rr-pos">51</span> <span class="rr-nome"><span class="rr-marca">Byintek</span> <span class="rr-modelo">X30</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:17%"></span></span> <span class="rr-val">450 ANSI</span> <span class="rr-mais">Input lag de 37 ms, 100 polegadas a 3,1 m, consumo de 140 W</span></a>
+<a class="rk-row" href="projetor/vevshao-v60.html"><span class="rr-pos">52</span> <span class="rr-nome"><span class="rr-marca">Vevshao</span> <span class="rr-modelo">V60</span></span> <span class="rr-bar"><span class="rr-fill dlp" style="width:17%"></span></span> <span class="rr-val">450 ANSI</span> <span class="rr-mais">Input lag de 25 ms, 100 polegadas a 2,75 m, consumo de 60 W</span></a>
+<a class="rk-row" href="projetor/byintek-u6.html"><span class="rr-pos">53</span> <span class="rr-nome"><span class="rr-marca">Byintek</span> <span class="rr-modelo">U6</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:17%"></span></span> <span class="rr-val">440 ANSI</span> <span class="rr-mais">Input lag de 80 ms, 100 polegadas a 2,75 m, consumo de 78 W</span></a>
+<a class="rk-row" href="projetor/byintek-u90-max.html"><span class="rr-pos">54</span> <span class="rr-nome"><span class="rr-marca">Byintek</span> <span class="rr-modelo">U90 MAX</span></span> <span class="rr-bar"><span class="rr-fill dlp" style="width:17%"></span></span> <span class="rr-val">440 ANSI</span> <span class="rr-mais">Input lag de 25 ms, 100 polegadas a 2,75 m, consumo de 57 W</span></a>
+<a class="rk-row" href="projetor/bettdow-ac1095.html"><span class="rr-pos">55</span> <span class="rr-nome"><span class="rr-marca">Bettdow</span> <span class="rr-modelo">AC1095</span></span> <span class="rr-bar"><span class="rr-fill dlp" style="width:17%"></span></span> <span class="rr-val">435 ANSI</span> <span class="rr-mais">Input lag de 25 ms, 100 polegadas a 2,75 m, consumo de 55 W</span></a>
+<a class="rk-row" href="projetor/magcubic-l018.html"><span class="rr-pos">56</span> <span class="rr-nome"><span class="rr-marca">Magcubic</span> <span class="rr-modelo">L018</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:15%"></span></span> <span class="rr-val">400 ANSI</span> <span class="rr-mais">Input lag de 160 ms, 100 polegadas a 2,5 m, consumo de 76 W</span></a>
+<a class="rk-row" href="projetor/thundeal-td92-pro.html"><span class="rr-pos">57</span> <span class="rr-nome"><span class="rr-marca">Thundeal</span> <span class="rr-modelo">TD92 Pro</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:15%"></span></span> <span class="rr-val">380 ANSI</span> <span class="rr-mais">Input lag de 35 ms, 100 polegadas a 3,1 m, consumo de 85 W</span></a>
+<a class="rk-row" href="projetor/bettdow-ac1060.html"><span class="rr-pos">58</span> <span class="rr-nome"><span class="rr-marca">Bettdow</span> <span class="rr-modelo">AC1060 <span class="desc">(descontinuado)</span></span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:14%"></span></span> <span class="rr-val">360 ANSI</span> <span class="rr-mais">Input lag de 27 ms, 100 polegadas a 3,1 m, consumo de 91 W</span></a>
+<a class="rk-row" href="projetor/everycom-r16.html"><span class="rr-pos">59</span> <span class="rr-nome"><span class="rr-marca">Everycom</span> <span class="rr-modelo">R16</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:14%"></span></span> <span class="rr-val">360 ANSI</span> <span class="rr-mais">Input lag de 55 ms, 100 polegadas a 2,6 m, consumo de 53 W</span></a>
+<a class="rk-row" href="projetor/bettdow-ac1085.html"><span class="rr-pos">60</span> <span class="rr-nome"><span class="rr-marca">Bettdow</span> <span class="rr-modelo">AC1085</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:13%"></span></span> <span class="rr-val">340 ANSI</span> <span class="rr-mais">Input lag de 75 ms, 100 polegadas a 2,4 m, consumo de 73 W</span></a>
+<a class="rk-row" href="projetor/magcubic-hy350.html"><span class="rr-pos">61</span> <span class="rr-nome"><span class="rr-marca">Magcubic</span> <span class="rr-modelo">HY350</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:13%"></span></span> <span class="rr-val">340 ANSI</span> <span class="rr-mais">Input lag de 180 ms, 100 polegadas a 2,8 m, consumo de 80 W</span></a>
+<a class="rk-row" href="projetor/touyinger-et32.html"><span class="rr-pos">62</span> <span class="rr-nome"><span class="rr-marca">Touyinger</span> <span class="rr-modelo">ET32</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:13%"></span></span> <span class="rr-val">340 ANSI</span> <span class="rr-mais">Input lag de 25 ms, 100 polegadas a 3,1 m, consumo de 95 W</span></a>
+<a class="rk-row" href="projetor/byintek-u80-max.html"><span class="rr-pos">63</span> <span class="rr-nome"><span class="rr-marca">Byintek</span> <span class="rr-modelo">U80 MAX</span></span> <span class="rr-bar"><span class="rr-fill dlp" style="width:12%"></span></span> <span class="rr-val">320 ANSI</span> <span class="rr-mais">Input lag de 35 ms, 100 polegadas a 2,75 m, consumo de 35 W</span></a>
+<a class="rk-row" href="projetor/magcubic-hy320-ntv.html"><span class="rr-pos">64</span> <span class="rr-nome"><span class="rr-marca">Magcubic</span> <span class="rr-modelo">HY320 NTV</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:11%"></span></span> <span class="rr-val">285 ANSI</span> <span class="rr-mais">Input lag de 30 ms, 100 polegadas a 2,7 m, consumo de 60 W</span></a>
+<a class="rk-row" href="projetor/wanbo-t2-ultra.html"><span class="rr-pos">65</span> <span class="rr-nome"><span class="rr-marca">Wanbo</span> <span class="rr-modelo">T2 Ultra</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:11%"></span></span> <span class="rr-val">280 ANSI</span> <span class="rr-mais">Input lag de 50 ms, 100 polegadas a 2,8 m, consumo de 53 W</span></a>
+<a class="rk-row" href="projetor/byintek-magic-1.html"><span class="rr-pos">66</span> <span class="rr-nome"><span class="rr-marca">Byintek</span> <span class="rr-modelo">Magic 1</span></span> <span class="rr-bar"><span class="rr-fill dlp" style="width:10%"></span></span> <span class="rr-val">253 ANSI</span> <span class="rr-mais">Input lag de 55 ms, 100 polegadas a 2,75 m, consumo de 31 W</span></a>
+<a class="rk-row" href="projetor/bettdow-ac1066.html"><span class="rr-pos">67</span> <span class="rr-nome"><span class="rr-marca">Bettdow</span> <span class="rr-modelo">AC1066</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:10%"></span></span> <span class="rr-val">250 ANSI</span> <span class="rr-mais">Input lag de 30 ms, 100 polegadas a 1,8 m, consumo de 53 W</span></a>
+<a class="rk-row" href="projetor/magcubic-hy320.html"><span class="rr-pos">68</span> <span class="rr-nome"><span class="rr-marca">Magcubic</span> <span class="rr-modelo">HY320</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:10%"></span></span> <span class="rr-val">250 ANSI</span> <span class="rr-mais">Input lag de 180 ms, 100 polegadas a 2,7 m, consumo de 55 W</span></a>
+<a class="rk-row" href="projetor/touyinger-l9w-ultra.html"><span class="rr-pos">69</span> <span class="rr-nome"><span class="rr-marca">Touyinger</span> <span class="rr-modelo">L9W Ultra</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:10%"></span></span> <span class="rr-val">250 ANSI</span> <span class="rr-mais">Input lag de 120 ms, 100 polegadas a 2,4 m, consumo de 47 W</span></a>
+<a class="rk-row" href="projetor/vevshao-a10.html"><span class="rr-pos">70</span> <span class="rr-nome"><span class="rr-marca">Vevshao</span> <span class="rr-modelo">A10</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:10%"></span></span> <span class="rr-val">250 ANSI</span> <span class="rr-mais">Input lag de 180 ms, 100 polegadas a 2,9 m, consumo de 70 W</span></a>
+<a class="rk-row" href="projetor/progaga-pg370.html"><span class="rr-pos">71</span> <span class="rr-nome"><span class="rr-marca">Progaga</span> <span class="rr-modelo">PG370</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:9%"></span></span> <span class="rr-val">240 ANSI</span> <span class="rr-mais">Input lag de 150 ms, 100 polegadas a 1,8 m, consumo de 48 W</span></a>
+<a class="rk-row" href="projetor/magcubic-hy310x.html"><span class="rr-pos">72</span> <span class="rr-nome"><span class="rr-marca">Magcubic</span> <span class="rr-modelo">HY310X</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:9%"></span></span> <span class="rr-val">230 ANSI</span> <span class="rr-mais">Input lag de 110 ms, 100 polegadas a 1,8 m, consumo de 44 W</span></a>
+<a class="rk-row" href="projetor/wupro-g2.html"><span class="rr-pos">73</span> <span class="rr-nome"><span class="rr-marca">Wupro</span> <span class="rr-modelo">G2</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:9%"></span></span> <span class="rr-val">230 ANSI</span> <span class="rr-mais">Input lag de 10 ms, 100 polegadas a 2,6 m, consumo de 63 W</span></a>
+<a class="rk-row" href="projetor/magcubic-hy310.html"><span class="rr-pos">74</span> <span class="rr-nome"><span class="rr-marca">Magcubic</span> <span class="rr-modelo">HY310</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:8%"></span></span> <span class="rr-val">220 ANSI</span> <span class="rr-mais">Input lag de 110 ms, 100 polegadas a 1,8 m, consumo de 45 W</span></a>
+<a class="rk-row"><span class="rr-pos">75</span> <span class="rr-nome"><span class="rr-marca">Wanbo</span> <span class="rr-modelo">T2 Max New <span class="desc">(descontinuado)</span></span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:8%"></span></span> <span class="rr-val">220 ANSI</span> <span class="rr-mais">Input lag de 40 ms, 100 polegadas a 2,5 m, consumo de 57 W</span></a>
+<a class="rk-row" href="projetor/bettdow-ac1093-pro.html"><span class="rr-pos">76</span> <span class="rr-nome"><span class="rr-marca">Bettdow</span> <span class="rr-modelo">AC1093 PRO</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:7%"></span></span> <span class="rr-val">190 ANSI</span> <span class="rr-mais">Input lag de 75 ms, 100 polegadas a 2,8 m, consumo de 48 W</span></a>
+<a class="rk-row" href="projetor/thundeal-td80pro.html"><span class="rr-pos">77</span> <span class="rr-nome"><span class="rr-marca">Thundeal</span> <span class="rr-modelo">TD80PRO</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:7%"></span></span> <span class="rr-val">190 ANSI</span> <span class="rr-mais">Input lag de 110 ms, 100 polegadas a 2,9 m, consumo de 60 W</span></a>
+<a class="rk-row" href="projetor/progaga-pg310.html"><span class="rr-pos">78</span> <span class="rr-nome"><span class="rr-marca">Progaga</span> <span class="rr-modelo">PG310</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:7%"></span></span> <span class="rr-val">185 ANSI</span> <span class="rr-mais">Input lag de 160 ms, 100 polegadas a 2,0 m, consumo de 40 W</span></a>
+<a class="rk-row" href="projetor/progaga-pg370-max.html"><span class="rr-pos">79</span> <span class="rr-nome"><span class="rr-marca">Progaga</span> <span class="rr-modelo">PG370 MAX</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:7%"></span></span> <span class="rr-val">180 ANSI</span> <span class="rr-mais">Input lag de 180 ms, 100 polegadas a 2,9 m, consumo de 64 W</span></a>
+<a class="rk-row" href="projetor/thundeal-td80w.html"><span class="rr-pos">80</span> <span class="rr-nome"><span class="rr-marca">Thundeal</span> <span class="rr-modelo">TD80W</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:7%"></span></span> <span class="rr-val">180 ANSI</span> <span class="rr-mais">Input lag de 140 ms, 100 polegadas a 2,6 m, consumo de 47 W</span></a>
+<a class="rk-row" href="projetor/wanbo-dali-1.html"><span class="rr-pos">81</span> <span class="rr-nome"><span class="rr-marca">Wanbo</span> <span class="rr-modelo">Dali 1</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:7%"></span></span> <span class="rr-val">180 ANSI</span> <span class="rr-mais">Input lag de 50 ms, 100 polegadas a 2,7 m, consumo de 70 W</span></a>
+<a class="rk-row" href="projetor/byintek-love-u4.html"><span class="rr-pos">82</span> <span class="rr-nome"><span class="rr-marca">Byintek</span> <span class="rr-modelo">Love U4</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:7%"></span></span> <span class="rr-val">170 ANSI</span> <span class="rr-mais">Input lag de 30 ms, 100 polegadas a 2,7 m, consumo de 39 W</span></a>
+<a class="rk-row" href="projetor/formovie-xming-episode-one.html"><span class="rr-pos">83</span> <span class="rr-nome"><span class="rr-marca">Formovie</span> <span class="rr-modelo">Xming Episode One</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:7%"></span></span> <span class="rr-val">170 ANSI</span> <span class="rr-mais">Input lag de 10 ms, 100 polegadas a 2,7 m, consumo de 50 W</span></a>
+<a class="rk-row" href="projetor/magcubic-hy320-mini.html"><span class="rr-pos">84</span> <span class="rr-nome"><span class="rr-marca">Magcubic</span> <span class="rr-modelo">HY320 Mini</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:7%"></span></span> <span class="rr-val">170 ANSI</span> <span class="rr-mais">Input lag de 110 ms, 100 polegadas a 2,0 m, consumo de 50 W</span></a>
+<a class="rk-row" href="projetor/magcubic-hy300.html"><span class="rr-pos">85</span> <span class="rr-nome"><span class="rr-marca">Magcubic</span> <span class="rr-modelo">HY300</span></span> <span class="rr-bar"><span class="rr-fill lcd" style="width:6%"></span></span> <span class="rr-val">120 ANSI</span> <span class="rr-mais">Input lag de 180 ms, 100 polegadas a 2,8 m, consumo de 50 W</span></a>
+<!--rklista:fim--></div>
       </div>
 
+      <div class="rk-fallback" id="rkFallback"></div>
+
       <div class="rk-note">
-        <strong>Como eu meço.</strong> O brilho sai do luxímetro, com o projetor na configuração de fábrica.
-        Input lag, distância e consumo são medidos por mim no mesmo setup.
-        Nenhum valor vem da ficha técnica do fabricante, por isso os números costumam ser mais baixos do que o anunciado.
+        <strong>Como eu meço.</strong> O brilho sai do luxímetro, no padrão ANSI de 9 pontos, e costuma ser mais baixo do que o anunciado.
+        O input lag é medido pelo PC, com o modo jogo ligado quando o projetor tem.
+        Distância e consumo são medidos por mim no mesmo setup.
+        Quando um número vem do fabricante, a página do projetor avisa.
       </div>
     </div>
   </section>
@@ -279,12 +427,12 @@
           <div class="social">
             <a href="https://www.youtube.com/@SchardTech" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
             <a href="https://www.tiktok.com/@schardtech" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.24 8.24 0 004.84 1.55V6.79a4.85 4.85 0 01-1.07-.1z"/></svg></a>
-            <span class="off" aria-label="Instagram em breve"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.51"/></svg></span>
           </div>
         </div>
         <div class="foot-col">
           <h4>Navegação</h4>
           <a href="projetores.html">Projetores</a>
+          <a href="ajuda.html">Ajuda com o projetor</a>
           <a href="sobre.html">Sobre</a>
           <a href="politica-privacidade.html">Privacidade</a>
           <a href="mailto:contato@schardtech.com.br">Contato</a>
@@ -300,7 +448,6 @@
           <h4>Conteúdo</h4>
           <a href="https://www.youtube.com/@SchardTech" target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href="https://www.tiktok.com/@schardtech" target="_blank" rel="noopener noreferrer">TikTok</a>
-          <span class="off">Instagram (em breve)</span>
         </div>
       </div>
       <div class="foot-bottom">
@@ -339,22 +486,25 @@
       }
 
       var METRICAS = [
-        { id: 'ansi', chip: 'Brilho ANSI', titulo: 'Brilho ANSI', badge: 'maior é melhor', medido: true, maiorPrimeiro: true,
+        { id: 'ansi', titulo: 'Brilho ANSI', badge: 'maior é melhor', medido: true, maiorPrimeiro: true,
           valor: function (p) { return num(p.brilho_ansi); },
           fmt: function (v) { return v.toLocaleString('pt-BR') + ' ANSI'; } },
-        { id: 'lag', chip: 'Input Lag', titulo: 'Input lag', badge: 'menor é melhor', medido: true, maiorPrimeiro: false,
+        { id: 'lag', titulo: 'Input lag', badge: 'menor é melhor', medido: true, maiorPrimeiro: false,
           valor: function (p) { return num(p.input_lag_ms); },
+          /* barra cheia = mais rápido, na mesma conta do quiz e dos cartões da home (30/12/2026) */
+          barra: function (v) { return Math.max(4, Math.min(100, Math.round((1 - v / 200) * 100))); },
           fmt: function (v) { return v.toLocaleString('pt-BR') + ' ms'; } },
-        { id: 'dist', chip: 'Distância p/ 100"', titulo: 'Distância p/ 100 polegadas', badge: 'foco mais curto primeiro', neutro: true, maiorPrimeiro: false,
+        { id: 'dist', titulo: 'Distância p/ 100 polegadas', badge: 'foco mais curto primeiro', neutro: true, maiorPrimeiro: false,
           valor: function (p) { return num(p.distancia_100pol_m); },
           fmt: function (v) { return v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + ' m'; } },
-        { id: 'consumo', chip: 'Consumo', titulo: 'Consumo na tomada', badge: 'gasta menos primeiro', neutro: true, maiorPrimeiro: false,
+        { id: 'consumo', titulo: 'Consumo na tomada', badge: 'gasta menos primeiro', neutro: true, maiorPrimeiro: false,
           valor: function (p) { return num(p.consumo_w); },
+          barra: function (v) { return Math.max(4, Math.round((1 - v / 260) * 100)); },   // barra cheia = gasta menos
           fmt: function (v) { return v.toLocaleString('pt-BR') + ' W'; } }
       ];
 
       var BASE = [];
-      var NODES = [];   // [{p, el, fill, val, hoje, pos}]
+      var NODES = [];   // [{p, el, fill, val, modelo, pos}]
 
       var elChips    = document.getElementById('rkChips');
       var elTitle    = document.getElementById('rkTitle');
@@ -366,6 +516,7 @@
       var elBrand    = document.getElementById('rkBrand');
       var elTech     = document.getElementById('rkTech');
       var elClear    = document.getElementById('rkClear');
+      var elSo       = document.getElementById('rkSo');
 
       function corDe(p) { return CORES[p.tecnologia] || COR_PADRAO; }
       function nomeOrd(p) { return ((p.marca || '') + ' ' + (p.modelo || '')).trim(); }
@@ -374,43 +525,80 @@
         return parseFloat(getComputedStyle(elBoard).getPropertyValue('--rk-row')) || 58;
       }
 
+      /* endereço de cada página, tirado da lista gravada: a linha já nasce com link, mesmo
+         se o preço demorar ou não vier. O slug do overlay confirma depois. */
+      function linksGravados() {
+        var mapa = {};
+        Array.prototype.forEach.call(elBoard.querySelectorAll('.rk-gravada a[href]'), function (a) {
+          mapa[a.querySelector('.rr-marca').textContent + ' ' + a.querySelector('.rr-modelo').firstChild.data.trim()] = a.getAttribute('href');
+        });
+        return mapa;
+      }
+
       /* cria as linhas UMA vez (specs já disponíveis no boot) */
       function montarLinhas() {
         var U = window.UI2;
+        var links = linksGravados();
         var frag = document.createDocumentFragment();
         BASE.forEach(function (p) {
           var a = document.createElement('a');
           a.className = 'rk-row fora';
+          if (links[nomeOrd(p)]) a.href = links[nomeOrd(p)];
           var cor = corDe(p);
           a.innerHTML =
             '<span class="rr-pos"></span>' +
             '<span class="rr-nome"><span class="rr-marca">' + U.esc(p.marca) + '</span>' +
-            '<span class="rr-modelo">' + U.esc(p.modelo) +
-            (p.status === 'descontinuado' ? ' <span class="desc">(descontinuado)</span>' : '') +
-            '</span></span>' +
+            '<span class="rr-modelo"></span></span>' +
             '<span class="rr-bar"><span class="rr-fill" style="background:linear-gradient(90deg,' + cor + '59,' + cor + ');box-shadow:0 0 14px ' + cor + '3d"></span></span>' +
             '<span class="rr-val"></span>';
           frag.appendChild(a);
-          NODES.push({
+          var n = {
             p: p, el: a,
             fill: a.querySelector('.rr-fill'),
             val: a.querySelector('.rr-val'),
+            modelo: a.querySelector('.rr-modelo'),
             pos: a.querySelector('.rr-pos')
-          });
+          };
+          escreverNome(n);
+          NODES.push(n);
         });
+        elBoard.style.height = (BASE.length * rowH()) + 'px';  // segura a altura na troca
+        elBoard.textContent = '';                              // sai a lista gravada
         elBoard.appendChild(frag);
       }
 
-      /* link pro review chega com o overlay (slug) — sem preço aqui:
+      /* aviso em cinza ao lado do nome. O motivo vem do arquivo de preços do dia (UI2.situacao)
+         e nunca fica escrito no HTML: some sozinho quando o estoque volta. */
+      function escreverNome(n) {
+        var U = window.UI2;
+        /* "descontinuado" é do cadastro: só vale pra quem o arquivo de preços não diz nada (igual ao comparador) */
+        var aviso = (temPrecos && U.situacao(n.p).curto) ||
+          (n.p.status === 'descontinuado' && !dariaPraComprar(n.p) ? 'descontinuado' : '');
+        n.modelo.innerHTML = U.esc(n.p.modelo) + (aviso ? ' <span class="desc">(' + U.esc(aviso) + ')</span>' : '');
+        if (n.el.hasAttribute('href')) {
+          n.el.setAttribute('aria-label', 'Abrir a análise do ' + nomeOrd(n.p) + (aviso ? ' (' + aviso + ')' : ''));
+        }
+      }
+
+      /* link pro review e situação de compra chegam com o overlay. Sem preço aqui:
          ranking é medição; preço é papel do /precos.html */
       function aplicarOverlay() {
+        /* arquivo de preços fora do ar = ninguém com preço: sem aviso e sem o botão, pra não chamar todo mundo de esgotado */
+        temPrecos = NODES.some(function (n) { return dariaPraComprar(n.p); });
         NODES.forEach(function (n) {
-          if (n.p.slug) {
-            n.el.href = 'projetor/' + encodeURIComponent(n.p.slug) + '.html';
-            n.el.setAttribute('aria-label', 'Abrir a análise do ' + nomeOrd(n.p));
-          }
+          if (n.p.slug) n.el.href = 'projetor/' + encodeURIComponent(n.p.slug) + '.html';
+          escreverNome(n);
         });
+        elSo.hidden = !temPrecos;
+        /* ligado antes de o preço chegar: agora filtra, ou desliga junto com o botão que sumiu */
+        if (estado.so) { estado.so = temPrecos; mexeu(); }
       }
+
+      function dariaPraComprar(p) { return window.UI2.situacao(p).tipo === 'a_venda'; }
+
+      /* brilho que é o número da fabricante (brilho_fonte do cadastro): a linha diz isso, porque o MEDIDO
+         do título não vale pra ele, e o contador de medição não conta ele */
+      function daFabricante(p) { return estado.metrica.id === 'ansi' && p.brilho_fonte === 'fabricante'; }
 
       function montarLegenda() {
         var usadas = {};
@@ -422,20 +610,20 @@
           }).join('');
       }
 
-      var estado = { metrica: METRICAS[0], marca: '', tec: '' };
-      var marcaFiltro = {}; // opção do filtro -> [marcas reais] (grupos OEM)
+      var estado = { metrica: METRICAS[0], marca: '', tec: '', so: false };
+      var temPrecos = false; // vira true quando o preço do dia chega
+      var marcaFiltro = {}; // opção do filtro -> [marcas reais]
 
       function render(entrada, replay, lenta) {
         var m = estado.metrica;
         var alvo = estado.marca ? (marcaFiltro[estado.marca] || [estado.marca]) : null;
 
-        var vivos = NODES
-          .map(function (n) {
-            var dentro = (!alvo || alvo.indexOf(n.p.marca) >= 0) && (!estado.tec || n.p.tecnologia === estado.tec);
-            var v = dentro ? m.valor(n.p) : null;
-            return v === null ? { n: n, v: null } : { n: n, v: v };
-          });
-        var lista = vivos.filter(function (x) { return x.v !== null; })
+        var cabem = NODES.filter(function (n) {
+          return (!alvo || alvo.indexOf(n.p.marca) >= 0) && (!estado.tec || n.p.tecnologia === estado.tec) &&
+            (!estado.so || !temPrecos || dariaPraComprar(n.p));
+        });
+        var lista = cabem.map(function (n) { return { n: n, v: m.valor(n.p) }; })
+          .filter(function (x) { return x.v !== null; })
           .sort(function (a, b) {
             var d = m.maiorPrimeiro ? b.v - a.v : a.v - b.v;
             /* empate desempata por nome, senão a ordem muda quando o data.js é reordenado */
@@ -447,9 +635,11 @@
         if (m.medido) elTitle.insertAdjacentHTML('beforeend', '<span class="m-tag">MEDIDO</span>');
         elDir.innerHTML = '<span class="rk-dir' + (m.neutro ? ' is-neutro' : '') + '">' + m.badge + '</span>';
 
-        var base = NODES.length;
-        elCount.textContent = lista.length + '/' + base + ' com medição';
+        elCount.textContent = lista.filter(function (x) { return !daFabricante(x.n.p); }).length + '/' + cabem.length + ' com medição';
 
+        /* a frase mora aqui e não no HTML: quem lê o arquivo achava que o ranking estava vazio */
+        if (!lista.length) elFallback.innerHTML = 'Nenhum projetor com essa combinação de filtros. ' +
+          'Veja as specs completas em <a href="comparar.html">Comparativo</a> ou na lista de <a href="projetores.html">projetores</a>.';
         elFallback.style.display = lista.length ? 'none' : 'block';
 
         var H = rowH();
@@ -461,12 +651,14 @@
           noBoard[nomeOrd(x.n.p)] = true;
           var n = x.n;
           n.el.classList.remove('fora');
+          n.el.classList.toggle('par', i % 2 === 1);
           n.el.style.transform = 'translateY(' + (i * H) + 'px)';
           if (entrada) n.el.style.transitionDelay = Math.min(i, 24) * 28 + 'ms';
-          var w = Math.max(6, Math.round(x.v / maxV * 100));
+          var w = m.barra ? m.barra(x.v) : Math.max(6, Math.round(x.v / maxV * 100));
           if (replay) n.fill.style.transitionDelay = Math.min(i, 24) * (lenta ? 27 : 18) + 'ms';
           n.fill.style.width = w + '%';
           n.val.textContent = m.fmt(x.v);
+          if (daFabricante(n.p)) n.val.insertAdjacentHTML('beforeend', ' <small>dado da fabricante</small>');
           n.pos.textContent = String(i + 1);
           n.pos.className = 'rr-pos' + (i === 0 ? ' r1' : i === 1 ? ' r2' : i === 2 ? ' r3' : '');
         });
@@ -509,32 +701,45 @@
         render(false, true, lenta);
       }
 
-      function montarChips() {
-        elChips.innerHTML = METRICAS.map(function (m, i) {
-          return '<button type="button" class="rank-chip' + (i === 0 ? ' ativa' : '') + '" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' + m.chip + '</button>';
-        }).join('');
+      /* os botões já vêm no HTML (data-i = posição em METRICAS) */
+      function ligarChips() {
         elChips.addEventListener('click', function (e) {
           var btn = e.target.closest('.rank-chip');
           if (!btn) return;
-          var i = Number(btn.dataset.i);
-          Array.prototype.forEach.call(elChips.children, function (b) {
-            b.setAttribute('aria-pressed', b === btn);
-            b.classList.toggle('ativa', b === btn);
-          });
-          var mesma = estado.metrica === METRICAS[i];
-          estado.metrica = METRICAS[i];
-          reanimaBarras(mesma);
+          var mesma = !escolheMedida(METRICAS[btn.dataset.i]);
+          if (NODES.length) reanimaBarras(mesma);
           if (typeof gtag === 'function') {
-            gtag('event', 'ranking_metrica', { metrica: METRICAS[i].id });
+            gtag('event', 'ranking_metrica', { medida: estado.metrica.id });
           }
         });
+      }
+      function escolheMedida(m) {
+        var mudou = estado.metrica !== m;
+        estado.metrica = m;
+        Array.prototype.forEach.call(elChips.children, function (b) {
+          b.setAttribute('aria-pressed', METRICAS[b.dataset.i] === m);
+          b.classList.toggle('ativa', METRICAS[b.dataset.i] === m);
+        });
+        return mudou;
+      }
+
+      /* quem abriu um projetor e voltou acha a lista como deixou (31/12/2026) */
+      function devolveEscolhas() {
+        var r = UI2.lembra && UI2.lembra('ranking-lista', function () {
+          return { medida: estado.metrica.id, marca: estado.marca, tec: estado.tec, so: estado.so };
+        });
+        if (!r) return;
+        escolheMedida(METRICAS.filter(function (m) { return m.id === r.medida; })[0] || METRICAS[0]);
+        elBrand.value = r.marca; elTech.value = r.tec;
+        estado.marca = elBrand.value; estado.tec = elTech.value; estado.so = r.so;
+        mexeu();
       }
 
       function montarFiltros() {
         var presentes = BASE.map(function (p) { return p.marca; })
           .filter(function (m, i, a) { return m && a.indexOf(m) === i; });
 
-        // Pares OEM (mesma fábrica): viram uma opção só no filtro.
+        // Estas marcas dividem uma opção só no filtro.
         var GRUPOS = [
           { label: 'Byintek/Vevshao', marcas: ['Byintek', 'Vevshao'] },
           { label: 'Thundeal/Progaga', marcas: ['Thundeal', 'Progaga'] }
@@ -567,17 +772,30 @@
         elTech.innerHTML = '<option value="">Todas as tecnologias</option>' +
           tecs.map(function (t) { return '<option value="' + t + '">' + t + '</option>'; }).join('');
 
-        function mexeu() {
-          elClear.hidden = !(estado.marca || estado.tec);
-          render(false);
-        }
         elBrand.addEventListener('change', function () { estado.marca = elBrand.value; mexeu(); });
         elTech.addEventListener('change', function () { estado.tec = elTech.value; mexeu(); });
+        /* no "voltar" o navegador repõe a marca e a tecnologia sem avisar o script: o filtro dizia
+           "Magcubic" com os 85 na lista (31/12/2026) */
+        addEventListener('pageshow', function () {
+          if (elBrand.value === estado.marca && elTech.value === estado.tec) return;
+          estado.marca = elBrand.value; estado.tec = elTech.value; mexeu();
+        });
+      }
+
+      function ligarAcoes() {
+        elSo.addEventListener('click', function () { estado.so = !estado.so; mexeu(); });
         elClear.addEventListener('click', function () {
-          estado.marca = ''; estado.tec = '';
+          estado.marca = ''; estado.tec = ''; estado.so = false;
           elBrand.value = ''; elTech.value = '';
+          if (document.activeElement === elClear) elBrand.focus(); // o botão some: quem usa teclado não perde o lugar
           mexeu();
         });
+      }
+
+      function mexeu() {
+        elSo.setAttribute('aria-pressed', String(estado.so));
+        elClear.hidden = !(estado.marca || estado.tec || estado.so);
+        if (NODES.length) render(false);
       }
 
       /* chips grudados logo abaixo do header sticky (altura variável) */
@@ -602,7 +820,16 @@
         BASE = (window.PROJETORES_DATA || []).filter(function (p) {
           return p && (p.listar !== false || p.so_ranking === true);
         });
-        if (!BASE.length) { elFallback.style.display = 'block'; return; }
+        /* nasce no HTML na ordem do brilho, igual à lista gravada: é nela que o Tab, o leitor de tela e o Google andam */
+        BASE.sort(function (a, b) {
+          return (num(b.brilho_ansi) || 0) - (num(a.brilho_ansi) || 0) || nomeOrd(a).localeCompare(nomeOrd(b), 'pt-BR');
+        });
+        if (!BASE.length || !window.UI2 || !UI2.situacao) {
+          /* cadastro ou script comum não carregou (ou veio o velho, guardado no aparelho): fica a lista gravada, com as medidas por extenso */
+          document.documentElement.classList.remove('rk-js', 'rk-espera');
+          return;
+        }
+        var gravadaNaTela = !document.documentElement.classList.contains('rk-espera');
 
         syncSticky();
         ultimaH = 0;
@@ -613,20 +840,35 @@
         addEventListener('resize', onResize);
 
         montarLegenda();
-        montarChips();
         montarFiltros();
+        devolveEscolhas();
         montarLinhas();
         ultimaH = rowH();
 
-        /* 1ª pintura: barras crescem do zero em cascata (2 frames pra
-           transição pegar). Preço/link chegam com o overlay, sem re-animar. */
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () { render(true); });
-        });
+        if (gravadaNaTela) {
+          elBoard.classList.add('sem-anim');
+          render(false);
+          void elBoard.offsetHeight;
+          elBoard.classList.remove('sem-anim');
+        } else {
+          /* 1ª pintura: barras crescem do zero em cascata (2 frames pra
+             transição pegar). Preço/link chegam com o overlay, sem re-animar. */
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () { render(true); });
+          });
+        }
         if (window.PRICES_OVERLAY_READY && typeof window.PRICES_OVERLAY_READY.then === 'function') {
           window.PRICES_OVERLAY_READY.then(aplicarOverlay);
+        } else {
+          elSo.hidden = true;  // sem o script de preços o botão não teria o que filtrar
+          if (estado.so) { estado.so = false; mexeu(); }
         }
       }
+
+      /* estes botões já vêm no HTML: ligados desde já, senão na internet lenta o toque dado antes de o
+         cadastro chegar se perdia. A escolha fica marcada e a lista já monta com ela. */
+      ligarChips();
+      ligarAcoes();
 
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', boot);
