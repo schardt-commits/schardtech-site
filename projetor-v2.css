@@ -14,7 +14,7 @@
    - .proj-coupon/.copy-btn/.proj-coupon-val (cupom vivo)
    - .proj-lowest-flag (prices-overlay.js)
    - .proj-badges/.proj-badge/.proj-status-badge (prices-overlay.js)
-   - #priceStatus/.ps-icon/.ps-sub/.ps-stale, .price-filters/
+   - #priceStatus/.ps-icon/.ps-sub, .price-filters/
      .filter-chip, .chart-canvas-wrap, .price-stats-grid/.price-stat
    - .proj-cta-final/.proj-cta-card/.proj-cta-buy (patchBuyCtaDOM)
    - .yt-facade (facade do player, projetor-page.js)
@@ -97,7 +97,7 @@
 .copy-btn { flex-shrink: 0; padding: 6px 12px; border-radius: 4px; border: 1px solid var(--brand-borda); background: transparent; color: var(--brand); font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: background 150ms; }
 .copy-btn:hover { background: var(--brand-dim); }
 
-/* nota de variante do anúncio no Ali (editorial; clones de SKU tipo U90/U90 Max) */
+/* nota de variante do anúncio no Ali (editorial) */
 .proj-nota-var { display: flex; gap: 9px; align-items: flex-start; margin-top: 12px; padding: 11px 13px; background: var(--brand-dim); border: 1px solid var(--brand-borda); border-radius: 6px; font-size: 12px; color: var(--txt-2); line-height: 1.55; }
 .proj-nota-var .nv-ico { flex-shrink: 0; width: 17px; height: 17px; margin-top: 1px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--brand-borda); color: var(--brand); font-family: var(--mono); font-weight: 700; font-size: 11px; font-style: normal; line-height: 1; }
 .proj-nota-var strong { color: var(--brand); font-weight: 600; }
@@ -133,7 +133,6 @@
 .pj-medida .regua .r-fill { background: linear-gradient(90deg, rgba(91, 200, 238, 0.25), var(--brand)); opacity: 0.65; }
 .pj-medida .regua-labels { color: var(--txt-2); }
 .pj-medida .regua-labels .min { color: var(--txt-2); }
-.pj-medida .m-escala { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; color: var(--txt-2); opacity: 0.8; }
 
 /* tiles de medição editorial (decibelímetro, câmera térmica) */
 .pj-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
@@ -162,7 +161,6 @@
 .price-status.bad strong { color: var(--alerta); }
 .price-status strong { display: block; font-family: var(--display); font-weight: 700; font-size: 15.5px; }
 .price-status .ps-sub { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--txt-2); margin-top: 3px; }
-.price-status .ps-stale { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--alerta); opacity: 0.85; }
 
 .price-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .filter-chip {
@@ -280,3 +278,234 @@
   .specs-grid { grid-template-columns: 1fr; }
   .chart-canvas-wrap { height: 190px; }
 }
+
+
+/* ============================================================
+   >>> obra 30/12/2026: cartao (cartão de preço, barra do celular, aviso por e-mail)
+   ============================================================ */
+
+/* rótulo leva a data quando não há preço de hoje: vira texto de leitura */
+.proj-price-label { font-size: 12px; letter-spacing: 0.1em; }
+.proj-price-meta, .proj-lowest-flag span, .pj-price-topo .p-live, .proj-price-card .regua-labels, .proj-store-btn .winner-badge { font-size: 12px; }
+.proj-price-meta { letter-spacing: -0.02em; }   /* "Verificado em 30/12/2026 · Mercado Livre" numa linha em 360 */
+.proj-lowest-flag span { display: block; }   /* a data na linha de baixo, inteira */
+.proj-store-btn .winner-badge { top: -11px; padding: 1px 9px; letter-spacing: 0.04em; }
+
+/* condição do preço: "Já com o cupom X, que tira R$ 489." / "Preço da Shopee no Pix." */
+.proj-cond { margin-top: 8px; font-size: 13.5px; line-height: 1.5; color: var(--txt); text-wrap: balance; }
+@media (max-width: 409px) { .proj-cond { max-width: 240px; } }   /* a letra do Google muda a quebra e o botão da loja descia */
+.proj-cond::first-letter { text-transform: uppercase; }
+.proj-cond small { display: block; font-size: 12.5px; color: var(--txt-2); }
+
+/* "com cupom" / "no Pix" encostado no preço de cada loja */
+.proj-store-btn .store-cond { margin: 0 -4px 0 auto; font-size: 12px; font-weight: 500; line-height: 1.15; text-align: right; }
+.proj-cta-buy h4 small { font-family: Inter, Arial, sans-serif; font-size: 12.5px; font-weight: 500; color: var(--txt-2); }
+
+/* Não dá pra comprar (sem estoque, retirado, só importado). Amarelo é só pra compra: o botão
+   da loja fica cinza e o "me avise" vira o principal. .fora quem põe é o prices-overlay; os
+   outros dois casos do :is() valem pra página gravada assim, antes de ele rodar. */
+.proj-price-card:is(.fora, :not(:has(.proj-price-cents)), :has(.proj-importado)) .proj-store-btn { background: var(--card-2); border-color: var(--line); color: var(--txt); }
+.proj-price-card:is(.fora, :not(:has(.proj-price-cents)), :has(.proj-importado)) .proj-store-btn:hover { border-color: var(--brand); filter: none; }
+.proj-price-card:is(.fora, :not(:has(.proj-price-cents)), :has(.proj-importado)) .proj-price-meta { font-family: Inter, Arial, sans-serif; font-size: 13.5px; line-height: 1.5; letter-spacing: 0; margin-bottom: 16px; }
+.proj-price-card .proj-importado { margin: 0 0 16px; }
+/* 15px e respiro menor dos lados: a frase cabe numa linha até em 360 de largura */
+.alerta-estoque .ae-abrir { min-height: 50px; padding: 11px 8px; font-size: 15px; color: #08131A; background: var(--brand); border-color: var(--brand); }
+.alerta-estoque .ae-abrir:hover { background: var(--brand); filter: brightness(1.08); }
+/* "Anúncio retirado" cabe numa linha até em 360 de largura */
+.proj-price-value:not(:has(.proj-price-cents)) { font-size: 28px; }
+
+/* substitutos de quem não dá pra comprar */
+.proj-parecidos { margin-top: 18px; }
+.proj-parecidos-tit { font-size: 13.5px; font-weight: 600; }
+/* altura fixa: a linha gravada (só o nome) e a de agora (com preço) ocupam o mesmo espaço */
+.proj-parecido { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; border-bottom: 1px solid var(--line); color: var(--txt); font-size: 14px; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.proj-parecido:last-child { border-bottom: 0; }
+.proj-parecido:hover .pp-nome, .proj-parecido:hover { color: var(--brand); }
+.pp-nome { min-width: 0; }
+.pp-preco { font-family: var(--mono); font-weight: 700; text-align: right; white-space: nowrap; color: var(--txt); }
+.proj-parecido small { display: block; font-family: Inter, Arial, sans-serif; font-size: 12px; font-weight: 400; color: var(--txt-2); }
+
+/* cupom numa linha só: código, validade e copiar */
+.proj-coupon { flex-wrap: wrap; justify-content: flex-start; gap: 2px 10px; padding: 3px 4px 3px 14px; }
+.proj-coupon + .proj-coupon { margin-top: 8px; }
+.proj-coupon-val { margin: 0; font-family: Inter, Arial, sans-serif; font-size: 12px; }
+/* largura fixa: "Copiado!" é mais largo que "Copiar" e jogava o botão pra linha de baixo em 360 */
+.proj-coupon .copy-btn { margin-left: auto; width: 74px; min-height: 40px; padding: 6px 0; font-size: 12px; }
+.proj-ajuda-cupom { font-size: 13px; line-height: 1.5; color: var(--txt-2); }
+.proj-ajuda-cupom summary { padding: 11px 0; color: var(--brand); cursor: pointer; }
+.proj-ajuda-cupom ul { padding-left: 18px; }
+
+.proj-comissao { margin-top: 12px; font-size: 12px; line-height: 1.5; color: var(--txt-2); }
+
+.ae-linha button:disabled { opacity: 0.6; cursor: default; }
+#ap-menor { margin-top: 2px; }   /* encostado no "Hoje está R$ X" */
+
+/* sem estoque e sem link nenhum: a caixa dos botões, vazia, não ocupa lugar */
+.proj-store-btns:not(:has(.proj-store-btn)) { display: none; }
+
+/* Altura guardada enquanto o preço do dia não chega: o cupom, o "me avisa" e o selo de cima
+   entram depois e empurravam o vídeo na hora do toque. .pronto quem põe é o prices-overlay.
+   Anúncio retirado não tem "me avisa": é o único gravado com os botões em display:none. */
+.proj-price-card:not(.pronto):not(:has(#projStoreBtns[style*="none"])) .pj-price-body::after { content: ''; display: block; height: 79px; }
+.proj-price-card:not(.pronto):has(#projStoreBtns > .store-ali:first-child > .store-cond) #projCupomSlot { margin-top: 12px; min-height: 48px; }
+.proj-price-card:not(.pronto):has(#projStoreBtns > .store-ali:first-child > .store-cond):has(#projPrecoCond[data-cupons="2"]) #projCupomSlot { min-height: 104px; }
+.proj-hero:not(:has(.proj-price-cents)) .proj-badges:empty, .proj-hero:has(.proj-importado) .proj-badges:empty { display: flex; min-height: 28px; }
+
+@media (max-width: 700px) {
+  /* cabe numa linha em 360 de largura mesmo com código de 12 letras */
+  .proj-coupon { flex-direction: row; align-items: center; gap: 2px 8px; padding-left: 12px; }
+  .proj-coupon code { font-size: 12.5px; letter-spacing: 0.02em; }
+  .proj-coupon .cup-rot { display: none; }   /* a linha de cima já diz que é o cupom */
+}
+/* ao lado do vídeo em tela de notebook pequena (ou com zoom) o cartão fica mais estreito que no celular */
+@media (min-width: 981px) and (max-width: 1160px) {
+  .proj-coupon .cup-rot { display: none; }
+}
+/* "Me avise quando voltar ao estoque nacional" ocupa duas linhas em tela estreita */
+@media (max-width: 409px) {
+  .proj-price-card:not(.pronto):has(.proj-importado):not(:has(#projStoreBtns[style*="none"])) .pj-price-body::after { height: 101px; }
+}
+
+/* <<< obra 30/12/2026: cartao */
+
+
+/* ============================================================
+   >>> obra 30/12/2026: grafico (histórico de preço)
+   ============================================================ */
+
+/* O que está gravado no arquivo da página (frase, números, botões) é da data em que ela foi feita:
+   não aparece nem pisca antes do histórico de hoje. Quem põe o data-hist é o projetor-page.js. Sem
+   JavaScript o bloco aparece na hora, como está gravado; e se o projetor-page.js não chegar em 12 s,
+   também aparece. O !important é por causa do "movimento reduzido" do v2.css, que desliga toda
+   animação: esta não se mexe, só conta o tempo, e sem ela o bloco ficava em branco pra sempre. */
+@keyframes ph-mostra { to { visibility: visible; } }
+.price-chart-wrap:not([data-hist]) > * { visibility: hidden; animation: ph-mostra 0s linear 12s forwards !important; }
+@media (scripting: none) {
+  .price-chart-wrap:not([data-hist]) > * { visibility: visible; animation: none !important; }
+}
+.price-chart-wrap[data-hist="espera"] > :not(.price-status),
+.price-chart-wrap[data-hist="numeros"] > .price-filters,
+.price-chart-wrap[data-hist="numeros"] > .chart-canvas-wrap { visibility: hidden; }
+.price-chart-wrap[data-hist="sem-grafico"] > .price-filters,
+.price-chart-wrap[data-hist="sem-grafico"] > .chart-canvas-wrap,
+.price-chart-wrap[data-hist="so-quadro"] > :not(.price-status) { display: none; }
+.price-chart-wrap[data-hist="so-quadro"] { padding-bottom: 26px; }
+.price-chart-wrap[data-hist="so-quadro"] > .price-status { margin-bottom: 0; }
+/* antes do desenho o quadro do gráfico nasce com 300 de largura: em celular de 320 a página ficava mais larga que a tela */
+.chart-canvas-wrap canvas { max-width: 100%; }
+
+.price-status .ps-sub { font-size: 13px; }
+.price-stat .label { font-size: 12px; letter-spacing: 0.04em; }
+.ph-nota { grid-column: 1 / -1; margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: var(--txt-2); }
+
+/* AliExpress fora de promoção: embaixo da comparação com a média */
+.ph-promo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--line); font-size: 14px; color: var(--txt); }
+.ph-promo span { padding: 4px 0; }
+.ph-avisa {
+  min-height: 40px; padding: 0;
+  font: inherit; font-weight: 600; color: var(--brand); background: none; border: 0; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* filtros: período primeiro, loja depois. Ligado = cor da marca; desligado tem que ser fácil de ler */
+.price-filters { align-items: center; justify-content: space-between; gap: 8px 20px; }
+.ph-periodos, .ph-lojas { display: flex; flex-wrap: wrap; gap: 8px; }
+.price-filters .filter-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; font-size: 12px; letter-spacing: 0.06em; color: var(--txt-2); opacity: 1; }
+.price-filters .filter-chip:hover { color: var(--txt); }
+.price-filters .filter-chip.active { color: var(--brand); border-color: var(--brand); background: var(--brand-dim); }
+/* a bolinha é a legenda: a cor da linha daquela loja no gráfico */
+.ph-lojas .filter-chip[style*="--ph-cor"]::before, .ph-legenda::before { content: ''; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: var(--ph-cor); }
+.ph-legenda { display: inline-flex; align-items: center; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--txt-2); }
+
+@media (max-width: 480px) {
+  /* "Todos", "Shopee" e "Mercado Livre" cabem numa linha em 360 de largura */
+  .ph-periodos, .ph-lojas { gap: 6px; }
+  .price-filters .filter-chip { padding: 0 11px; letter-spacing: 0.02em; }
+  .ph-lojas .filter-chip[style*="--ph-cor"]::before { width: 8px; height: 8px; margin-right: 6px; }
+}
+
+/* <<< obra 30/12/2026: grafico */
+
+
+/* ============================================================
+   >>> obra 30/12/2026: pagina (topo, medidas, ficha, comparou com)
+   ============================================================ */
+/* leitura: nada abaixo de 12px nesta página (o resto do cartão e do histórico está nos blocos deles) */
+.migalha, .eyebrow, .proj-pc-col h3, .pj-tile .t-label, .video-card .video-type, .qa-author, .acc-cat-label, .acc-card p { font-size: 12px; }
+.pj-tile .t-label, .video-card .video-type, .acc-cat-label { letter-spacing: 0.06em; }
+.qa-author { opacity: 1; }
+.proj-badge { padding: 3.4px 10px; font-size: 12px; }   /* "Sem estoque" no topo: 28px de altura, o espaço que já fica guardado pra ela */
+
+/* topo: três fatos do cadastro e, menor, a data do teste */
+.proj-byline { font-family: inherit; line-height: 1.5; }
+.pj-fatos, .pj-testado { display: block; }
+.pj-fatos { font-size: 15px; color: var(--txt); }
+/* em 384 e 390 a letra do Google fazia a linha mais comprida quebrar e o botão da loja descia */
+@media (min-width: 376px) and (max-width: 400px) { .pj-fatos { font-size: 14px; } }
+.pj-testado { margin-top: 2px; font-family: var(--mono); font-size: 12px; }
+
+/* frase do dono, logo depois do vídeo */
+.proj-frase { position: relative; z-index: 1; font-size: 15.5px; line-height: 1.6; color: var(--txt); text-wrap: pretty; }
+@media (min-width: 981px) {
+  .proj-hero-grid.com-frase { grid-template-rows: auto 1fr; row-gap: 20px; }
+  .com-frase > .proj-video-wrap { grid-area: 1 / 1; }
+  .com-frase > .proj-frase { grid-area: 2 / 1; }
+  .com-frase > .proj-price-card { grid-area: 1 / 2 / span 2; }
+}
+
+/* quadros: o rótulo diz de que teste é o número; a luz é uma linha neutra embaixo dele */
+.pj-medida .m-rotulo { font-size: 12px; letter-spacing: 0.04em; }
+.pj-medida .m-valor .m-tag { font-size: 11px; }
+.pj-medida .m-nota { margin-top: 3px; font-size: 13.5px; line-height: 1.45; color: var(--txt-2); }
+.pj-medida .m-nota::first-letter { text-transform: uppercase; }
+.pj-medida .regua-labels { gap: 12px; font-size: 12px; }
+.pj-medida .regua-labels span:last-child { text-align: right; }
+
+/* ficha: o valor na caixa e o detalhe embaixo, menor. Caixa com muito texto ocupa a largura de duas,
+   e as pequenas que vêm depois preenchem o buraco. .val-sep é a vírgula ou o parêntese do texto
+   original: some da tela e continua no texto pra leitor de tela, cópia e busca. */
+.specs-grid { grid-auto-flow: dense; }
+.spec-card .label { margin-bottom: 4px; font-size: 12px; line-height: 1.35; letter-spacing: 0.04em; }
+.spec-card .val { line-height: 1.45; text-wrap: pretty; }
+.spec-card .val-det { display: block; margin-top: 4px; font-family: Inter, Arial, sans-serif; font-size: 12.5px; font-weight: 400; line-height: 1.5; color: var(--txt-2); }
+.spec-card .val-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: pre; }
+.spec-card:has(.val-larga) { grid-column: span 2; }
+
+/* quem viu este também comparou com */
+.pj-comparou { max-width: 760px; margin-top: 24px; padding: 2px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.pj-par { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.pj-par:not([style*="none"]) ~ .pj-par { border-top: 1px solid var(--line); }   /* linha só entre os que estão à venda no dia */
+.pj-par a { display: flex; align-items: center; min-height: 52px; text-decoration: none; }
+.pj-par-nome { font-family: var(--display); font-size: 15.5px; font-weight: 700; line-height: 1.3; color: var(--txt); }
+.pj-par-link { flex-shrink: 0; font-size: 13.5px; font-weight: 600; color: var(--brand); }
+.pj-par a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+
+/* perguntas: a pergunta deixou de ser flex pra aceitar link no meio do texto */
+.qa-q { display: block; position: relative; padding-left: 31px; }
+.qa-q::before { position: absolute; left: 0; top: 0.2em; }
+.qa-item a { padding: 12px 0; color: var(--brand); text-underline-offset: 3px; }
+
+/* acessórios: dois por linha também no celular de 360 (antes era um só, com foto do tamanho da tela) */
+.acc-grid { grid-template-columns: repeat(auto-fill, minmax(min(170px, 47%), 1fr)); }
+
+@media (min-width: 701px) {
+  .pj-medida { grid-template-columns: 236px 1fr; }
+}
+@media (max-width: 700px) {
+  /* o cartão ganhou a condição do preço e os substitutos: o topo devolve essa altura, pra o vídeo começar na primeira tela */
+  .proj-hero { padding-top: 14px; }
+  .proj-hero .migalha { margin-bottom: 12px; }
+  .proj-byline { margin-bottom: 18px; }
+  .proj-hero-grid { gap: 16px; }
+  .specs-grid { gap: 8px; }
+  .spec-card { padding: 11px 14px; }
+  .spec-card:has(.val-larga) { grid-column: 1 / -1; }
+  /* a última, quando ficaria sozinha ao lado de um vazio. Regra separada: navegador antigo não lê o 'of' e joga fora a regra toda */
+  .spec-card:last-child:nth-child(odd of :not(:has(.val-larga))) { grid-column: 1 / -1; }
+  .pj-comparou { padding: 2px 16px; }
+}
+@media (min-width: 340px) and (max-width: 360px) {
+  .specs-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* <<< obra 30/12/2026: pagina */
