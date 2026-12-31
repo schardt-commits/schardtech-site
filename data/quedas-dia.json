@@ -1,59 +1,19 @@
 {
-  "data_coleta": "30/12",
-  "hora_coleta": "21:31",
-  "data_ontem": "29/12",
-  "data_hoje": "30/12",
-  "total_quedas": 24,
+  "data_coleta": "31/12",
+  "hora_coleta": "00:23",
+  "data_ontem": "30/12",
+  "data_hoje": "31/12",
+  "total_quedas": 1,
   "quedas": [
     {
-      "marca": "Thundeal",
-      "modelo": "TD92 Pro",
-      "slug": "thundeal-td92-pro",
-      "preco_atual": 1044.51,
-      "preco_ontem": 1165.06,
-      "delta": -120.55,
-      "delta_pct": -10.35,
-      "data_checagem": "2026-12-30 21:23"
-    },
-    {
       "marca": "Touyinger",
-      "modelo": "L9W Ultra",
-      "slug": "touyinger-l9w-ultra",
-      "preco_atual": 617.14,
-      "preco_ontem": 648.48,
-      "delta": -31.34,
-      "delta_pct": -4.83,
-      "data_checagem": "2026-12-30 21:24"
-    },
-    {
-      "marca": "Everycom",
-      "modelo": "YG710W",
-      "slug": "everycom-yg710w",
-      "preco_atual": 1550.63,
-      "preco_ontem": 1597.23,
-      "delta": -46.6,
-      "delta_pct": -2.92,
-      "data_checagem": "2026-12-30 21:21"
-    },
-    {
-      "marca": "Formovie",
-      "modelo": "Cinema Edge",
-      "slug": "formovie-cinema-edge",
-      "preco_atual": 11131.0,
-      "preco_ontem": 11337.85,
-      "delta": -206.85,
-      "delta_pct": -1.82,
-      "data_checagem": "2026-12-30 21:22"
-    },
-    {
-      "marca": "Byintek",
-      "modelo": "U14 PRO",
-      "slug": "byintek-u14-pro",
-      "preco_atual": 1552.27,
-      "preco_ontem": 1558.87,
-      "delta": -6.6,
-      "delta_pct": -0.42,
-      "data_checagem": "2026-12-30 21:31"
+      "modelo": "ET32",
+      "slug": "touyinger-et32",
+      "preco_atual": 770.61,
+      "preco_ontem": 770.68,
+      "delta": -0.07,
+      "delta_pct": -0.01,
+      "data_checagem": "2026-12-31 00:23"
     }
   ]
 }
