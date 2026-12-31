@@ -20,6 +20,11 @@ Sobre o escape (o outro bug consertado aqui):
   visitante via o '&quot;' cru na tela. O ElementTree decodifica as entidades
   ao parsear, então o título entra aqui já limpo (com aspa de verdade) e o
   U.esc() do render escapa uma vez só, que é o certo.
+
+Vídeo em pé não entra (dono, 31/12/2026):
+  no quadro deitado da página inicial ele aparece com as laterais borradas. O
+  oembed do próprio YouTube diz o formato: pedindo pelo endereço /shorts/ID ele
+  responde 113x200 pra vídeo em pé e 200x113 pra deitado. Sem chave e sem cota.
 """
 import html
 import json
@@ -37,6 +42,26 @@ NS = {
 }
 
 
+def em_pe(vid):
+    """True só quando o YouTube diz que o vídeo é mais alto que largo. Sem resposta = deitado."""
+    url = f"https://www.youtube.com/oembed?format=json&url=https%3A//www.youtube.com/shorts/{vid}"
+    try:
+        with urllib.request.urlopen(url, timeout=30) as resp:
+            d = json.load(resp)
+        return d["height"] > d["width"]
+    except Exception as e:
+        print(f"  [aviso] não consegui ver o formato de {vid} ({e}): fica como deitado")
+        return False
+
+
+def ja_no_site():
+    """O que está no script.js hoje: completa a lista quando o feed só traz vídeo em pé."""
+    with open("script.js", "r", encoding="utf-8") as f:
+        bloco = re.search(r"const featuredVideos = \[([\s\S]*?)\];", f.read())
+    pares = re.findall(r'\{ id: ("[^"]*"), title: ("(?:[^"\\]|\\.)*") \}', bloco.group(1)) if bloco else []
+    return [{"id": json.loads(i), "title": json.loads(t), "published": ""} for i, t in pares]
+
+
 def fetch_latest_videos():
     req = urllib.request.Request(FEED, headers={"User-Agent": "schardtech-site/1.0"})
     with urllib.request.urlopen(req, timeout=30) as resp:
@@ -48,6 +73,8 @@ def fetch_latest_videos():
         titulo = entry.find("a:title", NS)
         publicado = entry.find("a:published", NS)
         if vid is None or titulo is None or not (vid.text or "").strip():
+            continue
+        if em_pe(vid.text.strip()):
             continue
         # O ElementTree já decodifica as entidades do XML. O html.unescape aqui é
         # rede de segurança: se o feed algum dia vier duplo-escapado (&amp;quot;),
@@ -61,6 +88,10 @@ def fetch_latest_videos():
         })
         if len(videos) == MAX_RESULTS:
             break
+
+    for v in ja_no_site():
+        if len(videos) < MAX_RESULTS and v["id"] not in [x["id"] for x in videos] and not em_pe(v["id"]):
+            videos.append(v)
 
     # Fail loud: escrever uma lista curta apagaria vídeo bom do site em silêncio.
     if len(videos) < MAX_RESULTS:

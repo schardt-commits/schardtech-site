@@ -12,6 +12,14 @@ on:
     paths:
       - 'data/prices.json'   # só a rodada de preços interessa
   workflow_dispatch:         # e um botão pra rodar na mão quando precisar
+    inputs:
+      # Rodada com avisos demais não manda nada e fica esperando alguém olhar a
+      # lista. O e-mail que chega traz o código que vai aqui (30/12/2026).
+      liberar:
+        description: 'Código do e-mail "avisos parados" (exemplo: 1a2b3c4-63). Vazio roda normal e não libera nada.'
+        required: false
+        default: ''
+        type: string
 
 # Sem permissão nenhuma: este job não escreve no repo, só chama uma URL.
 permissions: {}
@@ -31,12 +39,26 @@ jobs:
         env:
           URL: ${{ secrets.ALERTAS_DISPARO_URL }}
           CHAVE: ${{ secrets.ALERTAS_DISPARO_CHAVE }}
+          LIBERAR: ${{ inputs.liberar }}
         run: |
           set -euo pipefail
 
           if [ -z "${URL:-}" ] || [ -z "${CHAVE:-}" ]; then
             echo "::notice::Segredos ALERTAS_DISPARO_URL/CHAVE ausentes. Nada a fazer."
             exit 0
+          fi
+
+          # O código vem de um campo de texto: tira espaço, confere o formato e só
+          # então entra no pedido. No push da rodada o campo não existe e o pedido
+          # sai igual ao de sempre.
+          LIBERAR="$(printf '%s' "${LIBERAR:-}" | tr -d '[:space:]')"
+          PEDIDO="{\"sha\":\"${GITHUB_SHA}\"}"
+          if [ -n "$LIBERAR" ]; then
+            if [[ ! "$LIBERAR" =~ ^[0-9a-fA-F]{7,40}-[0-9]{1,3}$ ]]; then
+              echo "::error::O código colado não tem o formato do e-mail (exemplo: 1a2b3c4-63). Nada foi enviado."
+              exit 1
+            fi
+            PEDIDO="{\"sha\":\"${GITHUB_SHA}\",\"liberar\":\"${LIBERAR}\"}"
           fi
 
           # Manda só o SHA. A Function lê o data/prices.json NESSE commit, via
@@ -64,7 +86,7 @@ jobs:
                -X POST "$URL" \
                -H "content-type: application/json" \
                -H "x-disparo-chave: $CHAVE" \
-               -d "{\"sha\":\"${GITHUB_SHA}\"}" \
+               -d "$PEDIDO" \
             | tee resposta.json
 
           echo
@@ -74,5 +96,5 @@ jobs:
       - name: Avisar que falhou
         if: failure()
         run: |
-          echo "::error::Disparo de alertas falhou na rodada ${GITHUB_SHA}. \
-          Ninguém foi avisado. Ver os logs da Edge Function no painel do Supabase."
+          echo "::error::Disparo de alertas falhou na rodada ${GITHUB_SHA}. O motivo está no passo de cima. \
+          Se não houver motivo lá, ver os logs da Edge Function no painel do Supabase."

@@ -12,12 +12,12 @@ const projectors = [];
 // DATA — Vídeos em destaque (fonte: YouTube API — canal SchardTech)
 // ============================================================
 const featuredVideos = [
-  { id: "LP2wjLigY3s", title: "Unboxing Byintek Coco 1 Max: projetor a laser que fica pertinho da parede #unboxing #projetor" },
-  { id: "55v3tgk7_jo", title: "Qual Desses Projetores é o Mais Caro? TD98 Pro vs TD99W" },
   { id: "ss6gnzgSaTs", title: "Os Mais Potentes da Thundeal! TD98 Pro vs TD99W: Qual Comprar?" },
   { id: "AQqd5UFSp8w", title: "Testei 4 Projetores Baratos na Faixa de R$ 500: Qual Eu Escolheria?" },
   { id: "wrxDqdmc3MQ", title: "O Melhor Custo-Benefício que Já Testei! Projetor JMGO O1 Pro!" },
   { id: "xQS7w_3qS-I", title: "Os Top 5 Melhores Projetores de R$1.500 a R$ 2.000 Pra Comprar no Black Friday 2026!" },
+  { id: "VoO5ckIMb3M", title: "O Manual Estava Errado! Bettdow AC1099 com Sistema VIDAA!" },
+  { id: "nYEl3QgeuEk", title: "Everycom HQ11W: Projetor GAMER?  Análise Completa" },
 ];
 
 // ============================================================
@@ -273,6 +273,14 @@ function parseNumeroBR(txt, opts) {
   return isFinite(n) ? n : null;
 }
 
+/* Distância e medida de tela, em metros: "2,214" aqui é 2 metros e 21, nunca 2.214
+   (em metro ninguém usa ponto de milhar). Acima de METRO_MAX é centímetro: quem chama avisa. */
+const METRO_MAX = 20;
+function parseMetroBR(txt) {
+  const s = String(txt == null ? '' : txt).trim();
+  return /^\d{1,2}[.,]\d{3}$/.test(s) ? Number(s.replace(',', '.')) : parseNumeroBR(s);
+}
+
 // ============================================================
 // CALCULADORA ANSI LUMENS
 // ============================================================
@@ -296,20 +304,50 @@ function calcAnsiLumens() {
     if (v === null || v < 0 || v > 10000 || !isFinite(v)) { erro(c, `Ponto ${i}: valor deve estar entre 0 e 10000.`); return; }
     vals.push(v);
   }
-  const cw = ler('ansiW');
-  const ch = ler('ansiH');
+  const lerMetro = (id) => {
+    const c = ler(id);
+    c.v = parseMetroBR(c.txt);
+    return c;
+  };
+  const cw = lerMetro('ansiW');
+  const ch = lerMetro('ansiH');
   if (cw.txt && cw.v === null) { erro(cw, 'Largura: digite só o número, tipo 2,50.'); return; }
   if (ch.txt && ch.v === null) { erro(ch, 'Altura: digite só o número, tipo 1,40.'); return; }
   const w = cw.v;
   const h = ch.v;
   if (!w || w <= 0) { erro(cw, 'Informe a largura da imagem.'); return; }
   if (!h || h <= 0) { erro(ch, 'Informe a altura da imagem.'); return; }
+  if (w > METRO_MAX || h > METRO_MAX) { avisaCentimetro([cw, ch].filter(c => c.v > METRO_MAX), cw); return; }
 
   const avg = vals.reduce((a, b) => a + b, 0) / 9;
   const result = Math.round(avg * w * h);
 
   const el = document.getElementById('ansiResult');
   el.innerHTML = `<span class="ansi-result-value">${result.toLocaleString('pt-BR')}</span><span class="ansi-result-unit">ANSI Lumens</span>`;
+}
+
+/* A medida da imagem é em metros e nenhuma passa de 20: acima disso a pessoa digitou em
+   centímetro ("250 x 140" dava 3.500.000 ANSI). Avisa e oferece a conta certa num toque,
+   sem trocar nada sozinho (30/12/2026). */
+function avisaCentimetro(fora, largura) {
+  const metro = (c) => (c.v / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+  const qual = fora.length === 2 ? 'A largura e a altura são' : fora[0] === largura ? 'A largura é' : 'A altura é';
+  fora.forEach(c => c.el.setAttribute('aria-invalid', 'true'));
+  if (fora.some(c => c.v / 100 > 20)) {
+    showAnsiError(`${qual} em metros, tipo 2,50. Confira o que você digitou.`);
+    return;
+  }
+  showAnsiError(`${qual} em metros. ${fora.map(c => c.v.toLocaleString('pt-BR')).join(' x ')} parece centímetro.`);
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'btn btn-outline ansi-converte';
+  b.textContent = `Usar ${fora.map(metro).join(' x ')} m`;
+  b.addEventListener('click', () => {
+    fora.forEach(c => { c.el.value = metro(c); });
+    calcAnsiLumens();
+    document.getElementById('calcAnsiBtn').focus({ preventScroll: true });
+  });
+  document.getElementById('ansiResult').appendChild(b);
 }
 
 function showAnsiError(msg) {
@@ -463,4 +501,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initBarraQuedas();
   document.getElementById('calcAnsiBtn')?.addEventListener('click', calcAnsiLumens);
   document.getElementById('downloadAnsiBtn')?.addEventListener('click', downloadAnsiGuide);
+});
+/* Os blocos .reveal nascem apagados e quem acende é o ui-interacoes.js. Se ele não chegou (rede que caiu no meio), acende tudo. */
+window.addEventListener('load', () => {
+  if (!window.UI2) document.querySelectorAll('.reveal').forEach((e) => e.classList.add('on'));
 });

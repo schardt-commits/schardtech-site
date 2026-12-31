@@ -47,7 +47,7 @@
     font-family: var(--display, sans-serif);
     font-size: 25px; line-height: 1.25; margin: 0 0 14px; color: var(--txt, #EEF3FA);
   }
-  .al-cx p { margin: 0 0 13px; color: var(--txt-2, #8D9CB2); line-height: 1.6; }
+  .al-cx p { margin: 0 0 13px; color: var(--txt-2, #8D9CB2); line-height: 1.6; overflow-wrap: anywhere; }
   .al-cx p strong { color: var(--txt, #EEF3FA); }
   .al-cx a { color: var(--brand, #5BC8EE); }
   .al-cx button {
@@ -56,7 +56,8 @@
     background: var(--brand, #5BC8EE); color: #08131A;
   }
   .al-cx button:hover { filter: brightness(1.08); }
-  .al-rodape {
+  .al-cx button:disabled { opacity: .6; cursor: default; filter: none; }
+  .al-cx .al-rodape {   /* com o .al-cx: sozinho perdia a margem pro ".al-cx p" e a linha encostava no botão */
     margin: 24px 0 0; padding-top: 17px;
     border-top: 1px solid var(--line, #1F2A3C);
     font-size: 13px; color: var(--txt-2, #8D9CB2);
@@ -103,6 +104,23 @@
            '<button type="submit">' + rotulo + '</button></form>';
   }
 
+  // Um envio por toque (30/12/2026). No "Confirmar", o segundo toque gastava o link e a pessoa
+  // lia "Esse link não vale mais" com o aviso já ativo. Solta em 20 s, se a resposta não vier,
+  // e quando ela volta pra cá pelo botão voltar.
+  function solta() {
+    var b = alvo.querySelector('form button:disabled');
+    if (b) { b.disabled = false; b.textContent = b.getAttribute('data-rotulo'); }
+  }
+  alvo.addEventListener('submit', function (ev) {
+    var b = ev.target.querySelector('button');
+    if (b.disabled) { ev.preventDefault(); return; }
+    b.setAttribute('data-rotulo', b.textContent);
+    b.textContent = 'Enviando...';
+    b.disabled = true;
+    setTimeout(solta, 20000);
+  });
+  window.addEventListener('pageshow', function (ev) { if (ev.persisted) solta(); });
+
   var LINK_RUIM = {
     tom: 'erro',
     h: 'Esse link não vale mais',
@@ -118,7 +136,8 @@
 
     ativado: { tom: 'ok', h: 'Aviso ativado', p: [
       'Assim que acontecer o que você pediu, seja a volta ao estoque ou o preço chegar no seu valor, você recebe um e-mail.',
-      'Não é instantâneo: sai numa rodada de coleta, e algumas passam por conferência antes de publicar, o que pode levar até 24 horas. O pedido expira sozinho em 6 meses.'] },
+      'Não é na hora. O aviso de preço sai na rodada de coleta em que o preço chega no seu valor, e algumas passam por conferência antes: pode levar até 24 horas. O de volta ao estoque leva de 2 a 3 dias, porque a gente espera pra ter certeza que voltou mesmo.',
+      'O pedido expira sozinho em 6 meses.'] },
 
     cancelado: { h: 'Cancelado', p: [
       'Esse aviso foi removido. Você não recebe mais e-mail sobre ele.',
@@ -128,7 +147,7 @@
       'Da próxima vez que acontecer, você recebe outro e-mail. Vale por mais 6 meses.'] },
 
     jaativo: { h: 'Já está ativo', p: [
-      'Você já tem um aviso vivo pra esse produto. Não precisa fazer nada.'] },
+      'Você já tem um aviso ativo pra esse produto. Não precisa fazer nada.'] },
 
     jadisponivel: { h: 'Boa notícia: já voltou', p: [
       'Esse produto está com preço no site agora, então não faz sentido esperar aviso.',
@@ -238,6 +257,45 @@
   }
   pinta(tela, extra);
   if (s === 'jaabaixo') resolveLoja(q.get('p'));
+
+  // Quem acabou de mandar o formulário chega aqui com um recado na memória desta aba
+  // (lembrarAviso, no prices-overlay.js): e-mail digitado, nome e endereço do projetor. Lê uma
+  // vez e apaga. O e-mail é texto que a pessoa escreveu: só entra na tela por textContent.
+  // Sem recado (link do e-mail, página recarregada), fica o texto de sempre.
+  // 'ativado', 'cancelado' e 'rearmado' vêm de um botão do e-mail, não do formulário.
+  function recadoDaAba() {
+    try {
+      var r = JSON.parse(sessionStorage.getItem('schard_aviso') || 'null');
+      sessionStorage.removeItem('schard_aviso');
+      return r && r.email && r.nome && /^[a-z0-9-]+$/.test(r.slug || '') ? r : null;
+    } catch (e) { return null; }
+  }
+  var recado = ['ativado', 'cancelado', 'rearmado'].indexOf(s) === -1 ? recadoDaAba() : null;
+  if (recado) {
+    var pag = 'projetor/' + recado.slug + '.html';
+    var formulario = pag + (recado.tipo === 'estoque' ? '#aviso' : '#alerta');   // chega com ele aberto
+    // um <p> feito de pedaços: texto solto ou { tag, txt, href }
+    var linha = function (partes) {
+      var p = document.createElement('p');
+      partes.forEach(function (x) {
+        if (typeof x === 'string') { p.appendChild(document.createTextNode(x)); return; }
+        var el = document.createElement(x.tag);
+        el.textContent = x.txt;
+        if (x.href) el.href = x.href;
+        p.appendChild(el);
+      });
+      return p;
+    };
+    if (s === 'inscrito') {
+      alvo.querySelector('p').insertAdjacentElement('afterend', linha([
+        'Foi pra ', { tag: 'strong', txt: recado.email }, ', sobre o ', { tag: 'strong', txt: recado.nome }, '.'
+      ]));
+      alvo.appendChild(linha(['Errou o e-mail? ', { tag: 'a', href: formulario, txt: 'Tentar de novo' }]));
+    } else {
+      alvo.appendChild(linha([{ tag: 'a', txt: 'Voltar pra página do ' + recado.nome,
+        href: s === 'emailinvalido' || s === 'alvoinvalido' ? formulario : pag }]));
+    }
+  }
 })();
 </script>
 </body>
