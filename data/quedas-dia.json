@@ -1,19 +1,59 @@
 {
   "data_coleta": "31/12",
-  "hora_coleta": "00:23",
+  "hora_coleta": "09:31",
   "data_ontem": "30/12",
   "data_hoje": "31/12",
-  "total_quedas": 1,
+  "total_quedas": 6,
   "quedas": [
     {
-      "marca": "Touyinger",
-      "modelo": "ET32",
-      "slug": "touyinger-et32",
-      "preco_atual": 770.61,
-      "preco_ontem": 770.68,
-      "delta": -0.07,
-      "delta_pct": -0.01,
-      "data_checagem": "2026-12-31 00:23"
+      "marca": "Thundeal",
+      "modelo": "TD80PRO",
+      "slug": "thundeal-td80pro",
+      "preco_atual": 614.82,
+      "preco_ontem": 817.23,
+      "delta": -202.41,
+      "delta_pct": -24.77,
+      "data_checagem": "2026-12-31 09:22"
+    },
+    {
+      "marca": "Magcubic",
+      "modelo": "HY450C",
+      "slug": "magcubic-hy450c",
+      "preco_atual": 863.88,
+      "preco_ontem": 919.08,
+      "delta": -55.2,
+      "delta_pct": -6.01,
+      "data_checagem": "2026-12-31 09:31"
+    },
+    {
+      "marca": "Magcubic",
+      "modelo": "HY450 MAX",
+      "slug": "magcubic-hy450-max",
+      "preco_atual": 1121.48,
+      "preco_ontem": 1188.0,
+      "delta": -66.52,
+      "delta_pct": -5.6,
+      "data_checagem": "2026-12-31 09:31"
+    },
+    {
+      "marca": "Magcubic",
+      "modelo": "HY310",
+      "slug": "magcubic-hy310",
+      "preco_atual": 407.55,
+      "preco_ontem": 426.55,
+      "delta": -19.0,
+      "delta_pct": -4.45,
+      "data_checagem": "2026-12-31 09:31"
+    },
+    {
+      "marca": "Magcubic",
+      "modelo": "X7",
+      "slug": "magcubic-x7",
+      "preco_atual": 983.48,
+      "preco_ontem": 1011.08,
+      "delta": -27.6,
+      "delta_pct": -2.73,
+      "data_checagem": "2026-12-31 09:31"
     }
   ]
 }
