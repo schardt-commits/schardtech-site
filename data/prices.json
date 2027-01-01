@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "atualizado_em": "2027-01-01 15:23:21",
+    "atualizado_em": "2027-01-01 16:18:36",
     "total_produtos": 55,
     "fonte": "revisar.xlsx + precos.db (historico)",
     "obs": "Gerado por exportador.py a partir de revisar.xlsx + precos.db",
@@ -262,8 +262,8 @@
       }
     ],
     "sem_estoque_auto": [
-      "Vevshao|V60",
-      "Magcubic|HY450"
+      "Magcubic|HY450",
+      "Vevshao|V60"
     ],
     "minimo_publicado": {
       "ok": true,
@@ -293,7 +293,7 @@
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Bettdow",
@@ -303,18 +303,18 @@
       "preco_max_historico": 1163.0,
       "historico_desde": "2026-05-09",
       "marketplace_vencedor": "mercado_livre",
-      "data_verificacao": "2027-01-01 15:11",
+      "data_verificacao": "2027-01-01 16:17",
       "marketplaces": {
         "mercado_livre": {
           "preco": 1163.0,
           "link": "https://meli.la/29PMqqc",
-          "data_checagem": "2027-01-01 15:11"
+          "data_checagem": "2027-01-01 16:17"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Bettdow",
@@ -335,13 +335,13 @@
         "mercado_livre": {
           "preco": 1551.0,
           "link": "https://meli.la/2v9K2MB",
-          "data_checagem": "2027-01-01 15:11"
+          "data_checagem": "2027-01-01 16:17"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Bettdow",
@@ -363,7 +363,7 @@
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Bettdow",
@@ -382,15 +382,18 @@
           "data_checagem": "2027-01-01 15:21"
         },
         "mercado_livre": {
-          "preco": 1659.0,
+          "preco": 1559.0,
           "link": "https://meli.la/2mCNeoD",
-          "data_checagem": "2027-01-01 15:11"
+          "data_checagem": "2027-01-01 16:17",
+          "cupom": "JO2022026241523",
+          "valor_cupom": 100.0,
+          "cupom_validade": "2027-01-24"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Bettdow",
@@ -412,7 +415,7 @@
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Bettdow",
@@ -433,13 +436,13 @@
         "mercado_livre": {
           "preco": 1159.0,
           "link": "https://meli.la/1eLDBTh",
-          "data_checagem": "2027-01-01 15:11"
+          "data_checagem": "2027-01-01 16:17"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Byintek",
@@ -474,7 +477,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Byintek",
@@ -496,7 +499,7 @@
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Byintek",
@@ -525,7 +528,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Byintek",
@@ -560,7 +563,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Byintek",
@@ -589,7 +592,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Dangbei",
@@ -618,7 +621,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Everycom",
@@ -647,7 +650,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Everycom",
@@ -676,7 +679,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "FlixTone",
@@ -705,7 +708,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Formovie",
@@ -734,7 +737,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Formovie",
@@ -763,7 +766,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Horlat",
@@ -792,7 +795,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Jenovox",
@@ -821,7 +824,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Magcubic",
@@ -843,7 +846,7 @@
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Magcubic",
@@ -865,7 +868,7 @@
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Magcubic",
@@ -875,7 +878,7 @@
       "preco_max_historico": 741.0,
       "historico_desde": "2026-07-03",
       "marketplace_vencedor": "mercado_livre",
-      "data_verificacao": "2027-01-01 15:11",
+      "data_verificacao": "2027-01-01 16:17",
       "marketplaces": {
         "shopee": {
           "preco": 735.08,
@@ -886,13 +889,13 @@
         "mercado_livre": {
           "preco": 701.0,
           "link": "https://meli.la/25hfTc9",
-          "data_checagem": "2027-01-01 15:11"
+          "data_checagem": "2027-01-01 16:17"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Magcubic",
@@ -914,7 +917,7 @@
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Magcubic",
@@ -935,13 +938,13 @@
         "mercado_livre": {
           "preco": 1152.0,
           "link": "https://meli.la/25N4vJz",
-          "data_checagem": "2027-01-01 15:11"
+          "data_checagem": "2027-01-01 16:17"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Magcubic",
@@ -963,7 +966,7 @@
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Thundeal",
@@ -992,7 +995,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Thundeal",
@@ -1021,7 +1024,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Thundeal",
@@ -1050,7 +1053,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Thundeal",
@@ -1079,7 +1082,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Thundeal",
@@ -1108,7 +1111,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Touyinger",
@@ -1137,7 +1140,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Touyinger",
@@ -1166,7 +1169,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Touyinger",
@@ -1195,7 +1198,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Vevshao",
@@ -1230,7 +1233,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Voxflix",
@@ -1259,7 +1262,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Wanbo",
@@ -1269,18 +1272,18 @@
       "preco_max_historico": 2199.0,
       "historico_desde": "2026-05-09",
       "marketplace_vencedor": "mercado_livre",
-      "data_verificacao": "2027-01-01 15:11",
+      "data_verificacao": "2027-01-01 16:17",
       "marketplaces": {
         "mercado_livre": {
           "preco": 2058.0,
           "link": "https://meli.la/2FMhx7f",
-          "data_checagem": "2027-01-01 15:11"
+          "data_checagem": "2027-01-01 16:17"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Wanbo",
@@ -1301,13 +1304,13 @@
         "mercado_livre": {
           "preco": 2549.0,
           "link": "https://meli.la/1ywAF3b",
-          "data_checagem": "2027-01-01 15:11"
+          "data_checagem": "2027-01-01 16:17"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Everycom",
@@ -1329,7 +1332,7 @@
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Vevshao",
@@ -1364,7 +1367,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Bettdow",
@@ -1386,7 +1389,7 @@
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Byintek",
@@ -1421,7 +1424,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Progaga",
@@ -1450,7 +1453,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "FlixTone",
@@ -1479,7 +1482,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Thundeal",
@@ -1508,7 +1511,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Magcubic",
@@ -1530,7 +1533,7 @@
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Bettdow",
@@ -1540,7 +1543,7 @@
       "preco_max_historico": 619.16,
       "historico_desde": "2026-07-19",
       "marketplace_vencedor": "mercado_livre",
-      "data_verificacao": "2027-01-01 15:11",
+      "data_verificacao": "2027-01-01 16:17",
       "marketplaces": {
         "shopee": {
           "preco": 495.88,
@@ -1551,13 +1554,13 @@
         "mercado_livre": {
           "preco": 399.0,
           "link": "https://meli.la/2ZnGaDJ",
-          "data_checagem": "2027-01-01 15:11"
+          "data_checagem": "2027-01-01 16:17"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Magcubic",
@@ -1578,13 +1581,13 @@
         "mercado_livre": {
           "preco": 1202.0,
           "link": "https://meli.la/1GnKusK",
-          "data_checagem": "2027-01-01 15:11"
+          "data_checagem": "2027-01-01 16:17"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Progaga",
@@ -1613,7 +1616,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "XGODY",
@@ -1648,7 +1651,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Byintek",
@@ -1683,7 +1686,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Byintek",
@@ -1718,7 +1721,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Thundeal",
@@ -1747,7 +1750,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Everycom",
@@ -1776,7 +1779,7 @@
       "frete_br": "sim",
       "icms": "não",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     },
     {
       "marca": "Bettdow",
@@ -1795,15 +1798,18 @@
           "data_checagem": "2027-01-01 15:21"
         },
         "mercado_livre": {
-          "preco": 1759.0,
+          "preco": 1659.0,
           "link": "https://meli.la/2kMdZFf",
-          "data_checagem": "2027-01-01 15:11"
+          "data_checagem": "2027-01-01 16:17",
+          "cupom": "AD2022026548954",
+          "valor_cupom": 100.0,
+          "cupom_validade": "2027-01-24"
         }
       },
       "frete_br": "sim",
       "icms": "?",
       "status": "nacional",
-      "ultima_atualizacao": "2027-01-01 15:23"
+      "ultima_atualizacao": "2027-01-01 16:18"
     }
   ]
 }
