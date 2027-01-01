@@ -366,7 +366,7 @@
     return { ok: true, causa: '', centavos: centavos };
   }
 
-  function injetarAlertaPreco(card, precoReais, linkLoja, velho) {   // velho: ver precoVelho()
+  function injetarAlertaPreco(card, precoReais, linkLoja, velho, cupom) {   // velho: ver precoVelho(); cupom: frase do cupomDoML
     if (!card) return;
     // Exclusão mútua com o irmão, nos DOIS sentidos, e idempotência.
     // Duas chamadas separadas de propósito, não um seletor com vírgula: o DOM
@@ -522,7 +522,7 @@
                     precoBrCentavosAlerta(precoCent) + '. Confere se não sobrou um zero.',
       jaabaixo: (velho ? 'O último preço lido' : 'O preço de hoje') + ' já é R$ ' + precoBrCentavosAlerta(precoCent) +
                 (velho === 'cupom' ? ', mas foi com um cupom que venceu. Confira na loja ou espere a próxima leitura.'
-                  : ', esse valor ou menos. Não tem o que esperar, dá pra comprar agora.')
+                  : ', esse valor ou menos. Não tem o que esperar, dá pra comprar agora.' + (cupom || ''))
     };
 
     function revisar() {
@@ -1237,7 +1237,7 @@
       var mk = (live.marketplaces || {})[venc] || (live.marketplaces || {}).mercado_livre || {};
       // Sem bail em !mk.link, ao contrário dos irmãos de compra: aqui o link é
       // só o "ver na loja" do estado jaabaixo, não a razão do bloco existir.
-      injetarAlertaPreco(card, live.preco_atual, mk.link || '', precoVelho(live));
+      injetarAlertaPreco(card, live.preco_atual, mk.link || '', precoVelho(live), cupomDoML(live, ' Cupom ', ', cole na hora de pagar.'));
       historicoDesde = live.historico_desde || '';
       menorDoHistorico();
     } catch (e) { /* nunca derrubar os outros patches */ }
