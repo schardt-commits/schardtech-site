@@ -238,8 +238,12 @@
           if (String(it.marca).trim() + '|' + String(it.modelo).trim() !== chave) continue;
           var mk = (it.marketplaces || {})[it.marketplace_vencedor] || {};
           if (!mk.link || !it.preco_atual) return;
+          // o anúncio do Mercado Livre não mostra o código do cupom (dia de Brasília, como no UI2.cupomVivo)
+          var hj = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10);
+          var cup = it.marketplace_vencedor === 'mercado_livre' && mk.cupom && !(mk.cupom_validade && mk.cupom_validade < hj)
+            ? ' com o cupom ' + esc(mk.cupom) + ' (cole na hora de pagar)' : '';
           alvoEl.innerHTML = 'Está R$ ' +
-            Math.round(it.preco_atual).toLocaleString('pt-BR') + '. ' +
+            Math.round(it.preco_atual).toLocaleString('pt-BR') + cup + '. ' +
             '<a href="' + esc(mk.link) + '" target="_blank" rel="noopener nofollow sponsored">' +
             'Ver na loja</a>';
           return;

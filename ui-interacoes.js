@@ -106,12 +106,21 @@
     var dia = String((p && p.data_verificacao) || '').slice(0, 10);
     return dia && dia < hojeIso() ? fmtData(dia) : '';
   }
-  /* cupom com validade vencida não renderiza (regra Ali-only fica na página:
-     só chamar isto quando o marketplace vencedor é aliexpress). O dia do AliExpress vira às
-     5 da manhã daqui (meia-noite de lá, UTC-8): até essa hora o cupom de ontem ainda
-     funciona, e o preço lido de madrugada ainda vem com ele. */
-  function cupomVivo(cod, validade) {
-    return !!cod && !(validade && validade < new Date(Date.now() - 8 * 36e5).toISOString().slice(0, 10));
+  /* cupom com validade vencida não renderiza. O dia do AliExpress vira às 5 da manhã daqui
+     (meia-noite de lá, UTC-8): até essa hora o cupom de ontem ainda funciona, e o preço lido
+     de madrugada ainda vem com ele. O do Mercado Livre (loja 'ml') vira à meia-noite de Brasília
+     (UTC-3), em qualquer fuso do aparelho. */
+  function ehML(loja) { return loja === 'ml' || loja === 'mercado_livre'; }
+  function cupomVivo(cod, validade, loja) {
+    return !!cod && !(validade && validade < new Date(Date.now() - (ehML(loja) ? 3 : 8) * 36e5).toISOString().slice(0, 10));
+  }
+  /* Cupom do Mercado Livre (01/01/2027) ou null. O código é digitado na hora de pagar e não
+     aparece no anúncio: quem mostra o preço do botão do Mercado Livre mostra o código junto,
+     mesmo com outra loja ganhando. Sem ele aquele preço não existe. */
+  function cupomML(p) {
+    var mks = (p && p.preco_atual != null && p.marketplaces) || {}, mk = mks.ml || mks.mercado_livre || {};
+    return mk.preco != null && cupomVivo(mk.cupom, mk.cupom_validade, 'ml')
+      ? { codigo: mk.cupom, validade: mk.cupom_validade || null, desconto: mk.valor_cupom > 0 ? mk.valor_cupom : null } : null;
   }
 
   /* ============================================================
@@ -165,8 +174,9 @@
   }
 
   /* ---------- condição do preço publicado ----------
-     O preço do AliExpress já vem com o cupom descontado e o da Shopee é o do Pix: quem
-     mostra o preço diz isso do lado. loja vazia = a loja que está ganhando.
+     O preço do AliExpress já vem com o cupom descontado, o do Mercado Livre também (quando a
+     loja passou um código) e o da Shopee é o do Pix: quem mostra o preço diz isso do lado.
+     loja vazia = a loja que está ganhando.
      tipo: cupom (cupom da loja) | cupom_ali (só o cupom do próprio AliExpress) | pix |
      cupom_venceu (das 5 da manhã até a leitura seguinte o preço ainda é o de quando o
      cupom valia, e na loja já está mais caro; com dois cupons, basta um ter vencido, e o que
@@ -183,8 +193,8 @@
     if (mk.preco == null) return r;
     if (loja === 'shopee') {
       r.tipo = 'pix'; r.curto = 'no Pix'; r.frase = 'no Pix';
-    } else if (loja === 'aliexpress') {
-      if (cupomVivo(mk.cupom, mk.cupom_validade)) {
+    } else if (loja === 'aliexpress' || ehML(loja)) {
+      if (cupomVivo(mk.cupom, mk.cupom_validade, loja)) {
         r.tipo = 'cupom'; r.codigo = mk.cupom;
         r.desconto = mk.valor_cupom > 0 ? mk.valor_cupom : null;
       }
@@ -637,11 +647,11 @@
       var b = ev.target.closest ? ev.target.closest('.cupom-chip[data-cod]') : null;
       if (!b || b.hasAttribute('data-copiado') || !navigator.clipboard) return;
       var cod = b.getAttribute('data-cod');
-      var orig = b.textContent;
+      var orig = b.innerHTML;
       b.setAttribute('data-copiado', '');   // o 2º toque guardava "copiado!" como se fosse o código
       navigator.clipboard.writeText(cod).then(function () {
         b.textContent = 'copiado!';
-        setTimeout(function () { b.textContent = orig; b.removeAttribute('data-copiado'); }, 1500);
+        setTimeout(function () { b.innerHTML = orig; b.removeAttribute('data-copiado'); }, 1500);
         try {
           if (typeof gtag === 'function') {
             gtag('event', 'copy_coupon', {
@@ -1023,7 +1033,7 @@
     norm: norm, esc: esc, fmtBRL: fmtBRL, fmtData: fmtData,
     chaveNome: chaveNome, nomeLoja: nomeLoja, ytId: ytId,
     emMenorHistorico: emMenorHistorico, posRegua: posRegua,
-    cupomVivo: cupomVivo, hojeIso: hojeIso, lidoEm: lidoEm, getQuedas: getQuedas,
+    cupomVivo: cupomVivo, cupomML: cupomML, hojeIso: hojeIso, lidoEm: lidoEm, getQuedas: getQuedas,
     chaveBusca: chaveBusca, termosBusca: termosBusca, combina: combina,
     situacao: situacao, condicaoPreco: condicaoPreco, luz: luz, slugDe: slugDe, paginaDe: paginaDe,
     janelaAberta: janelaAberta, janelaFechada: janelaFechada,

@@ -255,6 +255,7 @@ nav.principal a.atual { color: var(--txt); }
 .cupom-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
 .cupom-chip { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--num); background: rgba(91, 200, 238, 0.22); border: 1px dashed rgba(91, 200, 238, 0.55); border-radius: 6px; padding: 6px 10px; cursor: pointer; transition: background 150ms; }
 .cupom-chip:hover { background: rgba(91, 200, 238, 0.32); }
+.cupom-chip span { text-transform: none; }   /* o código com as letras que a loja passou */
 
 /* ---------- comparativo mini ---------- */
 .vs-painel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px; margin-top: 28px; }

@@ -242,7 +242,7 @@
     .qp-coupons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .qp-coupon { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 5px 5px 5px 12px; border-radius: 6px; border: 1px dashed rgba(91, 200, 238, 0.55); background: rgba(91, 200, 238, 0.10); font-family: var(--mono); font-size: 12px; }
     .qp-coupon-label { color: var(--txt-2); }
-    .qp-coupon-code { font-weight: 700; color: var(--num); letter-spacing: 0.05em; text-transform: uppercase; }
+    .qp-coupon-code { font-weight: 700; color: var(--num); letter-spacing: 0.05em; }
     .qp-coupon-copy { min-height: 40px; margin-left: auto; padding: 3px 12px; border-radius: 4px; border: 1px solid var(--brand-borda); background: transparent; color: var(--brand); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: background 150ms, color 150ms, border-color 150ms; }
     .qp-coupon-copy:hover { background: var(--brand-dim); }
     .qp-coupon-copy.copied { color: var(--win); border-color: var(--win); }
@@ -1379,23 +1379,28 @@
         ['shopee', 'Shopee',        canal(p.shopee_url, mkts.shopee)],
         ['amazon', 'Amazon',        canal(p.amazon_url, mkts.amazon)]
       ].forEach(([cls, nome, c]) => {
-        if (c) storesData.push({ preco: c.preco, html: `<a href="${escAttr(c.url)}" target="_blank" rel="sponsored noopener" class="qp-store-btn ${cls}">${nome}${btnPreco(c.preco)}</a>` });
+        const cd = cls === 'ml' && c && isFinite(c.preco) && window.UI2 && UI2.condicaoPreco ? UI2.condicaoPreco(p, 'ml').curto : '';
+        if (c) storesData.push({ preco: c.preco, html: `<a href="${escAttr(c.url)}" target="_blank" rel="sponsored noopener" class="qp-store-btn ${cls}">${nome}${btnPreco(c.preco)}${cd ? ' ' + escAttr(cd).replace(/ /g, '&nbsp;') : ''}</a>` });
       });
       storesData.sort((a, b) => a.preco - b.preco);
       const stores = storesData.map(s => s.html);
 
-      // Cupom só vivo (validade do prices.json); o mergeOverlay já garante Ali-only
+      // Cupom só vivo (validade do prices.json). Os do Ali o mergeOverlay só traz quando ele ganha
       const ali = mkts.aliexpress || {};
       const coupons = [];
       if (cupomVivoQp(p.ali_cupom_loja,  ali.cupom_validade))            coupons.push({ label: 'Cupom loja AliExpress',      code: p.ali_cupom_loja });
       if (cupomVivoQp(p.ali_cupom_promo, ali.cupom_plataforma_validade)) coupons.push({ label: 'Cupom promoção AliExpress',  code: p.ali_cupom_promo });
+      const doisDoAli = coupons.length >= 2;
+      // O do Mercado Livre entra sempre: o botão dele mostra o preço já com o cupom
+      const cml = (window.UI2 && typeof UI2.cupomML === 'function') ? UI2.cupomML(p) : null;
+      if (cml) coupons.push({ label: 'Cupom do Mercado Livre, cole na hora de pagar', code: cml.codigo });
       const couponsHtml = coupons.length
         ? `<div class="qp-coupons">${coupons.map(c =>
             `<div class="qp-coupon">
               <span class="qp-coupon-label">${escAttr(c.label)}:</span>
               <span class="qp-coupon-code">${escAttr(c.code)}</span>
               <button class="qp-coupon-copy" data-code="${escAttr(c.code)}">Copiar</button>
-            </div>`).join('')}</div>${coupons.length >= 2 ? `<p class="qp-coupon-note">Use os 2 cupons para o desconto máximo.</p>` : ''}`
+            </div>`).join('')}</div>${doisDoAli ? `<p class="qp-coupon-note">Use os 2 cupons do AliExpress juntos para o desconto máximo.</p>` : ''}`
         : '';
 
       // thumb do review vira a capa do card (padrão dos slots do comparativo);

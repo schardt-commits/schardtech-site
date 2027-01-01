@@ -273,6 +273,9 @@
     .cp-slot-preco { min-width: 0; font-size: 12px; line-height: 1.35; color: var(--txt-2); }
     .cp-slot-preco b { display: block; font-family: var(--mono); font-size: 19px; line-height: 1.25; color: var(--txt); white-space: nowrap; }
     .cp-slot-compra .cp-store-btn { flex-shrink: 0; }
+    .cp-slot-compra.com-codigo { flex-wrap: wrap; row-gap: 6px; }
+    .cp-slot-compra.com-codigo .cp-slot-preco { flex: 1; }
+    .cp-slot-compra.com-codigo small { flex: 0 0 100%; font-size: 12px; color: var(--txt-2); }
     .cp-slot-sit { font-size: 14px; font-weight: 600; color: var(--txt-2); }
 
     /* badge VS entre slots preenchidos */
@@ -809,7 +812,7 @@
     .cp-store-name { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: 1; }
     .cp-ext-icon { flex-shrink: 0; opacity: 0.65; transition: transform 150ms, opacity 150ms; }
     .cp-store-btn:hover .cp-ext-icon { transform: translate(2px, -2px); opacity: 1; }
-    /* cupom (Ali-only): chip tracejado ciano do v2 */
+    /* cupom (AliExpress e Mercado Livre): chip tracejado ciano do v2. Letra do código como ela é */
     .cp-cupom {
       display: flex;
       align-items: center;
@@ -822,7 +825,7 @@
       margin-top: 8px;
     }
     .cp-cupom-label { font-size: 12px; color: var(--txt-2); margin-bottom: 2px; }
-    .cp-cupom-code { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--num); letter-spacing: 0.05em; text-transform: uppercase; }
+    .cp-cupom-code { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--num); letter-spacing: 0.05em; }
     .cp-cupom-copy {
       background: none;
       border: 1px solid var(--brand-borda);
@@ -1407,6 +1410,7 @@
       combina: (p, q) => (p.marca + ' ' + p.modelo).toLowerCase().includes(String(q).toLowerCase()),
       situacao: p => ({ tipo: p.preco_atual != null ? 'a_venda' : 'sem_leitura', curto: '', frase: '' }),
       condicaoPreco: () => ({ tipo: '', curto: '', frase: '' }),
+      cupomML: () => null,
       lidoEm: () => '?',   // sem a regra não dá pra dizer "hoje": a frase do placar sai sem o preço
       slugDe: p => p.slug || '',
       paginaDe: p => p.slug || '',
@@ -2171,9 +2175,9 @@
 
         if (row.type === 'preco') {
           html += `<tr class="cp-tr cp-tr-preco"><td class="cp-td-label">Preço</td>${row.projs.map(p => {
-            const s = situacao(p), cond = UI.condicaoPreco(p).curto;
+            const s = situacao(p), cond = UI.condicaoPreco(p).curto, cod = codigoDoML(p), meio = Math.ceil(cod.length / 2);
             if (s.tipo !== 'a_venda') return `<td class="cp-td-val"><span class="cp-td-sit">${s.tabela || s.curto || '—'}</span></td>`;
-            return `<td class="cp-td-val cp-pcard"><b>${fmtPrice(p.preco_atual)}</b>${cond ? `<small class="cp-td-nota">${cond}</small>` : ''}${botaoComprar(p)}<span hidden><span class="cp-pcard-brand">${escAttr(p.marca)}</span><span class="cp-pcard-model">${escAttr(p.modelo)}</span></span></td>`;
+            return `<td class="cp-td-val cp-pcard"><b>${fmtPrice(p.preco_atual)}</b>${cond ? `<small class="cp-td-nota">${cond}</small>` : ''}${cod ? `<small class="cp-td-nota">${escAttr(cod.slice(0, meio))}<wbr>${escAttr(cod.slice(meio))}</small>` : ''}${botaoComprar(p)}<span hidden><span class="cp-pcard-brand">${escAttr(p.marca)}</span><span class="cp-pcard-model">${escAttr(p.modelo)}</span></span></td>`;
           }).join('')}</tr>`;
           return;
         }
@@ -2366,6 +2370,9 @@
           const ali = mk.aliexpress || {};
           if (cupomVivo(p.ali_cupom_loja,  ali.cupom_validade))            cupons.push({label:'Cupom loja AliExpress', code:p.ali_cupom_loja});
           if (cupomVivo(p.ali_cupom_promo, ali.cupom_plataforma_validade)) cupons.push({label:'Cupom promoção',        code:p.ali_cupom_promo});
+          // o preço daqui é o da loja que ganha: o do Mercado Livre só entra quando é ele
+          const cml = p.marketplace_vencedor === 'ml' ? UI.cupomML(p) : null;
+          if (cml) cupons.push({label:'Cupom do Mercado Livre, cole na hora de pagar', code:cml.codigo});
         }
 
         const nameBlock = urlPagina(p)
@@ -2400,6 +2407,11 @@
     /* ═══════════════════════════════════════════
        SLOTS
     ═══════════════════════════════════════════ */
+    /* o anúncio do Mercado Livre não mostra o código do cupom: botão que leva direto pra lá escreve ele */
+    function codigoDoML(p) {
+      const c = p.marketplace_vencedor === 'ml' ? UI.cupomML(p) : null;
+      return c ? c.codigo : '';
+    }
     /* preço de hoje com a condição do lado e o botão da loja; quem não está à venda leva o motivo */
     function compraDoCartao(p) {
       if (esperaPreco) return '<div class="cp-slot-compra"></div>';   // guarda o lugar do preço
@@ -2407,7 +2419,8 @@
       if (s.tipo !== 'a_venda') return s.frase ? `<div class="cp-slot-compra"><span class="cp-slot-sit">${s.frase}</span></div>` : '';
       const mk = fmtMarketplaceLabel(p.marketplace_vencedor);
       const onde = [UI.condicaoPreco(p).curto, mk ? `${mk.prep} ${mk.label}` : ''].filter(Boolean).join(', ');
-      return `<div class="cp-slot-compra"><span class="cp-slot-preco"><b>${fmtPrice(p.preco_atual)}</b> ${onde}</span>${botaoComprar(p)}</div>`;
+      const cod = codigoDoML(p);   // em linha própria: do lado do preço as 15 letras encostam no botão em 360 px
+      return `<div class="cp-slot-compra${cod ? ' com-codigo' : ''}"><span class="cp-slot-preco"><b>${fmtPrice(p.preco_atual)}</b> ${onde}</span>${botaoComprar(p)}${cod ? `<small>cupom ${escAttr(cod)}</small>` : ''}</div>`;
     }
 
     function renderSlots() {

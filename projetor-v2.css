@@ -87,11 +87,11 @@
   background: var(--win); color: #08120C; line-height: 1.5;
 }
 
-/* cupom vivo (renderizado pelo projetor-page.js, Ali-only) */
+/* cupom vivo (renderizado pelo projetor-page.js: AliExpress e Mercado Livre) */
 #projCupomSlot { margin-top: 12px; }
 #projCupomSlot:empty { margin-top: 0; }
 .proj-coupon { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; background: rgba(91, 200, 238, 0.10); border: 1px dashed rgba(91, 200, 238, 0.55); border-radius: 6px; font-size: 12.5px; color: var(--txt-2); }
-.proj-coupon code { font-family: var(--mono); font-weight: 700; font-size: 13px; color: var(--num); letter-spacing: 0.06em; text-transform: uppercase; }
+.proj-coupon code { font-family: var(--mono); font-weight: 700; font-size: 13px; color: var(--num); letter-spacing: 0.06em; }
 .proj-coupon-val { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--txt-2); margin-top: 2px; }
 .proj-coupon-val.hoje { color: var(--alerta); font-weight: 600; }
 .copy-btn { flex-shrink: 0; padding: 6px 12px; border-radius: 4px; border: 1px solid var(--brand-borda); background: transparent; color: var(--brand); font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: background 150ms; }
@@ -299,6 +299,7 @@
 
 /* "com cupom" / "no Pix" encostado no preço de cada loja */
 .proj-store-btn .store-cond { margin: 0 -4px 0 auto; font-size: 12px; font-weight: 500; line-height: 1.15; text-align: right; }
+.proj-store-btn.store-ml .store-name { white-space: nowrap; }   /* em 360 quem quebra é o "com cupom", e o botão fica do tamanho dos outros */
 .proj-cta-buy h4 small { font-family: Inter, Arial, sans-serif; font-size: 12.5px; font-weight: 500; color: var(--txt-2); }
 
 /* Não dá pra comprar (sem estoque, retirado, só importado). Amarelo é só pra compra: o botão
@@ -331,6 +332,11 @@
 .proj-coupon-val { margin: 0; font-family: Inter, Arial, sans-serif; font-size: 12px; }
 /* largura fixa: "Copiado!" é mais largo que "Copiar" e jogava o botão pra linha de baixo em 360 */
 .proj-coupon .copy-btn { margin-left: auto; width: 74px; min-height: 40px; padding: 6px 0; font-size: 12px; }
+/* o do Mercado Livre é digitado na hora de pagar: leva o nome da loja em cima e o que fazer embaixo */
+.proj-coupon.de-ml { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 9px 4px 9px 14px; }
+.proj-coupon.de-ml .cup-rot { display: block; }
+.proj-coupon.de-ml .proj-coupon-val { padding-right: 10px; }
+.proj-coupon.de-ml small { grid-column: 1 / -1; font-size: 12px; }
 .proj-ajuda-cupom { font-size: 13px; line-height: 1.5; color: var(--txt-2); }
 .proj-ajuda-cupom summary { padding: 11px 0; color: var(--brand); cursor: pointer; }
 .proj-ajuda-cupom ul { padding-left: 18px; }
@@ -349,6 +355,9 @@
 .proj-price-card:not(.pronto):not(:has(#projStoreBtns[style*="none"])) .pj-price-body::after { content: ''; display: block; height: 79px; }
 .proj-price-card:not(.pronto):has(#projStoreBtns > .store-ali:first-child > .store-cond) #projCupomSlot { margin-top: 12px; min-height: 48px; }
 .proj-price-card:not(.pronto):has(#projStoreBtns > .store-ali:first-child > .store-cond):has(#projPrecoCond[data-cupons="2"]) #projCupomSlot { min-height: 104px; }
+.proj-price-card:not(.pronto):has(#projStoreBtns > .store-ml > .store-cond) #projCupomSlot { margin-top: 12px; min-height: 99px; }
+.proj-price-card:not(.pronto):has(#projStoreBtns > .store-ali:first-child > .store-cond):has(#projStoreBtns > .store-ml > .store-cond) #projCupomSlot { min-height: 155px; }
+.proj-price-card:not(.pronto):has(#projStoreBtns > .store-ali:first-child > .store-cond):has(#projStoreBtns > .store-ml > .store-cond):has(#projPrecoCond[data-cupons="2"]) #projCupomSlot { min-height: 211px; }
 .proj-hero:not(:has(.proj-price-cents)) .proj-badges:empty, .proj-hero:has(.proj-importado) .proj-badges:empty { display: flex; min-height: 28px; }
 
 @media (max-width: 700px) {

@@ -277,6 +277,7 @@
       paginaDe: function (p) { return p.slug || ''; },
       slugDe: function (p) { return p.slug || p.modelo; },
       condicaoPreco: function () { return { curto: '' }; },
+      cupomML: function () { return null; },
       situacao: function () { return { curto: '' }; },
       lidoEm: function () { return ''; },
       atualiza: function () { location.reload(); }
@@ -561,18 +562,18 @@
                 '<div class="r-fill" data-w="' + pos + '"></div><div class="r-dot" data-x="' + pos + '"></div></div>' +
                 '<div class="regua-labels"><span class="min">mín ' + U.fmtBRL(p.preco_min_historico) + '</span><span>máx ' + U.fmtBRL(p.preco_max_historico) + '</span></div></div>';
             }
-            /* cupom é Ali-only: só quando o botão manda pro AliExpress.
+            /* cupom: só o da loja pra onde o botão manda (AliExpress ou Mercado Livre).
                Validade vencida = código não renderiza. */
+            var chips = [], cml = venc === 'ml' ? U.cupomML(p) : null;
             if (venc === 'aliexpress' && p.marketplaces && p.marketplaces.aliexpress) {
               var ali = p.marketplaces.aliexpress;
-              var chips = [];
               if (U.cupomVivo(ali.cupom, ali.cupom_validade)) chips.push(ali.cupom);
               if (U.cupomVivo(ali.cupom_plataforma, ali.cupom_plataforma_validade)) chips.push(ali.cupom_plataforma);
-              if (chips.length) {
-                c += '<div class="cupom-row">' + chips.map(function (cod) {
-                  return '<button type="button" class="cupom-chip" data-cod="' + U.esc(cod) + '" data-slug="' + U.esc(p.slug || '') + '" data-source="home_destaques" title="clique para copiar">cupom ' + U.esc(cod) + '</button>';
-                }).join('') + '</div>';
-              }
+            } else if (cml) chips.push(cml.codigo);
+            if (chips.length) {
+              c += '<div class="cupom-row">' + chips.map(function (cod) {
+                return '<button type="button" class="cupom-chip" data-cod="' + U.esc(cod) + '" data-slug="' + U.esc(p.slug || '') + '" data-source="home_destaques" title="clique para copiar">cupom <span>' + U.esc(cod) + '</span></button>';
+              }).join('') + '</div>';
             }
             if (mk.link) c += '<a class="btn-loja" href="' + U.esc(mk.link) + '" target="_blank" rel="sponsored noopener">' + U.esc(U.nomeLoja(venc)) + ' &middot; ' + U.fmtBRL(p.preco_atual) + '</a>';
             c += '</div></article>';

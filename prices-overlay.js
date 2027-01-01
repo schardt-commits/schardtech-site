@@ -1020,12 +1020,12 @@
       break;
     }
 
-    // Cupom: em pagina de vencedor != Ali e SEM cupom proprio, limpa o slot pra nao exibir
+    // Cupom: em pagina de vencedor != Ali e SEM cupom do Mercado Livre, limpa o slot pra nao exibir
     // o cupom Ali estatico/legado (levaria ao caminho mais caro). mergeOverlay ja zerou os
     // cupons Ali injetados via JS; isto mata so o fallback SSR baked na pagina.
     if (live && live.marketplace_vencedor && live.marketplace_vencedor !== 'aliexpress') {
-      const wmk = (live.marketplaces || {})[live.marketplace_vencedor] || {};
-      if (!wmk.cupom) {
+      const ml = (live.marketplaces || {}).mercado_livre || {};
+      if (!ml.cupom) {
         const cslot = document.getElementById('projCupomSlot');
         if (cslot) cslot.innerHTML = '';
       }
@@ -1097,6 +1097,11 @@
   function condicaoCurta(p) {
     return window.UI2 && UI2.condicaoPreco ? UI2.condicaoPreco(p).curto : '';
   }
+  // o anúncio do Mercado Livre não mostra o código: atalho que leva direto pra lá escreve ele
+  function cupomDoML(p, antes, depois) {
+    const c = p.marketplace_vencedor === 'mercado_livre' && window.UI2 && UI2.cupomML ? UI2.cupomML(p) : null;
+    return c ? antes + UI2.esc(c.codigo) + depois : '';
+  }
 
   /* O preço publicado pode não ser o que a loja cobra agora: 'cupom' = foi lido com um cupom que já
      venceu; '30/12' = foi lido outro dia; '' = é de hoje. Fora do '', nenhum texto diz "hoje". */
@@ -1134,7 +1139,7 @@
       : 'Melhor preço ' + (precoVelho(live) ? 'na última leitura, ' : 'de hoje ') + loja + ', testado no canal.';
     a.innerHTML = '<h4 style="color:var(--accent)">Comprar agora · ' + preco +
       (curto ? ' <small>' + curto + '</small>' : '') + '</h4>' +
-      '<p>' + pitch + '</p>';
+      '<p>' + pitch + cupomDoML(live, ' Cupom ', ', cole na hora de pagar.') + '</p>';
     ctaFinal.insertBefore(a, ctaFinal.firstChild);
   }
 
@@ -1169,6 +1174,7 @@
         '.proj-mobile-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:900;background:rgba(9,12,17,0.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line,#1F2A3C);padding:12px 16px;align-items:center;justify-content:space-between;gap:12px}' +
         '.proj-mobile-bar .preco-min{font-family:var(--mono,monospace);font-size:12px;font-weight:600;color:var(--txt-2,#8D9CB2);text-transform:uppercase;letter-spacing:-0.02em;line-height:1.3;white-space:nowrap}' +
         '.proj-mobile-bar .preco-val{font-family:var(--mono,monospace);font-size:19px;font-weight:700;color:var(--brand,#5BC8EE);line-height:1.1;margin-top:3px;white-space:nowrap}' +
+        '.proj-mobile-bar .preco-cod{font-size:12px;line-height:1.3;color:var(--txt-2,#8D9CB2);white-space:nowrap}' +
         '.proj-mobile-bar .preco-val small{margin-left:-4px;font-family:Inter,sans-serif;font-size:12px;font-weight:500;color:var(--txt-2,#8D9CB2)}' +
         '.proj-mobile-bar a.proj-mobile-cta{flex:1;max-width:220px;display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 8px;text-align:center;text-decoration:none;line-height:1.2;background:var(--cta,#FFB92E);color:#14100A;font-family:var(--display,sans-serif);font-weight:700;font-size:14px;border-radius:var(--radius,8px);transition:transform 100ms,filter 100ms}' +
         '.proj-mobile-bar a.proj-mobile-cta:hover{filter:brightness(1.08)}' +
@@ -1186,7 +1192,8 @@
         velho ? 'Preço em ' + velho : 'Melhor preço hoje';
       const curto = condicaoCurta(live);
       info.innerHTML = '<div class="preco-min">' + rotulo + '</div><div class="preco-val">R$ ' +
-        Math.round(live.preco_atual).toLocaleString('pt-BR') + (curto ? ' <small>' + curto + '</small>' : '') + '</div>';
+        Math.round(live.preco_atual).toLocaleString('pt-BR') + (curto ? ' <small>' + curto + '</small>' : '') + '</div>' +
+        cupomDoML(live, '<div class="preco-cod">cupom ', '</div>');
       const a = document.createElement('a');
       a.className = 'proj-mobile-cta';
       a.href = mk.link;

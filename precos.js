@@ -246,8 +246,8 @@
         offerLink: offerLink, offerLabel: offerLabel,
         cond: cond.tipo || '', cupomLojaTira: cond.desconto || null,
         cupomLoja: String(cond.codigo || '').trim(), cupomPlat: String(cond.plataforma || '').trim(),
-        cupomLojaVal: venc === 'aliexpress' ? (mk.cupom_validade || null) : null,
-        cupomLojaMin: venc === 'aliexpress' ? (mk.cupom_minimo || null) : null,
+        cupomLojaVal: mk.cupom_validade || null,
+        cupomLojaMin: mk.cupom_minimo || null,
         cupomPlatVal: venc === 'aliexpress' ? (mk.cupom_plataforma_validade || null) : null,
         cupomPlatMin: venc === 'aliexpress' ? (mk.cupom_plataforma_minimo || null) : null
       };

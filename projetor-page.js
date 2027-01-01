@@ -162,8 +162,8 @@
         var btns = [];
         function btn(href, klass, inner, preco, loja) {
           var precoStr = preco ? 'R$ ' + Math.round(preco).toLocaleString('pt-BR') : 'Ver preço';
-          // "com cupom" / "no Pix" do lado do preço de CADA loja: na que perde também, mas
-          // sem o código dela (levaria a pessoa pro caminho mais caro)
+          // "com cupom" / "no Pix" do lado do preço de CADA loja: na que perde também, mas o
+          // código do AliExpress só sai quando ele ganha (o do Mercado Livre sai sempre)
           var curto = preco ? condicao(loja).curto : '';
           return '<a href="' + href + '" target="_blank" rel="noopener nofollow sponsored" class="proj-store-btn ' + klass + '">' +
                  '<span class="store-name">' + inner + '</span>' +
@@ -215,8 +215,8 @@
           return !!cod && !(validade && validade < hojeIso);
         }
 
-        // Cupons: loja + plataforma (os dois que aparecem no anúncio)
-        var venc = mkts[p.marketplace_vencedor] || {};
+        // Cupons: loja + plataforma (os dois que aparecem no anúncio do AliExpress)
+        var venc = p.marketplace_vencedor === 'aliexpress' && mkts.aliexpress || {};
         var cupons = [];
         // Sem fallback estático (p.ali_cupom_loja): cupom exibido vem SÓ do dado
         // vivo do checker. Fallback antigo ressuscitava código morto (aud. 11/06).
@@ -224,6 +224,12 @@
           meta: cupomMeta(venc.cupom_validade)});
         if (cupomVale(venc.cupom_plataforma, venc.cupom_plataforma_validade)) cupons.push({rotulo: 'Cupom ' + mkLabel(p.marketplace_vencedor), cod: venc.cupom_plataforma,
           meta: cupomMeta(venc.cupom_plataforma_validade)});
+        // O do Mercado Livre (01/01/2027) entra mesmo com outra loja ganhando: o anúncio não mostra
+        // o código, e sem ele o preço do botão do Mercado Livre não existe
+        var cml = window.UI2 && UI2.cupomML ? UI2.cupomML(p) : null;
+        if (cml) cupons.push({rotulo: 'Cupom do Mercado Livre', cod: cml.codigo, meta: cupomMeta(cml.validade), ml: true,
+          // o cupom pode acabar antes do prazo e o robô não tem como saber: diz quanto sai sem ele
+          como: 'Cole na hora de pagar.' + (cml.desconto && cMl && cMl.preco ? ' Sem ele, R$ ' + Math.round(cMl.preco + cml.desconto).toLocaleString('pt-BR') + '.' : '')});
         if (cupons.length) {
           var slot = document.getElementById('projCupomSlot');
           if (slot) {
@@ -232,10 +238,13 @@
               var metaHtml = cp.meta
                 ? '<span class="proj-coupon-val' + (cp.meta.hoje ? ' hoje' : '') + '">' + cp.meta.txt + '</span>'
                 : '';
-              return '<div class="proj-coupon">' +
+              var txt = window.UI2 && UI2.esc ? UI2.esc(cp.cod) : String(cp.cod).replace(/[^\w-]/g, '');
+              var cod = '<code>' + txt + '</code>';
+              return '<div class="proj-coupon' + (cp.ml ? ' de-ml' : '') + '">' +
                 '<span class="cup-rot">' + cp.rotulo + '</span>' +
-                '<code>' + cp.cod + '</code>' + metaHtml +
-                '<button class="copy-btn" type="button" data-cod="' + cp.cod + '">Copiar</button>' +
+                (cp.ml ? metaHtml + cod : cod + metaHtml) +
+                '<button class="copy-btn" type="button" data-cod="' + txt + '">Copiar</button>' +
+                (cp.como ? '<small>' + cp.como + '</small>' : '') +
                 '</div>';
             }).join('') + (AJUDA_CUPOM_LIGADA && cond.tipo === 'cupom'
               ? '<details class="proj-ajuda-cupom"><summary>Não chegou nesse preço?</summary><ul><li>' +
